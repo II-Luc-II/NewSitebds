@@ -1,122 +1,107 @@
-.env
-media
-migrations
 
+# ==================================================
+# macOS
+# ==================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
 
-*.log
-*.pot
-*.pyc
+# ==================================================
+# IDE - PyCharm / VS Code
+# ==================================================
+.idea/
+.vscode/
+*.iml
 
-__pycache__
-db.sqlite
-
-# backup file
-*.bak
-
-# if you using pycharm
-.idea/**/workspace.xml
-.idea/**/task.xml
-.idea/**/usage.statistics.xml
-.idea/**/dictionnaries
-.idea/**/shelf
-
-# AWS User-specific
-.idea/**/aws.xml
-
-
-# genarate files
-
-idea/**/dataSources/
-idea/**/dataSources.ids
-idea/**/dataSources.local.xml
-idea/**/sqlDataSources.xml
-idea/**/dynamic.xml
-idea/**/uiDesigner.xml
-idea/**/dbnavigator.xml
-
-# gradle
-.idea/**/gradle.xml
-.idea/**/libraries
-
-# file-based project format
-$.iws
-
-# jira pluding
-atlassian-ide-pluging.xml
-
-# Distribution / packing
-.Python build/
-develop-eggs/
-dist/
-doanloads/
-eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-*.manifest
-*.spec
-
-# installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-.pytest_cache/
-nosetests.xml
-*.cover
-.hypothesis/
-
-# jupiter Notebook
-.ipynb_checkpoints
-
-# pyenv
+# ==================================================
+# Python
+# ==================================================
+__pycache__/
+*.py[cod]
+*$py.class
 .python-version
 
-# celery
-celerybeat-schedule.*
-
-# environements
-CampsProject/ .env
-.venv
-env/
+# ==================================================
+# Environnements virtuels
+# ==================================================
+.venv/
 venv/
+env/
 ENV/
 env.bak/
 venv.bak/
 
-# mkdocs documentation
-/site
+# ==================================================
+# Variables d'environnement et secrets
+# ==================================================
+.env
+.env.*
+!.env.example
 
-# mypy
+# ==================================================
+# Django
+# ==================================================
+/media/
+/staticfiles/
+db.sqlite
+db.sqlite3
+db.sqlite3-journal
+local_settings.py
+
+# ==================================================
+# Logs et sauvegardes
+# ==================================================
+*.log
+*.bak
+*.tmp
+
+# ==================================================
+# Celery
+# ==================================================
+celerybeat-schedule
+celerybeat-schedule.*
+celerybeat.pid
+
+# ==================================================
+# Distribution Python
+# ==================================================
+build/
+dist/
+develop-eggs/
+eggs/
+wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==================================================
+# Tests et couverture
+# ==================================================
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+.hypothesis/
 .mypy_cache/
+nosetests.xml
 
-# sublime Text
-*.tmlangue.cache
-*.tmPreferences.cache
-*.stTheme.cache
-*.sublime-workspace
-*.sublime-project
+Icon?
+# ==================================================
+# Jupyter
+# ==================================================
+.ipynb_checkpoints/
 
-# sftp configuration file
+# ==================================================
+# Traductions Django
+# ==================================================
+*.mo
+
+# ==================================================
+# Configuration SFTP
+# ==================================================
 sftp-config.json
-
-# package control specific files package
-Control.last-run
-Contro.ca-list
-Control.ca-bundle
-Control.system-ca-bundle
-GitHub.sublime-settings optimized / DLL files
-
-staticfiles
-/media/downloads/

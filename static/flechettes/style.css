@@ -145,4 +145,24 @@ canvas {
     height: 25px;
 }
 
+/* -------- cible 501 et 301 --------- */
 
+.dartboard-canvas {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+
+    /* Évite les gestes tactiles qui perturbent le pointage */
+    touch-action: manipulation;
+
+    /* Supprime le surlignage au toucher */
+    -webkit-tap-highlight-color: transparent;
+
+    /* Empêche la sélection accidentelle */
+    user-select: none;
+    -webkit-user-select: none;
+
+    cursor: crosshair;
+}
