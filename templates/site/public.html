@@ -10,7 +10,7 @@
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <link rel="icon" href="{% static 'images/img-accueil/favicon.ico' %}">
   <link rel="stylesheet" href="{% static 'bds/public.css' %}">
-  <link rel="stylesheet" href="{% static 'bds/navigation.css' %}">
+  <link rel="stylesheet" href="{% static 'bds/navigation.css' %}?v=3">
 
   {% if show_quick_contact %}
     {{ popup_form.media.css }}

@@ -1,10 +1,15 @@
+.bds-head {
+    position: sticky;
+    top: 0;
+}
+
 .home {
     --rule: #dbe5f1;
     --mono: ui-monospace, Menlo, Consolas, monospace
 }
 
 .home section {
-    scroll-margin-top: 20px
+    scroll-margin-top: 100px
 }
 
 .home small {

@@ -1,32 +1,30 @@
 {% load static %}
+{% with page=request.resolver_match.view_name %}
 <header class="bds-head">
   <nav class="bds-bar" aria-label="Navigation principale">
     <a class="bds-logo" href="{% url 'index' %}">
 	    <img width="40" height="40" src="{% static 'images/img-accueil/BLANC-ICON.svg' %}" alt="">BDS</a>
     <div class="bds-links">
-      <a href="{% url 'index' %}#features">Prestations</a>
-      <a href="{% url 'index' %}#gallery">Réalisations</a>
-      <a href="{% url 'news' %}">Actualités</a>
-      <a href="{% url 'contact' %}">Contact</a>
+      {% include 'partials/navigation-links.html' %}
     </div>
     {% if user.is_authenticated %}
     <details class="bds-menu bds-account" name="bds-navigation">
       <summary>Mon compte ▾</summary>
       <div>
-        <a href="{% url 'account' %}">Espace client</a>
+        <a href="{% url 'account' %}"{% if page == 'account' or page == 'details_my_project' %} aria-current="page"{% endif %}>Espace client</a>
         {% if user.customer %}
-        <a href="{% url 'customer:edit_profil_customer' user.pk %}">Modifier mon profil</a>
+        <a href="{% url 'customer:edit_profil_customer' user.pk %}"{% if page == 'customer:edit_profil_customer' %} aria-current="page"{% endif %}>Modifier mon profil</a>
         {% else %}
-        <a href="{% url 'customer:add_profil_customer' %}">Compléter mon profil</a>
+        <a href="{% url 'customer:add_profil_customer' %}"{% if page == 'customer:add_profil_customer' %} aria-current="page"{% endif %}>Compléter mon profil</a>
         {% endif %}
-        <a href="{% url 'account_email' %}">Adresse e-mail</a>
-        <a href="{% url 'account_change_password' %}">Mot de passe</a>
+        <a href="{% url 'account_email' %}"{% if page == 'account_email' %} aria-current="page"{% endif %}>Adresse e-mail</a>
+        <a href="{% url 'account_change_password' %}"{% if page == 'account_change_password' %} aria-current="page"{% endif %}>Mot de passe</a>
         {% if user.is_superuser %}
-        <a href="{% url 'customer:administration' %}">Tableau de bord</a>
-        <a href="{% url 'flechettes:index' %}">Fléchettes</a>
+        <a href="{% url 'customer:administration' %}"{% if page == 'customer:administration' or page == 'customer:details_project' or page == 'customer:details_client_admin' %} aria-current="page"{% endif %}>Tableau de bord</a>
+        <a href="{% url 'flechettes:index' %}"{% if page == 'flechettes:index' %} aria-current="page"{% endif %}>Fléchettes</a>
         {% endif %}
-        {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
-        <a class="bds-logout" href="{% url 'account_logout' %}">Déconnexion</a>
+        {% if user.is_superuser %}<a href="{% url 'admin:index' %}"{% if page == 'admin:index' %} aria-current="page"{% endif %}>Administration</a>{% endif %}
+        <a class="bds-logout" href="{% url 'account_logout' %}"{% if page == 'account_logout' %} aria-current="page"{% endif %}>Déconnexion</a>
       </div>
     </details>
     {% else %}
@@ -41,16 +39,44 @@
     <details class="bds-menu" name="bds-navigation">
       <summary>Menu</summary>
       <div>
-        <a href="{% url 'index' %}#features">Prestations</a>
-        <a href="{% url 'index' %}#gallery">Réalisations</a>
-        <a href="{% url 'news' %}">Actualités</a>
-        <a href="{% url 'contact' %}">Contact</a>
-        <a href="{% url 'your-project' %}">Demander un devis ↗</a>
+        {% include 'partials/navigation-links.html' %}
+        <a href="{% url 'your-project' %}"{% if page == 'your-project' %} aria-current="page"{% endif %}>Demander un devis ↗</a>
       </div>
     </details>
   </nav>
 </header>
+{% endwith %}
 <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const links = document.querySelectorAll('.bds-links a, .bds-menu:not(.bds-account) a');
+  const header = document.querySelector('.bds-head');
+  const sections = Array.from(document.querySelectorAll('.home #features, .home #gallery'));
+  if (!sections.length) return;
+  let current;
+  function updateBdsNavigation() {
+    const marker = header.offsetHeight + 48;
+    const section = sections.find(element => {
+      const rect = element.getBoundingClientRect();
+      return rect.top <= marker && rect.bottom > marker;
+    });
+    const hash = section ? '#' + section.id : '';
+    if (hash === current) return;
+    current = hash;
+    for (const link of links) {
+      if (link.hash && link.hash === hash) {
+        link.setAttribute('aria-current', hash ? 'location' : 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+  updateBdsNavigation();
+  window.addEventListener('pageshow', updateBdsNavigation);
+  window.addEventListener('hashchange', updateBdsNavigation);
+  window.addEventListener('scroll', updateBdsNavigation, {passive: true});
+  window.addEventListener('resize', updateBdsNavigation);
+});
+
 document.querySelectorAll('.bds-head .bds-menu').forEach(menu => {
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;

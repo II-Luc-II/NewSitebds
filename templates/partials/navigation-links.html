@@ -1,0 +1,4 @@
+<a href="{% url 'index' %}#features"{% if page == 'service' %} aria-current="location"{% endif %}>Prestations</a>
+<a href="{% url 'index' %}#gallery"{% if page == 'gallery_single' %} aria-current="location"{% endif %}>Réalisations</a>
+<a href="{% url 'news' %}"{% if page == 'news' or page == 'blog_single' %} aria-current="page"{% endif %}>Actualités</a>
+<a href="{% url 'contact' %}"{% if page == 'contact' or page == 'contact_form_view' %} aria-current="page"{% endif %}>Contact</a>
