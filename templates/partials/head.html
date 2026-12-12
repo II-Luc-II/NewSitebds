@@ -1,37 +1,10 @@
 {% load static %}
 
 
-<script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-3PK76MN44S');
-</script>
-
-<!-- Google Tag Manager -->
-<script>(function (w, d, s, l, i) {
-    w[l] = w[l] || [];
-    w[l].push({
-        'gtm.start':
-            new Date().getTime(), event: 'gtm.js'
-    });
-    var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-    j.async = true;
-    j.src =
-        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-    f.parentNode.insertBefore(j, f);
-})(window, document, 'script', 'dataLayer', 'GTM-MM3RM54R');</script>
-<!-- End Google Tag Manager -->
-
+{% include 'partials/analytics.html' %}
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>{% block title %}BDS | Bélier Développement Solution | Développeur Aoste{% endblock %}</title>
+
 <meta name="description"
       content="Bélier Développement Solution, Développeur Fullstack et Backend basé en Isère, Rhône-Alpes. Spécialisé dans Python et Django. Création de sites web et applications pour les entreprises de la région d'Aoste et aux alentours.">
 <meta name="keywords"
@@ -42,7 +15,8 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script {% if authentication %}defer{% endif %} src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% if not authentication %}
 <!-- Charts.js Code -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- End Charts.js Code -->
@@ -74,8 +48,13 @@
 <!-- leaflet.css saisie adresse -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
+{% else %}
+<link rel="icon" href="{% static 'images/img-accueil/favicon.ico' %}">
+{% endif %}
+
 {% block link %}{% endblock %}
 <!-- Template Main CSS File -->
 <link href="/static/assets/css/style.css" rel="stylesheet">
 <meta name="csrf-token" content="{{ csrf_token }}">
 
+<link rel="stylesheet" href="{% static 'bds/navigation.css' %}">

@@ -4,6 +4,12 @@ from django.utils.text import slugify
 
 
 class Gallery(models.Model):
+    challenge = models.TextField("Besoin initial", blank=True)
+    solution = models.TextField("Solution", blank=True)
+    outcome = models.TextField("Résultats vérifiés", blank=True)
+    stack = models.CharField("Technologies", max_length=255, blank=True)
+    demo = models.URLField("Démonstration publique", blank=True)
+    mobile = models.ImageField("Vue mobile", upload_to="galleries/", blank=True)
     name = models.CharField(max_length=100)
     description = models.TextField()
     image = models.ImageField(upload_to='galleries/')

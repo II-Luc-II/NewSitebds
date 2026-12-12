@@ -1,0 +1,15 @@
+{% extends 'site/public.html' %}
+{% block title %}Mon espace client | BDS{% endblock %}
+{% block extra %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+	<section class="reading"><small>Espace client</small>
+		<h1>Bienvenue chez BDS</h1>
+		<p>Votre compte est connecté. Complétez vos coordonnées pour accéder à vos projets,
+			vos documents et vos tickets d’assistance.
+		</p>
+		<a class="button" href="{% url 'customer:add_profil_customer' %}">
+			Compléter mon profil →
+		</a>
+	</section>
+{% endblock %}

@@ -13,7 +13,7 @@ from django.utils import timezone
 from django.utils.timezone import now
 from django.views.decorators.http import require_POST
 
-from customer.forms import CustomerForm, CustomerAdminForm, ProjectForm, DocumentsForm, TicketMessageForm
+from customer.forms import AdminTicketForm, CustomerForm, CustomerAdminForm, ProjectForm, DocumentsForm, TicketMessageForm
 from customer.models import Customer, MyProject, Documents, Fonctions, Ticket
 from newsletter.models import NewsletterSubscriber
 from newsletter.views import request_newsletter_subscription
@@ -22,7 +22,7 @@ from site_bds.views import is_superuser
 from yourproject.models import Question
 
 
-@login_required(login_url="sign_in")
+@login_required
 def add_profil_customer(request):
     user = request.user
 
@@ -182,7 +182,7 @@ def add_profil_customer(request):
     )
 
 
-@login_required(login_url="sign_in")
+@login_required
 def edit_profil_customer(request, user_id):
     user = request.user
 
@@ -362,102 +362,69 @@ def edit_profil_customer(request, user_id):
 
 # ----------------- administration for dmin ----------------------
 
+def admin_section(request, key, context):
+    template = f'admin-customer/partials/{ADMIN_SECTIONS[key][3]}.html'
+    if request.headers.get('HX-Request') == 'true' and not request.headers.get('HX-History-Restore-Request'):
+        return render(request, template, context)
+    counts = {
+        'messages': Contact.objects.filter(checked=False).count(),
+        'devis': Question.objects.filter(checked=False).count(),
+        'tickets': Ticket.objects.filter(status__in=[Ticket.OPEN, Ticket.IN_PROGRESS]).count(),
+    }
+    context.update({
+        'current_section': key,
+        'section_template': template,
+        'navigation': [
+            (slug, title, icon, counts.get(slug))
+            for slug, (title, icon, _, _) in ADMIN_SECTIONS.items()
+        ],
+    })
+    return render(request, 'admin-customer/administration.html', context)
+
+
 @user_passes_test(is_superuser)
 def administration(request):
-    messages_clients = Contact.objects.filter(checked=False).order_by('-created_at')
-    messages_clients_checked = Contact.objects.all().order_by('-created_at')
-    messages_clients_count = messages_clients.count()
-    messages_clients_checked_count = messages_clients_checked.count()
+    key = request.GET.get('section', 'dashboard')
+    if key not in ADMIN_SECTIONS:
+        key = 'dashboard'
+    # Les écritures restent sur les routes dédiées de chaque formulaire.
+    if request.method != 'GET':
+        return redirect('customer:administration')
+    return ADMIN_SECTIONS[key][2](request)
 
-    tickets = Ticket.objects.all().order_by('-created_at')
-    tickets_count = Ticket.objects.filter(
-        status=Ticket.IN_PROGRESS
-    ).count()
-
-    devis = Question.objects.filter(checked=False).order_by('-created_at')
-    devis_checked = Question.objects.all().order_by('-created_at')
-    devis_count = devis.count()
-
-    context = {
-        'messages_clients': messages_clients,
-        'messages_clients_count': messages_clients_count,
-        'devis': devis,
-        'devis_count': devis_count,
-        'messages_clients_checked': messages_clients_checked,
-        'messages_clients_checked_count': messages_clients_checked_count,
-        'devis_checked': devis_checked,
-        'tickets': tickets,
-        'tickets_count': tickets_count,
-    }
-    return render(request, "admin-customer/administration.html", context)
-
-
-# ----------------- dashboard for dmin ----------------------
 
 @user_passes_test(is_superuser)
 def dashboard_partial(request):
-    customers = Customer.objects.all().order_by('last_name')
-    customers_count = customers.count()
+    projects = MyProject.objects.select_related('user').order_by('-created_at')
+    return admin_section(request, 'dashboard', {
+        'customers_count': Customer.objects.count(),
+        'projects': projects[:5],
+        'projects_count': projects.count(),
+        'documents_count': Documents.objects.count(),
+        'open_count': Ticket.objects.filter(status__in=[Ticket.OPEN, Ticket.IN_PROGRESS]).count(),
+    })
 
-    messages_clients = Contact.objects.filter(checked=False)
-    messages_clients_checked = Contact.objects.all().order_by('-created_at')
-    messages_clients_count = messages_clients.count()
-    messages_clients_checked_count = messages_clients_checked.count()
-
-    projects = MyProject.objects.all().order_by('-created_at')[:5]
-    projects_count = projects.count()
-
-    documents = Documents.objects.all().order_by('-created_at')
-    documents_count = documents.count()
-
-    context = {
-        'customers_count': customers_count,
-        'customers': customers,
-
-        'projects': projects,
-        'projects_count': projects_count,
-
-        'documents': documents,
-        'documents_count': documents_count,
-
-        'messages_clients': messages_clients,
-        'messages_clients_count': messages_clients_count,
-        'messages_clients_checked': messages_clients_checked,
-        'messages_clients_checked_count': messages_clients_checked_count,
-    }
-    return render(request, "admin-customer/partials/_dashboard.html", context)
-
-
-# ----------------- Customer for dmin ----------------------
 
 @user_passes_test(is_superuser)
 def members_partial(request):
-    customers = Customer.objects.all().order_by('-last_name')
-
-    customers_count = customers.count()
 
     if request.method == "POST":
         form = CustomerAdminForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             messages.success(request, "Le client est bien enregistré")
-            return redirect("customer:administration")
+            return redirect(reverse('customer:administration') + '?section=members')
         else:
-            messages.error(request, "Ce client existe déjà")
+            messages.error(request, "Vérifiez les champs du formulaire client.")
     else:
         form = CustomerAdminForm()
 
-    context = {
-        "customers": customers,
-        "customers_count": customers_count,
-        "form": form,
-    }
-
-    return render(request, "admin-customer/partials/_members.html", context)
+    context = member_page(request)
+    context['form'] = form
+    return admin_section(request, 'members', context)
 
 
-@user_passes_test(is_superuser)
-def members_table(request):
+def member_page(request):
     q = request.GET.get("q", "").strip()
     page_number = request.GET.get("page", 1)
 
@@ -475,11 +442,15 @@ def members_table(request):
     paginator = Paginator(qs, 10)
     page_obj = paginator.get_page(page_number)
 
-    context = {
+    return {
         "page_obj": page_obj,
         "q": q,
     }
 
+
+@user_passes_test(is_superuser)
+def members_table(request):
+    context = member_page(request)
     return render(request, "admin-customer/partials/_members_table_block.html", context)
 
 
@@ -521,9 +492,9 @@ def delete_member(request, customer_id):
                 "Impossible de supprimer le client : il est lié à des applications."
             )
 
-        return redirect("customer:administration")
+        return redirect(reverse('customer:administration') + '?section=members')
 
-    return redirect("customer:administration")
+    return redirect(reverse('customer:administration') + '?section=members')
 
 
 @user_passes_test(is_superuser)
@@ -535,15 +506,9 @@ def modal_close(request):
 def details_client_admin(request, customer_id):
     customer = get_object_or_404(Customer, id=customer_id)
     projects = MyProject.objects.filter(user=customer)
-    documents = Documents.objects.filter(user=customer)
-
-    documents_dict = {doc.document_name: doc for doc in documents}
-
     context = {
         "customer": customer,
         "projects": projects,
-        "documents_dict": documents_dict,
-        "DOCS_CHOICES": dict(Documents.DOCS_CHOICES)
     }
 
     return render(request, "admin-customer/details-client-admin.html", context)
@@ -559,20 +524,20 @@ def project_partial(request):
         if project_form.is_valid():
             project_form.save()
             messages.success(request, "Projet enregistré.")
-            return redirect("customer:administration")
+            return redirect(reverse('customer:administration') + '?section=project')
         else:
             messages.error(request, "Erreur dans le formulaire.")
     else:
         project_form = ProjectForm()
 
-    projects = MyProject.objects.all().order_by('-created_at')
+    projects = MyProject.objects.select_related('user').order_by('-created_at')
 
     context = {
         "project_form": project_form,
         "projects": projects,
     }
 
-    return render(request, "admin-customer/partials/_project.html", context)
+    return admin_section(request, 'project', context)
 
 
 @user_passes_test(is_superuser)
@@ -584,7 +549,7 @@ def edit_project(request, project_id):
         if form.is_valid():
             form.save()
             messages.success(request, "Le projet a bien été modifié.")
-            return redirect("customer:administration")
+            return redirect(reverse('customer:administration') + '?section=project')
         else:
             messages.error(request, "Le formulaire contient des erreurs.")
     else:
@@ -599,17 +564,14 @@ def edit_project(request, project_id):
 
 @user_passes_test(is_superuser)
 def details_project(request, project_id):
-    project = MyProject.objects.get(id=project_id)
+    project = get_object_or_404(MyProject, pk=project_id)
 
-    documents = Documents.objects.filter(user=project.user)
-    documents_dict = {doc.document_name: doc for doc in documents}
+    documents = Documents.objects.filter(user=project.user).select_related("user").order_by("-created_at")
     functions = Fonctions.objects.filter(project=project)
 
     context = {
         'project': project,
         'documents': documents,
-        "documents_dict": documents_dict,
-        "DOCS_CHOICES": dict(Documents.DOCS_CHOICES),
         "functions": functions,
     }
 
@@ -624,7 +586,7 @@ def delete_project(request, project_id):
     try:
         project.delete()
         messages.success(request, "Le projet a bien été supprimé.")
-        return redirect("customer:administration")
+        return redirect(reverse('customer:administration') + '?section=project')
 
     except ProtectedError:
         messages.error(
@@ -642,18 +604,17 @@ def add_documents_clients_partial(request):
         form = DocumentsForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            messages.success(request, 'Les document sont bien enregistrés')
-            return redirect("customer:administration")
+            messages.success(request, 'Le document est enregistré.')
+            return redirect(reverse('customer:administration') + '?section=documents')
         else:
             messages.error(request, "Le formulaire contient des erreurs.")
     else:
         form = DocumentsForm()
 
-    context = {
-        "form": form,
-
-    }
-    return render(request, 'admin-customer/partials/_add-client-doc.html', context)
+    return admin_section(request, 'documents', {
+        'form': form,
+        'documents': Documents.objects.select_related('user').order_by('-created_at'),
+    })
 
 
 @user_passes_test(is_superuser)
@@ -672,8 +633,8 @@ def edit_documents_clients_partial(request, document_id):
                     os.remove(old_document)
 
             form.save()
-            messages.success(request, 'Les document sont bien enregistrés')
-            return redirect("customer:administration")
+            messages.success(request, 'Le document est enregistré.')
+            return redirect(reverse('customer:administration') + '?section=documents')
         else:
             messages.error(request, "Le formulaire contient des erreurs.")
     else:
@@ -683,20 +644,24 @@ def edit_documents_clients_partial(request, document_id):
         "form": form,
         "document": document,
     }
-    return render(request, 'admin-customer/partials/_edit-client-doc.html', context)
+    return render(request, 'admin-customer/partials/_edit-client-doc.html'
+                  if request.headers.get('HX-Request') else 'admin-customer/edit_document.html', context)
 
 
 @user_passes_test(is_superuser)
 @require_POST
 def delete_document(request, document_id):
     document = get_object_or_404(Documents, id=document_id)
-    project = get_object_or_404(MyProject, user=document.user)
+    project_id = request.POST.get('project', '')
+    project = MyProject.objects.filter(pk=project_id, user=document.user).first() if project_id.isdecimal() else None
 
     document.delete()
 
     messages.success(request, "Le document a bien été supprimé.")
 
-    return redirect("customer:details_project", project.id)
+    if project:
+        return redirect("customer:details_project", project.id)
+    return redirect(reverse('customer:administration') + '?section=documents')
 
 
 # ----------------- Messages clients----------------------
@@ -710,7 +675,7 @@ def messages_clients_partial(request):
         "messages_clients": messages_clients,
         "messages_clients_checked": messages_clients_checked,
     }
-    return render(request, 'admin-customer/partials/_messages.html', context)
+    return admin_section(request, 'messages', context)
 
 
 @user_passes_test(is_superuser)
@@ -757,7 +722,7 @@ def devis_clients_partial(request):
     context = {
         "devis": devis,
     }
-    return render(request, 'admin-customer/partials/_devis.html', context)
+    return admin_section(request, 'devis', context)
 
 
 @user_passes_test(is_superuser)
@@ -779,7 +744,7 @@ def delete_devis(request, devi_id):
 
     messages.success(request, "Le devi a bien été supprimé.")
 
-    return redirect("customer:administration")
+    return redirect(reverse('customer:administration') + '?section=devis')
 
 
 @user_passes_test(is_superuser)
@@ -799,22 +764,21 @@ def checked_devis(request, devi_id):
 
 @user_passes_test(is_superuser)
 def tickets_partial(request):
-    tickets = Ticket.objects.all().order_by('-created_at')
-    tickets_count = Ticket.objects.filter(
-        status=Ticket.IN_PROGRESS
-    ).count()
-
-    context = {
-        "tickets": tickets,
-        'tickets_count': tickets_count,
-    }
-
-    return render(request, "admin-customer/partials/_ticket.html", context)
+    form = AdminTicketForm(request.POST, request.FILES) if request.method == 'POST' else AdminTicketForm()
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Ticket créé.')
+        return redirect(reverse('customer:administration') + '?section=tickets')
+    return admin_section(request, 'tickets', {
+        'tickets': Ticket.objects.select_related('customer', 'project').order_by('-created_at'),
+        'ticket_form': form,
+    })
 
 
-@login_required(login_url='sign_in')
+@login_required
 def tickets_details(request, ticket_id):
-    ticket = get_object_or_404(Ticket, id=ticket_id)
+    tickets = Ticket.objects.all() if request.user.is_superuser else Ticket.objects.filter(customer__user=request.user)
+    ticket = get_object_or_404(tickets, id=ticket_id)
     messages_ticket = ticket.messages.all()
     message_form = TicketMessageForm()
 
@@ -828,8 +792,10 @@ def tickets_details(request, ticket_id):
 
 
 @login_required
+@require_POST
 def add_ticket_message(request, ticket_id):
-    ticket = get_object_or_404(Ticket, id=ticket_id)
+    tickets = Ticket.objects.all() if request.user.is_superuser else Ticket.objects.filter(customer__user=request.user)
+    ticket = get_object_or_404(tickets, id=ticket_id)
 
     if request.method == "POST":
         form = TicketMessageForm(request.POST, request.FILES)
@@ -862,6 +828,8 @@ def add_ticket_message(request, ticket_id):
                     to=[recipient],
                 ).send(fail_silently=True)
 
+            if not request.headers.get('HX-Request'):
+                return redirect('customer:tickets_details', ticket.id)
             messages_ticket = ticket.messages.all()
 
             html = render_to_string(
@@ -877,6 +845,10 @@ def add_ticket_message(request, ticket_id):
             return HttpResponse(html)
 
     messages_ticket = ticket.messages.all()
+    if not request.headers.get('HX-Request'):
+        return render(request, 'admin-customer/details-ticket.html', {
+            'ticket': ticket, 'messages_ticket': messages_ticket, 'message_form': form,
+        })
 
     html = render_to_string(
         "admin-customer/partials/_ticket-conversation.html",
@@ -928,6 +900,17 @@ def delete_ticket(request, ticket_id):
     messages.success(request, "Le ticket a bien été supprimé.")
 
     if request.user.is_superuser:
-        return redirect("customer:administration")
+        return redirect(reverse('customer:administration') + '?section=tickets')
 
-    return redirect("customer:tickets_client")
+    return redirect("account")
+
+
+ADMIN_SECTIONS = {
+    'dashboard': ('Synthèse', 'grid', dashboard_partial, '_dashboard'),
+    'members': ('Clients', 'people', members_partial, '_members'),
+    'project': ('Projets', 'folder2', project_partial, '_project'),
+    'documents': ('Documents', 'file-earmark-arrow-up', add_documents_clients_partial, '_add-client-doc'),
+    'messages': ('Messages', 'envelope', messages_clients_partial, '_messages'),
+    'devis': ('Devis', 'receipt', devis_clients_partial, '_devis'),
+    'tickets': ('Tickets', 'headset', tickets_partial, '_ticket'),
+}

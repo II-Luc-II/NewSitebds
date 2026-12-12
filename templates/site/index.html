@@ -1,1308 +1,175 @@
-{% extends "base.html" %}
-{% load custom_filter_form %}
-{% load static %}
-
-{% block content %}
-	<!-- ======= Hero Section ======= -->
-	<section id="hero">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-7 pt-5 pt-lg-0 order-2 order-lg-1 d-flex align-items-center">
-					<div data-aos="zoom-out">
-						<h1 class="mt-5">Bélier Développement Solution</h1>
-						<h2>Développeur freelance | Fullstack</h2>
-						<div class="text-center text-lg-start">
-							<a href="{% url 'contact' %}" class="btn-get-started scrollto mt-2">
-								<i class="bi bi-envelope-at"></i> Contact
-							</a>
-							<a href="{% url 'your-project' %}" class="btn-get-started scrollto mt-2">
-								<i class="bi bi-briefcase"></i> Vous avez un projet ?
-							</a>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="300">
-					<img src="{% static 'images/img-accueil/BLANC-ICON.svg' %}" class="img-fluid animated"
-					     alt="Logo-bds">
-				</div>
-			</div>
-		</div>
-
-		<svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-		     viewBox="0 24 150 28 " preserveAspectRatio="none">
-			<defs>
-				<path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-			</defs>
-			<g class="wave1">
-				<use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-			</g>
-			<g class="wave2">
-				<use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-			</g>
-			<g class="wave3">
-				<use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-			</g>
-		</svg>
-
-	</section><!-- End Hero -->
-
-	{% include 'partials/pop-over.html' %}
-
-	<main id="main">
-		{% if video %}
-			<section class="why-us section-bg" data-aos="fade-up" data-aos-delay="200">
-				<div class="container">
-
-					<div class="row">
-						<div class="col-lg-7 video-box m-0 p-2 ps-2 rounded-4">
-							<div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
-								<iframe
-										src="https://www.youtube.com/embed/{{ video.video_id }}"
-										title="{{ video.name }}"
-										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-										referrerpolicy="strict-origin-when-cross-origin"
-										allowfullscreen>
-								</iframe>
-							</div>
-						</div>
-
-						<div class="col-lg-5 d-flex flex-column justify-content-center p-1">
-							{% if a_la_une.en_ligne %}
-								<div class="row">
-									<div class="col-3">
-										<div class="icon-a-la-une">
-											<a href="{% url 'blog_single' blog_id=2 %}">
-												<img src="{% static 'images/Logo-Judo-Administrator-2.png' %}"
-												     loading="lazy"
-												     alt="{{ a_la_une.title }}"
-												     width="80px"
-												>
-											</a>
-										</div>
-									</div>
-									<div class="col-8">
-										<a href="{% url 'blog_single' blog_id=2 %}">
-											<h4 class="title">{{ a_la_une.title }}</h4>
-										</a>
-										<p class="description">{{ a_la_une.text | safe }}</p>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-3">
-										<div class="icon-a-la-une">
-											<a href="{% url 'blog_single' blog_id=2 %}">
-												<img src="{% static 'icons/inspection-94.png' %}"
-												     alt="{{ a_la_une.title_2 }}"
-												     width="80px"
-												>
-											</a>
-										</div>
-									</div>
-									<div class="col-8">
-										<a href="{% url 'blog_single' blog_id=2 %}">
-											<h4 class="title">{{ a_la_une.title_2 }}</h4>
-										</a>
-										<p class="description">{{ a_la_une.text_2|safe }}</p>
-									</div>
-								</div>
-							{% endif %}
-						</div>
-					</div>
-				</div>
-			</section>
-		{% endif %}
-		<!-- End Why Us Section -->
-
-		<!-- ======= About Section ======= -->
-		<section id="about" class="about">
-			<div class="container-fluid">
-
-				<div class="row">
-					<div class="col-xl-5 col-lg-6 video-box d-flex justify-content-center align-items-stretch"
-					     data-aos="fade-right">
-						<!-- <a href="https://www.youtube.com/watch?v=jDDaplaOz7Q" class="venobox play-btn mb-4" data-vbtype="video" data-autoplay="true"></a> -->
-					</div>
-
-					<div class="col-xl-7 col-lg-6 icon-boxes d-flex flex-column align-items-stretch justify-content-center py-5 px-lg-5"
-					     data-aos="fade-left">
-						<h1 class="title-index">
-							Bienvenue chez BDS - Votre Partenaire Développeur Web et Applications près de Chambéry
-						</h1>
-						<p>Êtes-vous prêt à transformer vos idées en réalité numérique ?</p><br>
-						<h4 class="title">Pourquoi travailler avec BDS</h4>
-
-						<div class="icon-box" data-aos="zoom-in" data-aos-delay="100">
-							<div class="icon"><i class="bx bx-fingerprint"></i></div>
-							<h4 class="title"><a href="">Expertise Technique</a></h4>
-							<p class="description">Nous maîtrisons une gamme variée de langages de programmation
-								et de <a href="https://fr.wikipedia.org/wiki/Framework">frameworks</a> , ce qui signifie
-								que nous
-								pouvons choisir la technologie parfaite pour votre projet.
-							</p>
-						</div>
-
-						<div class="icon-box" data-aos="zoom-in" data-aos-delay="200">
-							<div class="icon"><i class="bx bx-gift"></i></div>
-							<h4 class="title"><a href="">Engagement envers la Qualité</a></h4>
-							<p class="description">La qualité est notre priorité absolue. Chaque ligne de code que nous
-								écrivons et
-								chaque pixel que nous concevons sont soumis à des normes rigoureuses pour garantir la
-								satisfaction
-								de nos clients.</p>
-						</div>
-
-						<div class="icon-box" data-aos="zoom-in" data-aos-delay="300">
-							<div class="icon"><i class="bx bx-atom"></i></div>
-							<h4 class="title"><a href="">Collaboration Transparente</a></h4>
-							<p class="description">Nous croyons en la transparence et en une communication ouverte avec
-								nos clients.
-								Votre vision est au cœur de tout ce que nous faisons. Découvrez comment nous pouvons
-								donner vie à vos
-								idées numériques. Parcourez notre portfolio pour voir ce que nous avons accompli pour
-								nos clients, et
-								contactez-nous pour discuter de votre projet. Chez BDS, nous ne construisons pas
-								seulement des sites
-								web et des applications, nous bâtissons des expériences exceptionnelles.</p>
-						</div>
-
-					</div>
-				</div>
-			</div>
-		</section><!-- End About Section -->
-
-		<!-- ======= Features Section ======= -->
-		<section id="features" class="features">
-			<div class="container">
-
-				<div class="section-title" data-aos="fade-up">
-					<h2>dev</h2>
-					<p>Les solutions proposées</p>
-				</div>
-
-				<div class="row" data-aos="fade-left">
-					<div class="col-lg-4 col-md-4 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#EcommerceModal">
-							<i class="ri-store-line" style="color: #ffbb2c;"></i>
-							<h3>E-commerce</h3>
-						</a>
-					</div>
-					<div class="col-lg-4 col-md-4 mt-4 mt-md-0 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#DashboardModal">
-							<i class="ri-calendar-todo-line" style="color: #5578ff;"></i>
-							<h3>App bureau</h3>
-						</a>
-					</div>
-					<div class="col-lg-4 col-md-4 mt-4 mt-lg-0 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#AppWebModal">
-							<i><img src="/static/icons/icons8-web-64.png" style="height: 27px" alt="web"></i>
-							<h3>App web</h3>
-						</a>
-					</div>
-				</div>
-				<div class="row" data-aos="fade-left">
-					<div class="col-lg-4 col-md-4 mt-4 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#dbModal">
-							<i class="ri-database-2-line" style="color: #47aeff;"></i>
-							<h3>Gestion db</h3>
-						</a>
-					</div>
-					<div class="col-lg-4 col-md-4 mt-4 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#AppMobileModal">
-							<i> <img src="/static/icons/icons8-smartphone-64.png" style="height: 26px" alt="phone"></i>
-							<h3>App mobile</h3>
-						</a>
-					</div>
-					<div class="col-lg-4 col-md-4 mt-4 zoom">
-						<!-- Button trigger modal -->
-						<a href="#" class="icon-box shadow bg-perso" data-aos="zoom-in" data-aos-delay="50"
-						   data-bs-toggle="modal"
-						   data-bs-target="#SurMesureModal">
-							<i> <img src="/static/icons/Sur-mesure-48.png" style="height: 26px" alt="phone"></i>
-							<h3>Sur Mesure</h3>
-						</a>
-					</div>
-				</div>
-			</div>
-
-			</div>
-		</section>
-		<!-- End Features Section -->
-
-		<!-- ======= skills Section ======= -->
-		<section id="skills">
-			<div class="container">
-				<div class="section-title" data-aos="fade-up">
-					<h2>dev</h2>
-					<p>COMPÉTENCES</p>
-				</div>
-				<div class="row">
-					<div class="col-lg-6 col-12" data-aos="fade-right">
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>HTML 90%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>PHP 85%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>JAVA SCRIPT 80%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>CSS 85%</h5>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-6 col-12" data-aos="fade-left">
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>BOOTSTRAP 85%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>PYTHON 90%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>JQUERY 85%</h5>
-							</div>
-						</div>
-						<div class="progress">
-							<div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85"
-							     aria-valuemin="0" aria-valuemax="100">
-								<h5>REACT 80%%</h5>
-							</div>
-						</div>
-					</div>
-				</div>
-		</section>
-		<!-- End skills Section -->
-
-		<!-- ======= Counts Section ======= -->
-		<!-- <section id="counts" class="counts">
-          <div class="container">
-
-            <div class="row" data-aos="fade-up">
-
-              <div class="col-lg-3 col-md-6">
-                <div class="count-box">
-                  <i class="icofont-simple-smile"></i>
-                  <span data-toggle="counter-up">232</span>
-                  <p>Happy Clients</p>
-                </div>
-              </div>
-
-              <div class="col-lg-3 col-md-6 mt-5 mt-md-0">
-                <div class="count-box">
-                  <i class="icofont-document-folder"></i>
-                  <span data-toggle="counter-up">521</span>
-                  <p>Projects</p>
-                </div>
-              </div>
-
-              <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-                <div class="count-box">
-                  <i class="icofont-live-support"></i>
-                  <span data-toggle="counter-up">1,463</span>
-                  <p>Hours Of Support</p>
-                </div>
-              </div>
-
-              <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
-                <div class="count-box">
-                  <i class="icofont-users-alt-5"></i>
-                  <span data-toggle="counter-up">15</span>
-                  <p>Hard Workers</p>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-        <-- End Counts Section -->
-
-		<!-- ======= Details Section ======= -->
-		<section id="details" class="details">
-			<div class="container">
-				<div class="row content">
-					<div class="col-md-4" data-aos="fade-right">
-						<img src="{% static 'images/img-accueil/image-techno.png' %}"
-						     class="img-fluid"
-						     loading="lazy"
-						     alt="image-techno">
-					</div>
-					<div class="col-md-8 pt-4" data-aos="fade-up">
-						<h3>Les avantages de Travailler avec Nos Technologies.</h3>
-						<p class="font-italic">
-							Nous mettons l'utilisateur final au centre de nos conceptions.
-						</p>
-						<ul>
-							<li><i class="icofont-check"></i> La garantie que vos projets bénéficient des dernières
-								innovations.
-							</li>
-							<li><i class="icofont-check"></i> Nous planifions et développons en gardant à l'esprit la
-								croissance
-								future de votre projet.
-							</li>
-							<li><i class="icofont-check"></i> Les applications sont rigoureusement testés pour garantir
-								une protection
-								maximale.
-							</li>
-							<li><i class="icofont-check"></i> Nous assurons que chaque projet offre une expérience
-								intuitive.
-							</li>
-						</ul>
-						<p class="text-justify">
-							Découvrez comment nous pouvons mettre en œuvre ces technologies pour réaliser vos projets
-							numériques.
-							Contactez-nous pour discuter de vos besoins spécifiques et laissez-nous transformer vos
-							idées en réalité
-							numérique.
-						</p>
-					</div>
-				</div>
-
-				<div class="row content">
-					<div class="col-md-4 order-1 order-md-2" data-aos="fade-left">
-						<img src="{% static 'images/img-accueil/Back-end.2.jpg' %}"
-						     class="img-fluid"
-						     alt="back-end"
-						     loading="lazy">
-						<h3 class='text-center'>Backend</h3>
-					</div>
-					<div class="col-md-8 pt-5 order-2 order-md-1" data-aos="fade-up">
-						<h3>Développement Backend Python : Puissant, Polyvalent, Performant</h3>
-						<p class="font-italic text-justify">
-							À la base de chaque grand site web se trouve un
-							<a href="https://fr.wikipedia.org/wiki/Backend">
-								backend
-							</a>
-							robuste et fiable. Et pour beaucoup, Python est
-							le langage de choix pour cette tâche. Avec sa syntaxe simple, sa grande communauté de
-							développeurs et
-							sa multitude de frameworks éprouvés, le développement backend en
-							<a href="https://fr.wikipedia.org/wiki/Python">Python</a> offre une solution puissante
-							pour répondre aux besoins de votre entreprise en ligne.
-						</p>
-						<p class="text-justify">
-							L'écosystème Python est vaste et dynamique, avec des bibliothèques et des outils pour
-							presque toutes les
-							tâches imaginables. Que vous ayez besoin de manipuler des données, de gérer des
-							<a href="https://fr.wikipedia.org/wiki/API">API</a> , de travailler avec
-							des bases de données ou d'intégrer des services tiers, il existe une bibliothèque Python
-							pour vous.
-						</p>
-						<p class="text-justify">
-							Le développement backend en Python offre une combinaison unique de puissance, de polyvalence
-							et de
-							performance pour votre site internet. Que vous construisiez une startup en pleine croissance
-							ou que vous
-							optimisiez un système existant, Python est là pour répondre à vos besoins. Contactez-nous
-							aujourd'hui
-							pour découvrir comment nous pouvons vous aider à faire passer votre projet au
-							niveau supérieur.
-						</p>
-					</div>
-				</div>
-
-				<div class="row content">
-					<div class="col-md-4" data-aos="fade-right">
-						<img src="{% static 'images/img-accueil/image-django.png' %}"
-						     class="img-fluid"
-						     alt="django"
-						     loading="lazy">
-					</div>
-					<div class="col-md-8 pt-5" data-aos="fade-up">
-						<h3>Développement Web avec Django : Rapidité, Robustesse, Fiabilité.</h3>
-						<p class="text-justify">Quand il s'agit de construire des applications web puissantes et
-							évolutives,
-							<a href="https://fr.wikipedia.org/wiki/Django_(framework)">Django</a> se distingue comme
-							l'un des frameworks les plus populaires et les plus appréciés. Alimenté par Python, Django
-							offre une
-							combinaison unique de rapidité, de robustesse et de fiabilité pour transformer vos idées en
-							réalité
-							numérique.</p>
-						<ul>
-							<li><i class="icofont-check"></i> Rapidité de développement.</li>
-							<li><i class="icofont-check"></i> Robustesse et sécurité.</li>
-							<li><i class="icofont-check"></i> Évolutivité et performance.</li>
-						</ul>
-						<p class="text-justify">
-							Le développement web avec Django offre une solution complète pour la construction
-							d'applications web
-							puissantes, robustes et évolutives. Que vous construisiez un site de commerce électronique,
-							une
-							plateforme de médias sociaux ou une application d'entreprise, Django est là pour répondre à
-							vos besoins.
-							Contactez-nous dès aujourd'hui pour découvrir comment notre équipe de développeurs Django
-							peut
-							transformer vos idées en succès numérique.
-						</p>
-					</div>
-				</div>
-
-				<div class="row content">
-					<div class="col-md-4 order-1 order-md-2" data-aos="fade-left">
-						<img src="{% static 'images/img-accueil/business_promotion_isometric_illustration-06.jpg' %}"
-						     class="img-fluid"
-						     alt="illustration-4"
-						     loading="lazy">
-					</div>
-					<div class="col-md-8 pt-5 order-2 order-md-1" data-aos="fade-up">
-						<h3>Le front-end</h3>
-						<p class="font-italic">
-							Le
-							<a href="https://en.wikipedia.org/wiki/Front_end">
-								front-end
-							</a> est la vitrine de votre présence en ligne.
-						</p>
-						<p>
-							nous développons le front-end, utilisant les dernières technologies et les
-							meilleures pratiques pour créer des sites web dynamiques et réactifs .
-						</p>
-						<ul>
-							<li>
-								<i class="icofont-check"></i>
-								HTML5 et CSS3 pour créer des interfaces utilisateur modernes et esthétiques.
-							</li>
-							<li>
-								<i class="icofont-check"></i>
-								Le JavaScript est au cœur de toute expérience web interactive.
-							</li>
-							<li>
-								<i class="icofont-check"></i>
-								Bootstrap pour accélérer le développement et garantir une compatibilité multiplateforme.
-							</li>
-							<li>
-								<i class="icofont-check"></i>
-								Tailwind CSS, nous apprécions sa flexibilité et sa facilité d'utilisation.
-							</li>
-						</ul>
-					</div>
-				</div>
-
-			</div>
-		</section><!-- End Details Section -->
-
-		<!-- ======= Gallery Section ======= -->
-		<section id="gallery" class="gallery">
-			<div class="container">
-
-				<div class="section-title" data-aos="fade-up">
-					<h2>Portfolio</h2>
-					<p>les commandes clients</p>
-				</div>
-
-				<div class="row no-gutters" data-aos="fade-left">
-					{% for gallery in gallery %}
-						{% if gallery.is_published %}
-							<div class="col-lg-3 col-md-4 rounded m-4">
-							<div class="gallery-item  shadow" data-aos="zoom-in" data-aos-delay="100">
-								<a href="{% url 'gallery_single' gallery.id %}">
-									<img src="{{ gallery.image.url }}" alt=""
-									     class="img-fluid rounded"
-									     loading="lazy"
-									     style=" height: 200px; width: 100%">
-								</a>
-							</div>
-						{% endif %}
-					</div>
-					{% endfor %}
-				</div>
-			</div>
-		</section><!-- End Gallery Section -->
-
-		<!-- ======= Testimonials Section ======= -->
-		<section id="testimonials" class="testimonials">
-			<div class="container">
-
-				<div class="owl-carousel testimonials-carousel" data-aos="zoom-in">
-					{% for testimonials in testimonials %}
-						{% if testimonials.is_published %}
-							<div class="testimonial-item">
-								<img src="{{ testimonials.image.url }}"
-								     class="testimonial-img"
-								     alt="image-user"
-								     loading="lazy">
-								<h3>{{ testimonials.name }}</h3>
-								<h4>{{ testimonials.job }}</h4>
-								<p>
-									<i class="bx bxs-quote-alt-left quote-icon-left"></i>
-									{{ testimonials.description | safe }}
-									<i class="bx bxs-quote-alt-right quote-icon-right"></i>
-								</p>
-							</div>
-						{% endif %}
-					{% endfor %}
-
-				</div>
-		</section><!-- End Testimonials Section -->
-
-		<!-- ======= Team Section ======= -->
-		<section id="team" class="team">
-			<div class="container">
-
-				<div class="section-title" data-aos="fade-up">
-					<h2>l'équipe</h2>
-					<p>Dev/Design</p>
-				</div>
-
-				<div class="row g-3" data-aos="fade-left">
-
-					{% for team in team %}
-						<div class="col-12 col-md-6 col-lg-3">
-							{% if team.is_published %}
-								<div class="member" data-aos="zoom-in" data-aos-delay="100">
-									<div class="pic" style="min-height: 300px">
-										<img src="{{ team.image.url }}"
-										     class="img-fluid"
-										     alt="team"
-										     loading="lazy">
-									</div>
-									<div class="member-info">
-										<h4>{{ team.name }}</h4>
-										<span>{{ team.function }}</span>
-										<div class="social">
-											{% if team.twitter %}
-												<a href="{{ team.twitter }}"><i class="icofont-twitter"></i></a>
-											{% endif %}
-											{% if team.facebook %}
-												<a href="{{ team.facebook }}"><i class="icofont-facebook"></i></a>
-											{% endif %}
-											{% if team.instagram %}
-												<a href="{{ team.instagram }}"><i class="icofont-instagram"></i></a>
-											{% endif %}
-											{% if team.linkedin %}
-												<a href="{{ team.linkedin }}"><i class="icofont-linkedin"></i></a>
-											{% endif %}
-										</div>
-									</div>
-								</div>
-							{% endif %}
-						</div>
-					{% endfor %}
-				</div>
-			</div>
-		</section><!-- End Team Section -->
-
-		<!-- ======= F.A.Q Section ======= -->
-		<section id="faq" class="faq section-bg">
-			<div class="container">
-
-				<div class="section-title" data-aos="fade-up">
-					<h2>F.A.Q</h2>
-					<p>Les questions les plus fréquentes</p>
-				</div>
-
-				<div class="faq-list">
-					{% for ask in ask %}
-						{% if ask.is_published %}
-							<ul>
-								<li data-aos="fade-up">
-									<i class="bx bx-help-circle icon-help"></i> <a data-toggle="collapse"
-									                                               class="collapse" href="#faq-list-1">
-									{{ ask.ask | safe }} <i class="bx bx-chevron-down icon-show"></i><i
-										class="bx bx-chevron-up icon-close"></i></a>
-									<div id="faq-list-1" class="collapse show" data-parent=".faq-list">
-										<p>
-											{{ ask.response | safe }}
-										</p>
-									</div>
-								</li>
-							</ul>
-						{% endif %}
-					{% endfor %}
-				</div>
-			</div>
-		</section><!-- End F.A.Q Section -->
-
-	</main><!-- End #main -->
-
-	<!-- Ecommerce Modal-->
-	<div class="modal fade" id="EcommerceModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i class="ri-store-line" style="color: #ffa76e"></i>
-						<span class="m-sm-1"></span>E-commerce
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<div class="section-modal">
-						<h3>Les solutions Clés en Main</h3>
-						<p>Idéal pour les petits projets ou les clients souhaitant une mise en ligne rapide.</p>
-
-						<h4>Shopify</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Simple à utiliser, thèmes variés, paiements intégrés.</li>
-							<li><strong>Limites :</strong> Personnalisation limitée, frais récurrents.</li>
-							<li><strong>Cas d'usage :</strong> Petites boutiques ou entrepreneurs.</li>
-						</ul>
-
-						<h4>WooCommerce (WordPress)</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Gratuit, flexible, riche en plugins.</li>
-							<li><strong>Limites :</strong> Maintenance nécessaire, besoin de compétences techniques.
-							</li>
-							<li><strong>Cas d'usage :</strong> Sites avec blog et e-commerce.</li>
-						</ul>
-
-						<h4>PrestaShop</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Open source, adapté à l'Europe, gestion avancée.</li>
-							<li><strong>Limites :</strong> Complexité de configuration.</li>
-							<li><strong>Cas d'usage :</strong> Moyennes et grandes entreprises.</li>
-						</ul>
-					</div>
-
-					<div class="section-modal">
-						<h3>Développement Sur Mesure</h3>
-						<p>Pour les projets nécessitant une personnalisation avancée ou des fonctionnalités
-							complexes.</p>
-
-						<h4>Django + Django REST Framework</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Sécurisé, hautement personnalisable.</li>
-							<li><strong>Cas d'usage :</strong> Plateformes avec dashboards et intégrations spécifiques.
-							</li>
-						</ul>
-
-						<h4>React.js + Headless CMS</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Expérience utilisateur dynamique, front-end indépendant.
-							</li>
-							<li><strong>Cas d'usage :</strong> Sites interactifs avec gestion de contenu.</li>
-						</ul>
-
-						<h4>Laravel</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Développement rapide, outils natifs pour les paiements.
-							</li>
-							<li><strong>Cas d'usage :</strong> Projets nécessitant une gestion personnalisée.</li>
-						</ul>
-					</div>
-
-					<div class="section-modal">
-						<h3>Outils Complémentaires</h3>
-						<ul>
-							<li><span class="highlight">Paiements :</span> Stripe, PayPal, Mollie.</li>
-							<li><span class="highlight">Logistique :</span> ShipStation, EasyPost.</li>
-							<li><span class="highlight">SEO :</span> Optimisation via Lighthouse, Google Analytics.</li>
-						</ul>
-					</div>
-
-					<div class="section-modal">
-						<h3>Conseils</h3>
-						<p>Assurez-vous de :</p>
-						<ul>
-							<li>Définir un <strong>cahier des charges</strong> clair.</li>
-							<li>Choisir une solution adaptée au <strong>budget</strong> et aux
-								<strong>objectifs</strong>.
-							</li>
-							<li>Sécuriser le site avec un certificat SSL et respecter le RGPD.</li>
-						</ul>
-					</div>
-
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- App Dashboard Modal -->
-	<div class="modal fade" id="DashboardModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i><img src="/static/icons/icons8-web-64.png" style="height: 27px" alt="phone"></i>
-						<span class="m-sm-1"></span>Application de bureau
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<div class="section-modal">
-						<h3>Frameworks Populaires pour les Applications de Bureau</h3>
-						<p>Python offre plusieurs bibliothèques adaptées au développement d'applications de bureau :</p>
-
-						<h4>PyQt</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Interface utilisateur riche, prise en charge
-								multiplateforme (Windows, macOS, Linux).
-							</li>
-							<li><strong>Cas d'usage :</strong> Logiciels nécessitant des interfaces graphiques
-								complexes.
-							</li>
-						</ul>
-
-						<h4>Tkinter</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Facile à apprendre, inclus dans Python par défaut.</li>
-							<li><strong>Cas d'usage :</strong> Projets simples ou éducatifs.</li>
-						</ul>
-
-						<h4>Kivy</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Conçu pour des interfaces modernes et tactiles, supporte
-								Android et iOS.
-							</li>
-							<li><strong>Cas d'usage :</strong> Applications mobiles et desktop avec une seule base de
-								code.
-							</li>
-						</ul>
-
-						<h4>PySide</h4>
-						<ul>
-							<li><strong>Avantages :</strong> Similaire à PyQt mais sous licence libre par défaut.</li>
-							<li><strong>Cas d'usage :</strong> Développement open source ou propriétaire.</li>
-						</ul>
-					</div>
-
-					<!-- SECTION 2: Fonctionnalités Clés -->
-					<div class="section-modal">
-						<h3>Fonctionnalités Clés pour Vos Applications</h3>
-						<p>Les fonctionnalités essentielles pour des applications performantes :</p>
-						<ul>
-							<li><strong>Interfaces utilisateur dynamiques :</strong> Créez des interfaces intuitives
-								avec des boutons, menus, formulaires, etc.
-							</li>
-							<li><strong>Base de données :</strong> Intégrez des bases comme <span class="highlight">SQLite</span>,
-								<span class="highlight">PostgreSQL</span>, ou <span class="highlight">MySQL</span>.
-							</li>
-							<li><strong>Génération de fichiers :</strong> Exportez vers des formats comme Excel, PDF ou
-								JSON.
-							</li>
-							<li><strong>Connexion réseau :</strong> Intégrez des fonctionnalités comme les API REST ou
-								la synchronisation cloud.
-							</li>
-							<li><strong>Multithreading :</strong> Garantissez la fluidité pour les tâches de longue
-								durée.
-							</li>
-						</ul>
-					</div>
-
-					<!-- SECTION 3: Bonnes Pratiques -->
-					<div class="section-modal">
-						<h3>Bonnes Pratiques pour le Développement</h3>
-						<ul>
-							<li><strong>Architecture MVC :</strong> Séparez la logique métier, la vue et le contrôleur
-								pour une maintenance simplifiée.
-							</li>
-							<li><strong>Tests unitaires :</strong> Utilisez <span class="highlight">pytest</span> ou
-								<span class="highlight">unittest</span> pour garantir la fiabilité du code.
-							</li>
-							<li><strong>Documentation :</strong> Commentez et documentez chaque module pour faciliter la
-								compréhension.
-							</li>
-							<li><strong>Accessibilité :</strong> Adaptez votre interface pour différents utilisateurs
-								(thèmes, raccourcis clavier).
-							</li>
-							<li><strong>Portabilité :</strong> Testez votre application sur plusieurs systèmes
-								d'exploitation.
-							</li>
-						</ul>
-					</div>
-
-					<!-- SECTION 4: Cas d'Usage -->
-					<div class="section-modal">
-						<h3>Cas d'Usage des Applications de Bureau</h3>
-						<ul>
-							<li><strong>ERP et Gestion d'Entreprise :</strong> Facturation, gestion des stocks, suivi
-								des clients.
-							</li>
-							<li><strong>Logiciels Éducatifs :</strong> Environnements interactifs pour l'apprentissage.
-							</li>
-							<li><strong>Outils de Visualisation :</strong> Tableaux de bord et graphiques personnalisés.
-							</li>
-							<li><strong>Applications Personnelles :</strong> Gestion de projets, trackers d'activités,
-								etc.
-							</li>
-						</ul>
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- App Web Modal-->
-	<div class="modal fade" id="AppWebModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i><img src="/static/icons/icons8-web-64.png" style="height: 27px" alt="web"></i>
-						<span class="m-sm-1"></span>Application Web
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<!-- Section 1: Site Vitrine -->
-					<section id="vitrine" class="mb-5 section-modal">
-						<h3>Création de Sites Web Vitrine</h3>
-						<p>
-							Pour petites entreprises, indépendants, associations, artisans.<br>
-							<strong>Objectif :</strong> Présenter votre activité, vos services et permettre à vos
-							clients de vous contacter facilement.
-						</p>
-						<ul>
-							<li>Design personnalisé et responsive</li>
-							<li>Formulaire de contact dynamique</li>
-							<li>Blog ou actualités</li>
-							<li>Optimisation SEO pour un bon référencement</li>
-						</ul>
-						<p><strong>Technologies :</strong> HTML5, CSS3, JavaScript, Django, Flask ou WordPress.</p>
-					</section>
-
-					<!-- Section 2: E-commerce -->
-					<section id="ecommerce" class="mb-5 section-modal">
-						<h3>Solutions E-Commerce</h3>
-						<p>
-							Pour commerçants, artisans, startups souhaitant vendre en ligne.<br>
-							<strong>Objectif :</strong> Développer une boutique en ligne performante et sécurisée.
-						</p>
-						<ul>
-							<li>Catalogue produits avec filtres et recherche avancée</li>
-							<li>Paiement sécurisé via Stripe ou PayPal</li>
-							<li>Gestion des stocks en temps réel</li>
-							<li>Tableau de bord pour suivre les ventes</li>
-						</ul>
-						<p><strong>Technologies :</strong> Django avec DRF, React ou Shopify.</p>
-					</section>
-
-					<!-- Section 3: Applications de Gestion -->
-					<section id="gestion" class="mb-5 section-modal">
-						<h3>Applications Web de Gestion</h3>
-						<p>
-							Pour entreprises ayant des besoins spécifiques en gestion.<br>
-							<strong>Objectif :</strong> Automatiser et simplifier vos processus métiers.
-						</p>
-						<ul>
-							<li>Gestion des clients et des devis</li>
-							<li>Suivi des projets et des tâches</li>
-							<li>Tableaux de bord pour KPIs</li>
-							<li>Notifications automatisées</li>
-						</ul>
-						<p><strong>Technologies :</strong> Django, Flask, Vue.js ou React.</p>
-					</section>
-
-					<!-- Section 4: Réservation -->
-					<section id="reservation" class="mb-5 section-modal">
-						<h3>Applications Web de Réservation</h3>
-						<p>
-							Pour restaurants, hôtels, coiffeurs ou salles de sport.<br>
-							<strong>Objectif :</strong> Permettre à vos clients de réserver facilement vos services.
-						</p>
-						<ul>
-							<li>Calendrier interactif avec gestion des créneaux</li>
-							<li>Notifications automatiques de confirmation</li>
-							<li>Paiement en ligne sécurisé</li>
-							<li>Interface utilisateur intuitive</li>
-						</ul>
-						<p><strong>Technologies :</strong> Django, React ou outils adaptés.</p>
-					</section>
-
-					<!-- Section 5: Plateformes Collaboratives -->
-					<section id="plateforme" class="mb-5 section-modal">
-						<h3>Plateformes Communautaires</h3>
-						<p>
-							Pour startups ou entreprises souhaitant créer des espaces collaboratifs.<br>
-							<strong>Objectif :</strong> Créer des environnements où les utilisateurs peuvent interagir.
-						</p>
-						<ul>
-							<li>Inscription et gestion de profil</li>
-							<li>Espaces de discussion (forum, chat, groupes)</li>
-							<li>Fonctionnalités sociales (likes, commentaires, partages)</li>
-							<li>Gestion de contenu généré par les utilisateurs</li>
-						</ul>
-						<p><strong>Technologies :</strong> Django Rest Framework, Vue.js ou Angular.</p>
-					</section>
-
-					<!-- Section 6: Data Visualization -->
-					<section id="visualisation" class="mb-5 section-modal">
-						<h3>Applications Web de Data Visualization</h3>
-						<p>
-							Pour entreprises ayant besoin de traiter des données complexes.<br>
-							<strong>Objectif :</strong> Simplifier l’analyse des données grâce à des visualisations
-							claires et interactives.
-						</p>
-						<ul>
-							<li>Tableaux et graphiques interactifs</li>
-							<li>Exportation des données (Excel, PDF)</li>
-							<li>Alertes automatisées basées sur les données</li>
-							<li>Visualisation en temps réel</li>
-						</ul>
-						<p><strong>Technologies :</strong> Python (Pandas, Matplotlib), Plotly, Dash, React.</p>
-					</section>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- db modal -->
-	<div class="modal fade" id="dbModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i class="ri-database-2-line" style="color: #47aeff;"></i>
-						<span class="m-sm-1"></span>Gestion de data base
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<!-- Section 1: Conception et Architecture -->
-					<section id="conception" class="mb-5 section-modal">
-						<h3>Conception et Architecture de Bases de Données</h3>
-						<p>
-							<strong>Objectif :</strong> Concevoir des bases de données robustes et évolutives adaptées à
-							vos besoins métiers.
-						</p>
-						<ul>
-							<li>Analyse des besoins métiers</li>
-							<li>Modélisation des données (schéma relationnel, diagrammes ERD)</li>
-							<li>Choix des technologies adaptées (SQL ou NoSQL)</li>
-							<li>Optimisation pour la performance et la scalabilité</li>
-						</ul>
-						<p><strong>Technologies :</strong> MySQL, PostgreSQL, MongoDB, SQLite.</p>
-					</section>
-
-					<!-- Section 2: Administration des Bases de Données -->
-					<section id="administration" class="mb-5 section-modal">
-						<h3>Administration des Bases de Données</h3>
-						<p>
-							<strong>Objectif :</strong> Maintenir vos bases de données performantes, sécurisées et
-							disponibles.
-						</p>
-						<ul>
-							<li>Installation et configuration des serveurs de bases de données</li>
-							<li>Gestion des utilisateurs et des permissions</li>
-							<li>Sauvegardes et restaurations régulières</li>
-							<li>Surveillance et optimisation des performances</li>
-						</ul>
-						<p><strong>Technologies :</strong> PostgreSQL, MySQL, MariaDB, Oracle DB.</p>
-					</section>
-
-					<!-- Section 3: Migration et Transformation des Données -->
-					<section id="migration" class="mb-5  section-modal">
-						<h3>Migration et Transformation des Données</h3>
-						<p>
-							<strong>Objectif :</strong> Migrer vos données d’un système à un autre ou transformer vos
-							données pour de nouveaux besoins.
-						</p>
-						<ul>
-							<li>Migration entre bases de données SQL et NoSQL</li>
-							<li>Transformation des données (ETL : Extract, Transform, Load)</li>
-							<li>Nettoyage et enrichissement des données</li>
-							<li>Réduction des temps d’arrêt (downtime minimal)</li>
-						</ul>
-						<p><strong>Technologies :</strong> Talend, Apache Airflow, Python (Pandas, SQLAlchemy).</p>
-					</section>
-
-					<!-- Section 4: Sécurisation des Données -->
-					<section id="securite" class="mb-5 section-modal">
-						<h3>Sécurisation des Bases de Données</h3>
-						<p>
-							<strong>Objectif :</strong> Protéger vos données sensibles contre les menaces et respecter
-							les normes en vigueur.
-						</p>
-						<ul>
-							<li>Mise en place de politiques de sauvegarde</li>
-							<li>Chiffrement des données au repos et en transit</li>
-							<li>Détection et prévention des intrusions</li>
-							<li>Respect des normes RGPD et PCI-DSS</li>
-						</ul>
-						<p><strong>Technologies :</strong> SSL/TLS, PostgreSQL avec chiffrement, outils de monitoring
-							(Datadog, Zabbix).</p>
-					</section>
-
-					<!-- Section 5: Optimisation des Performances -->
-					<section id="optimisation" class="mb-5 section-modal">
-						<h3>Optimisation des Performances</h3>
-						<p>
-							<strong>Objectif :</strong> Améliorer la rapidité et l’efficacité de vos bases de données.
-						</p>
-						<ul>
-							<li>Indexation des colonnes pour accélérer les requêtes</li>
-							<li>Analyse et réécriture des requêtes SQL</li>
-							<li>Partitionnement des tables volumineuses</li>
-							<li>Cache des requêtes pour réduire la charge</li>
-						</ul>
-						<p><strong>Technologies :</strong> PostgreSQL, Redis, Memcached.</p>
-					</section>
-
-					<!-- Section 6: Analyse et Visualisation des Données -->
-					<section id="visualisation" class="mb-5 section-modal">
-						<h3>Analyse et Visualisation des Données</h3>
-						<p>
-							<strong>Objectif :</strong> Exploitez vos données pour des prises de décision éclairées.
-						</p>
-						<ul>
-							<li>Création de tableaux de bord dynamiques</li>
-							<li>Requêtes avancées pour l’analyse de données</li>
-							<li>Visualisation des données en temps réel</li>
-							<li>Exportation des données (PDF, Excel, CSV)</li>
-						</ul>
-						<p><strong>Technologies :</strong> Tableau, Power BI, Python (Matplotlib, Seaborn).</p>
-					</section>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Sur mesure modal -->
-	<div class="modal fade" id="SurMesureModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i> <img src="/static/icons/Sur-mesure-48.png" style="height: 26px" alt="phone"></i>
-						<span class="m-sm-1"></span>Sur mesure
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<section class="section-modal">
-						<h3>Pourquoi du Sur-Mesure ?</h3>
-						<p>
-							Chaque entreprise a des besoins spécifiques. Que vous soyez une petite entreprise, une
-							startup ou une grande société, je conçois des applications qui répondent exactement à vos
-							attentes :
-						</p>
-						<ul>
-							<li>Fonctionnalités personnalisées selon votre secteur d'activité</li>
-							<li>Design et expérience utilisateur adaptés à votre audience</li>
-							<li>Intégration avec vos outils existants (CRM, ERP, etc.)</li>
-						</ul>
-					</section>
-
-					<section class="mt-4 section-modal">
-						<h3>Un Processus Collaboratif</h3>
-						<p>
-							Je travaille en étroite collaboration avec vous tout au long du projet :
-						</p>
-						<ol>
-							<li><strong>Analyse :</strong> Comprendre vos besoins et vos objectifs.</li>
-							<li><strong>Prototypage :</strong> Vous fournir une vision claire avant le développement.
-							</li>
-							<li><strong>Développement :</strong> Conception d'une solution robuste et évolutive.</li>
-							<li><strong>Suivi :</strong> Maintenance et évolutions futures selon vos besoins.</li>
-						</ol>
-					</section>
-
-					<section class="mt-4 section-modal">
-						<h3>Avantages d'une Solution sur Mesure</h3>
-						<ul>
-							<li>Gain de productivité grâce à des outils adaptés</li>
-							<li>Amélioration de l'expérience client</li>
-							<li>Possibilité d'évolution au fil de la croissance de votre entreprise</li>
-						</ul>
-					</section>
-
-					<section class="mt-4 section-modal">
-						<div class="alert alert-success text-center">
-							<h3>Prêt à démarrer votre projet ?</h3>
-							<p>Contactez-moi pour discuter de vos idées et trouver la solution qui vous
-								correspond !</p>
-						</div>
-					</section>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- appMobile modal -->
-	<div class="modal fade" id="AppMobileModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<!-- Conteneur flex pour l'alignement de l'icône et du texte -->
-					<div class="icon-box d-flex align-items-center" data-aos="zoom-in" data-aos-delay="300"
-					     style="font-size: 30px">
-						<!-- Icône et texte à l'intérieur du h1 -->
-						<i> <img src="/static/icons/icons8-smartphone-64.png" style="height: 26px" alt="phone"></i>
-						<span class="m-sm-1"></span>Application mobile
-					</div>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body" style="background: #1d2945eb">
-					<!-- Section 1: Développement Mobile Natif -->
-					<section id="natif" class="mb-5 section-modal">
-						<h3>Développement Mobile Natif</h3>
-						<p>
-							<strong>Objectif :</strong> Créer des applications performantes en tirant parti des
-							fonctionnalités natives des plateformes mobiles.
-						</p>
-						<ul>
-							<li>Applications optimisées pour Android et iOS</li>
-							<li>Intégration des fonctionnalités natives (GPS, caméra, notifications, etc.)</li>
-							<li>Expérience utilisateur fluide et réactive</li>
-						</ul>
-						<p><strong>Technologies :</strong> Java, Kotlin, Swift.</p>
-					</section>
-
-					<!-- Section 2: Développement Mobile Hybride -->
-					<section id="hybride" class="mb-5 section-modal">
-						<h3>Développement Mobile Hybride</h3>
-						<p>
-							<strong>Objectif :</strong> Réduire les coûts et les délais de développement grâce à des
-							technologies multiplateformes.
-						</p>
-						<ul>
-							<li>Une seule base de code pour Android et iOS</li>
-							<li>Intégration rapide et déploiement simplifié</li>
-							<li>Applications légères et performantes</li>
-						</ul>
-						<p><strong>Technologies :</strong> React Native, Flutter, Ionic.</p>
-					</section>
-
-					<!-- Section 3: Applications Web Progressives (PWA) -->
-					<section id="pwa" class="mb-5 section-modal">
-						<h3>Applications Web Progressives (PWA)</h3>
-						<p>
-							<strong>Objectif :</strong> Offrir une expérience mobile similaire à une application native,
-							directement depuis le navigateur.
-						</p>
-						<ul>
-							<li>Applications accessibles sans téléchargement</li>
-							<li>Compatible avec tous les appareils (mobile, tablette, ordinateur)</li>
-							<li>Fonctionnalités hors ligne grâce au cache</li>
-						</ul>
-						<p><strong>Technologies :</strong> Angular, React, Vue.js, Service Workers.</p>
-					</section>
-
-					<!-- Section 4: Conception UI/UX -->
-					<section id="design" class="mb-5 section-modal">
-						<h3>Conception UI/UX</h3>
-						<p>
-							<strong>Objectif :</strong> Créer des interfaces ergonomiques et esthétiques pour garantir
-							la satisfaction des utilisateurs.
-						</p>
-						<ul>
-							<li>Design intuitif et moderne</li>
-							<li>Prototypes interactifs avant développement</li>
-							<li>Respect des standards de design pour iOS et Android</li>
-						</ul>
-						<p><strong>Outils :</strong> Figma, Adobe XD, Sketch.</p>
-					</section>
-
-					<!-- Section 5: Maintenance et Évolution -->
-					<section id="maintenance" class="mb-5 section-modal">
-						<h3>Maintenance et Évolution</h3>
-						<p>
-							<strong>Objectif :</strong> Assurer la pérennité et la mise à jour de vos applications
-							mobiles.
-						</p>
-						<ul>
-							<li>Corrections de bugs</li>
-							<li>Mises à jour régulières pour supporter les nouvelles versions d'Android/iOS</li>
-							<li>Ajout de nouvelles fonctionnalités selon vos besoins</li>
-						</ul>
-						<p><strong>Technologies :</strong> CI/CD (Intégration Continue), Firebase, App Store/Google
-							Play.</p>
-					</section>
-
-					<!-- Section 6: Intégration avec les Systèmes Externes -->
-					<section id="integration" class="mb-5 section-modal">
-						<h3>Intégration avec les Systèmes Externes</h3>
-						<p>
-							<strong>Objectif :</strong> Connecter votre application avec des systèmes tiers pour des
-							fonctionnalités avancées.
-						</p>
-						<ul>
-							<li>API REST et GraphQL</li>
-							<li>Services cloud (AWS, Google Cloud, Azure)</li>
-							<li>Passerelles de paiement (Stripe, PayPal)</li>
-						</ul>
-						<p><strong>Technologies :</strong> REST API, GraphQL, Firebase.</p>
-					</section>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-general">
-						<a class="text-white" href="{% url 'contact' %}">Contact</a>
-					</button>
-					<button type="button" class="btn btn-general" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
+{% extends 'site/public.html' %}
+{% load static portfolio %}
+{% block extra %}
+<link rel="stylesheet" href="{% static 'bds/home.css' %}">
+<script defer src="{% static 'bds/home.js' %}"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bélier Développement Solution","url":"{{ request.scheme }}://{{ request.get_host|escapejs }}{% url 'index' %}","telephone":"+33673212272","email":"contact@bds38.com","address":{"@type":"PostalAddress","addressLocality":"Aoste","addressRegion":"Isère","postalCode":"38490","addressCountry":"FR"}}
+</script>
 {% endblock %}
+{% block content %}
+<div class="home">
+  <!-- Présentation et carrousel des réalisations -->
+  <div class="home-hero dark">
+    <section class="split">
+      <div>
+        <small>Luc Bélier · Développeur freelance</small>
+        <h1>
+	        Sites web et<br> applications<br> <span>sur mesure.</span>
+        </h1>
+        <p>Depuis Aoste, en Isère, je conçois des sites pour trouver de nouveaux clients et des applications pour simplifier le quotidien de votre équipe.</p>
+        <div class="home-actions">
+          <a class="button" href="{% url 'your-project' %}">Demander un devis <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="#gallery">Mes réalisations <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      {% if gallery.0.image %}
+        <div class="showcase" role="region" aria-label="Projets à découvrir">
+          <div class="browser-bar" aria-hidden="true">
+            <i></i><i></i><i></i><span>portfolio / bds</span><b>&lt;/&gt;</b>
+          </div>
+          <div aria-live="polite">
+            {% for project in gallery|slice:":4" %}
+              {% if project.image %}
+              <a class="showcase-slide" href="{% url 'gallery_single' project.pk %}" {% if not forloop.first %}hidden{% endif %}>
+                <div class="showcase-image">
+                  <img {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{{ project.image|preview_url }}" alt="">
+                  {% if project.mobile %}<img class="showcase-phone" src="{{ project.mobile|preview_url }}" loading="lazy" alt="Version mobile">{% endif %}
+                </div>
+                <span class="showcase-name">{{ project.name }} <span aria-hidden="true">↗</span></span>
+              </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="showcase-controls" hidden>
+            <span class="showcase-index" aria-hidden="true"></span>
+            <button type="button" aria-label="Projet précédent" data-step="-1">←</button>
+            <button type="button" aria-label="Projet suivant" data-step="1">→</button>
+          </div>
+        </div>
+      {% else %}
+        <img class="home-code" src="{% static 'bds/code.svg' %}" alt="">
+      {% endif %}
+    </section>
+  </div>
 
+  <!-- Prestations et tarifs -->
+  <section id="features">
+    <small>Prestations</small>
+    <h2>Que souhaitez-vous créer ?</h2>
+    <div class="home-services">
+      {% for slug, service in services.items %}
+      <a class="home-service" href="{% url 'service' slug %}">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {% if slug == 'site-vitrine' %}
+              <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M8 9v11"/>
+            {% elif slug == 'e-commerce' %}
+              <path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>
+            {% elif slug == 'application-metier' %}
+              <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="12" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 20h7"/>
+            {% else %}
+              <path d="M3 11a9 9 0 0 1 15-6l2 2m0-5v5h-5m6 6a9 9 0 0 1-15 6l-2-2m0 5v-5h5m4-10-4 6h6l-4 5"/>
+            {% endif %}
+          </svg>
+          <span aria-hidden="true">↗</span>
+        </div>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.intro }}</p>
+        {% if service.price %}<strong>À partir de {{ service.price }}</strong>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
 
+  <div class="home-portfolio">
+    <!-- Réalisations publiées et avis clients -->
+    <section id="gallery">
+      <small>Portfolio</small>
+      <h2>Mes réalisations</h2>
+      {% if gallery %}
+        {% include 'site/projects.html' with projects=gallery %}
+      {% else %}
+        <a href="#suivi">Explorer la démonstration de l’espace client ↓</a>
+      {% endif %}
+      {% if testimonials %}
+        <div class="home-reviews">
+          <small>Témoignages</small>
+          <h2>Les clients en parlent</h2>
+          <div class="grid">
+            {% for review in testimonials %}
+            <figure>
+              <blockquote>{{ review.description|card_markup }}</blockquote>
+              <figcaption>
+                {% if review.image %}<img src="{{ review.image.url }}" loading="lazy" alt="" width="44" height="44">{% endif %}
+                <span>{{ review.name }}{% if review.job %}<span>{{ review.job }}</span>{% endif %}</span>
+              </figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </section>
+  </div>
 
+  <!-- Méthode de travail -->
+  <section id="about">
+    <small id="team">Ma méthode</small>
+    <h2>De la première idée à la mise en ligne</h2>
+    <ol class="home-steps">
+      <li><h3>Cadrage</h3><p>Nous définissons ensemble vos priorités et les besoins des utilisateurs. Je vous propose un devis détaillé.</p></li>
+      <li><h3>Développement</h3><p>Vous testez les écrans et les fonctions clés au fil du projet. Vos retours orientent les ajustements.</p></li>
+      <li><h3>Livraison</h3><p>Nous vérifions les parcours sur ordinateur et mobile. Je vous montre comment administrer votre outil.</p></li>
+    </ol>
+    {% for member in team %}<details><summary>{{ member.name }} · {{ member.function }}</summary>{{ member.description|card_markup }}</details>{% endfor %}
+  </section>
 
+  <div class="home-tracking dark">
+    <!-- Suivi après livraison -->
+    <section id="suivi" class="split">
+      <div>
+        <small>Espace client</small>
+        <h2>Gardez le fil de votre projet.</h2>
+        <p>Suivez l’avancement des travaux, retrouvez vos documents et ouvrez un ticket pour me signaler un problème.</p>
+        <a class="button" href="{% url 'account' %}">Accéder à mon espace →</a>
+      </div>
+      {% include 'site/demo.html' %}
+    </section>
+  </div>
+
+  <!-- Questions fréquentes -->
+  <section class="split top home-questions">
+    <div>
+      <small>Budget et délais</small>
+      <h2>Combien prévoir ?</h2>
+      <p>Le prix dépend des écrans à créer, des outils à connecter et des données à reprendre. Indiquez votre budget et les fonctions qui comptent le plus pour vous.</p>
+      <a class="button" href="{% url 'your-project' %}">Préparer mon devis →</a>
+    </div>
+    <div id="faq">
+      <small>FAQ</small>
+      <h2>Questions fréquentes</h2>
+      {% for item in ask %}
+        <details><summary>{{ item.ask|card_markup:"inline" }}</summary>{{ item.response|card_markup }}</details>
+      {% empty %}
+        <details><summary>Que préparer avant le premier échange ?</summary>Décrivez le problème à résoudre, les personnes concernées et la date visée. Un exemple de votre processus actuel est utile.</details>
+        <details><summary>Puis-je faire évoluer un outil existant ?</summary>Oui. Indiquez les technologies utilisées et ce que vous souhaitez conserver pour que je puisse étudier la reprise.</details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Actualité et vidéo facultatives -->
+  {% if a_la_une.en_ligne or video %}
+  <section class="home-news">
+    <small>À la une</small>
+    {% if a_la_une.en_ligne %}<h2>{{ a_la_une.title }}</h2>{{ a_la_une.text|safe }}<h3>{{ a_la_une.title_2 }}</h3>{{ a_la_une.text_2|safe }}{% endif %}
+    {% if video %}<a href="https://www.youtube.com/watch?v={{ video.video_id|urlencode }}">Voir la vidéo · {{ video.name }} ↗</a>{% endif %}
+  </section>
+  {% endif %}
+
+  <!-- Prise de contact -->
+  <section class="home-contact dark">
+    <div><small>Contact</small><h2>Une idée à concrétiser ?</h2></div>
+    <a class="button" href="{% url 'contact' %}">Écrire à Luc <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
+{% endblock %}

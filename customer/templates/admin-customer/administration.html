@@ -1,141 +1,31 @@
 {% extends "base.html" %}
-{% load custom_filter_form %}
 {% load static %}
-
-{% block title %} Liste des clients {% endblock %}
-
+{% block title %}Administration | BDS{% endblock %}
+{% block extra_head %}
+	<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-	<section id="hero">
-		<svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-		     viewBox="0 24 150 28 " preserveAspectRatio="none">
-			<defs>
-				<path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-			</defs>
-			<g class="wave1">
-				<use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-			</g>
-			<g class="wave2">
-				<use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-			</g>
-			<g class="wave3">
-				<use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-			</g>
-		</svg>
-	</section>
-	<!-- End Hero -->
-	<div class="container-fluid">
-		<div class="row min-vh-100 mx-0 g-3">
-			<div class="col-lg-3 col-md-3 col-12 mt-5">
-				<aside class="sidebar">
-					<ul
-							class="sidebar-menu"
-							hx-on:click="
-                          const btn = event.target.closest('button');
-                          if(!btn) return;
-                          document.querySelectorAll('.sidebar-menu button').forEach(b => b.classList.remove('active'));
-                          btn.classList.add('active');
-                        "
-					>
-						<li>
-							<button type="button"
-							        class="{% if request.GET.section != 'messages' and request.GET.section != 'devis' %}active{% endif %}"
-							        hx-get="{% url 'customer:dashboard' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML">
-								📊 Tableau de bord
-							</button>
-						</li>
-
-						<li>
-							<button type="button"
-							        hx-get="{% url 'customer:members' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML"
-							>👤 Clients
-							</button>
-						</li>
-
-						<li>
-							<button type="button"
-							        hx-get="{% url 'customer:project' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML"
-							>💻 Projets
-							</button>
-						</li>
-
-						<li>
-							<button type="button"
-							        hx-get="{% url 'customer:add_documents_clients_partial' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML"
-							>📃 Ajout de documents
-							</button>
-						</li>
-
-						<li>
-							<button type="button"
-							        class="{% if request.GET.section == 'messages' %}active{% endif %}"
-							        hx-get="{% url 'customer:messages_clients_partial' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML">
-								✉️ Messages
-
-								{% if messages_clients_count %}
-									<span class="badge text-bg-secondary">
-                                        Nouveau {{ messages_clients_count }}
-                                    </span>
-								{% endif %}
-							</button>
-						</li>
-
-						<li>
-							<button type="button"
-							        class="{% if request.GET.section == 'devis' %}active{% endif %}"
-							        hx-get="{% url 'customer:devis_clients_partial' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML">
-								💶 Demande de devis
-								{% if devis_count %}
-									<span class="badge text-bg-secondary">
-										Nouveau {{ devis_count }}
-									</span>
-								{% endif %}
-
-							</button>
-						</li>
-						<li>
-							<button type="button"
-							        hx-get="{% url 'customer:tickets_partial' %}"
-							        hx-target="#adminContent"
-							        hx-swap="innerHTML">
-
-								🪪 Tickets
-
-								{% if tickets_count %}
-									<span class="badge text-bg-danger">
-                                {{ tickets_count }}
-                            </span>
-								{% endif %}
-
-							</button>
-						</li>
-					</ul>
-				</aside>
-			</div>
-			<div class="col-lg-9 col-md-9 col-12 mt-5">
-				<main
-						class="content-area"
-						id="adminContent"
-						hx-get="{% if request.GET.section == 'messages' %}{% url 'customer:messages_clients_partial' %}
-								{% elif request.GET.section == 'devis' %}{% url 'customer:devis_clients_partial' %}
-								{% else %}{% url 'customer:dashboard' %}{% endif %}"
-						hx-trigger="load"
-						hx-swap="innerHTML"
-				></main>
-
+	<div class="desk" hx-history="false">
+		<div class="desk-layout">
+			<aside class="desk-nav">
+				<div class="desk-brand"><span>Administration</span><strong>Gestion client</strong></div>
+				<nav aria-label="Administration" hx-target="#adminContent" hx-swap="innerHTML" hx-push-url="true">
+					{% for key, title, icon, count in navigation %}
+						<a href="{% url 'customer:administration' %}?section={{ key }}"
+						   hx-get="{% url 'customer:administration' %}?section={{ key }}"
+						   data-panel="{{ key }}" {% if current_section == key %}aria-current="page"{% endif %}>
+							<i class="bi bi-{{ icon }}" aria-hidden="true"></i>{{ title }}
+							{% if count %}<span class="desk-count">{{ count }}</span>{% endif %}
+						</a>
+					{% endfor %}
+				</nav>
+			</aside>
+			<div class="desk-work">
+				<p class="desk-error" role="alert" hidden>Chargement impossible. <a
+						href="{% url 'customer:administration' %}">Revenir au tableau de bord</a></p>
+				<main id="adminContent" tabindex="-1">{% include section_template %}</main>
 				<div id="modalHost"></div>
 			</div>
 		</div>
 	</div>
+
 {% endblock %}

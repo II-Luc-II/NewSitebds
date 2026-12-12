@@ -1,0 +1,66 @@
+{% extends "site/public.html" %}
+{% load static widget_tweaks %}
+{% block title %}Mon profil | BDS{% endblock %}
+{% block description %}Mes coordonnées et mes préférences dans l’espace client BDS.{% endblock %}
+{% block extra %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{% static 'bds/contact.css' %}">
+<link rel="stylesheet" href="{% static 'bds/profile.css' %}">
+<script defer src="{% static 'bds/profile.js' %}"></script>
+{% endblock %}
+{% block content %}
+<div class="contact-page">
+  <section class="contact-sheet profile-sheet">
+    <div class="contact-intro"><small>Espace client</small>
+
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p>Gardez vos coordonnées à jour et choisissez les actualités que vous souhaitez recevoir.</p>
+    <a class="contact-quote" href="{% url 'account' %}">← Espace client</a>
+    </div>
+    <form class="profile-panel" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+      <div class="profile-photo">
+        <div class="profile-avatar" aria-hidden="true">
+          {% if customer.image %}<img src="{{ customer.image.url }}" alt="">{% else %}
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 7 0 0 1 16 0v3"/></svg>
+          {% endif %}
+        </div>
+        <div><label for="{{ form.image.id_for_label }}">Photo de profil (facultatif)</label>
+          {{ form.image }}{{ form.image.errors }}
+        </div>
+      </div>
+      <h2>Mes coordonnées</h2>
+      <div class="profile-fields">
+        <div><label for="{{ form.first_name.id_for_label }}">Prénom</label>
+          {{ form.first_name|attr:"autocomplete:given-name" }}{{ form.first_name.errors }}</div>
+        <div><label for="{{ form.last_name.id_for_label }}">Nom</label>
+          {{ form.last_name|attr:"autocomplete:family-name" }}{{ form.last_name.errors }}</div>
+        <div><label for="{{ form.mail.id_for_label }}">E-mail de contact</label>
+          {{ form.mail|attr:"type:email"|attr:"autocomplete:email" }}{{ form.mail.errors }}</div>
+        <div><label for="{{ form.phone.id_for_label }}">Téléphone</label>
+          {{ form.phone|attr:"type:tel"|attr:"autocomplete:tel" }}{{ form.phone.errors }}</div>
+        <div><label for="{{ form.entreprise.id_for_label }}">Entreprise (facultatif)</label>
+          {{ form.entreprise|attr:"autocomplete:organization" }}{{ form.entreprise.errors }}</div>
+        <div><label for="{{ form.address.id_for_label }}">Adresse</label>
+          {{ form.address|attr:"list:profile-addresses"|attr:"autocomplete:street-address" }}
+          <datalist id="profile-addresses"></datalist>{{ form.address.errors }}</div>
+      </div>
+      <h2>Mes préférences</h2>
+      <div class="profile-option">{{ form.agree_terms }}
+        <label for="{{ form.agree_terms.id_for_label }}">J’accepte la <a href="{% url 'privacy' %}" target="_blank" rel="noopener">politique de confidentialité</a> et le traitement de mes données personnelles.</label>
+      </div>
+      {{ form.agree_terms.errors }}
+      <div class="profile-option">{{ form.newsletter }}
+        <label for="{{ form.newsletter.id_for_label }}">Je souhaite recevoir les actualités de BDS{% if user.email %} à l’adresse {{ user.email }}{% endif %}.</label>
+      </div>
+      {{ form.newsletter.errors }}
+      <div class="profile-actions">
+        <button type="submit">{% block submit %}{% endblock %}</button>
+        <a href="{% url 'account' %}">Annuler</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

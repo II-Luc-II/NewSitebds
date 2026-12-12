@@ -1,165 +1,46 @@
-{% extends "base.html" %}
+{% extends 'site/public.html' %}
+{% block title %}Préparer un devis web | BDS{% endblock %}
+{% block description %}Décrivez votre besoin, votre budget et votre calendrier pour recevoir une proposition personnalisée de Luc Bélier.{% endblock %}
 {% load static %}
-
-{% block title %}Votre projet - BDS{% endblock %}
-
-
+{% block extra %}<link rel="stylesheet" href="{% static 'bds/contact.css' %}">{% endblock %}
 {% block content %}
-	<section id="hero">
-		<svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-		     viewBox="0 24 150 28 " preserveAspectRatio="none">
-			<defs>
-				<path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-			</defs>
-			<g class="wave1">
-				<use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-			</g>
-			<g class="wave2">
-				<use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-			</g>
-			<g class="wave3">
-				<use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-			</g>
-		</svg>
-	</section>
-	<!-- End Hero -->
-	<main id="main">
-	<section class="your-project">
-		<div class="container">
-			<div class="section-title py-5" data-aos="fade-up">
-				<h2>Devis</h2>
-				<p>Parlez-nous de votre projet </p>
-			</div>
-			<form method="post" enctype="multipart/form-data" class="py-2">
-				{% csrf_token %}
-				<div class="row">
-					<div class="col-sm-3" data-aos="fade-right">
-						<div class="form-group">
-							<label for="questions_1">Quel est votre besoin ?</label>
-							{{ form.questions_1 }}
-							{% if form.questions_1.errors %}
-								{% for error in form.questions_1.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-						<div class="form-group">
-							<label for="questions_2">Quel Votre budget ?</label>
-							{{ form.questions_2 }}
-							{% if form.questions_2.errors %}
-								{% for error in form.questions_2.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-						<div class="form-group">
-							<label for="questions_3">Date de démarrage ?</label>
-							{{ form.questions_3 }}
-							{% if form.questions_3.errors %}
-								{% for error in form.questions_3.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="col-sm-9" data-aos="fade-left">
-						<div class="form-group mt-1">
-							<label for="description"></label>
-							{{ form.description }}
-							{% if form.description.errors %}
-								{% for error in form.description.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="col-sm-3" data-aos="fade-up">
-						<div class="form-group m-1 p-0">
-							<label for="author"></label>
-							{{ form.author }}
-							{% if form.author.errors %}
-								{% for error in form.author.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="col-sm-3" data-aos="fade-up">
-						<div class="form-group m-1 p-0">
-							<label for="entreprise"></label>
-							{{ form.entreprise }}
-							{% if form.entreprise.errors %}
-								{% for error in form.entreprise.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="col-sm-3" data-aos="fade-up">
-						<div class="form-group m-1 p-0">
-							<label for="email"></label>
-							{{ form.email }}
-							{% if form.email.errors %}
-								{% for error in form.email.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="col-sm-3" data-aos="fade-up">
-						<div class="form-group m-1 p-0">
-							<label for="telephone"></label>
-							{{ form.telephone }}
-							{% if form.telephone.errors %}
-								{% for error in form.telephone.errors %}
-									<span>
-                                        {{ error }}
-                                    </span>
-								{% endfor %}
-							{% endif %}
-						</div>
-					</div>
-					<div class="form-group mt-3">
-						{% if form.captcha.errors %}
-							{% for error in form.captcha.errors %}
-								<span class="text-danger">{{ error }}</span>
-							{% endfor %}
-						{% endif %}
-						<label for="captcha">{{ form.captcha }} <br>Code de Vérification (Saisir le code de
-							validation) </label>
-
-					</div>
-					<div class="button-form py-4" data-aos="fade-up">
-						<div class="text-end">
-							<button class="btn btn-info" type="submit">
-								Envoyer
-							</button>
-						</div>
-					</div>
-				</div>
-			</form>
-		</div>
-		<div class="row py-5 text-gray text-center">
-			<p>{{ info_legacy.description | safe }}</p>
-		</div>
-	</section>
-	{{ form.media }}
-{% endblock content %}
-
-{% block footer %}
-
+<div class="contact-page"><section class="contact-sheet">
+<div class="contact-intro"><small>Demande de devis</small><h1>Votre projet <em>en quelques mots.</em></h1>
+<p>Choisissez une enveloppe et une date de démarrage. Je vous proposerai un périmètre adapté après étude de votre demande.</p>
+<aside class="card" id="estimate" hidden><small>Simulation de budget</small>
+<h3 id="summary" aria-live="polite"></h3><p id="advice"></p>
+<label for="reserve">Part à réserver aux évolutions</label>
+<input type="range" min="0" max="50" step="5" value="0" id="reserve">
+<output id="allocation" for="reserve"></output><p>Cette simulation ne constitue pas un devis.</p></aside>
+</div>
+{% include 'site/form.html' with submit='Envoyer ma demande' %}</section></div>
+{{ estimates|json_script:"estimates" }}
+<script>
+const need = document.querySelector('#id_questions_1');
+const budget = document.querySelector('#id_questions_2');
+const estimates = JSON.parse(document.querySelector('#estimates').textContent);
+const reserve = document.querySelector('#reserve');
+const euros = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+function updateEstimate() {
+  const panel = document.querySelector('#estimate');
+  panel.hidden = !need.value || !budget.value;
+  if (panel.hidden) return;
+  const service = estimates[need.value];
+  const limits = budget.value.replaceAll(' ', '').match(/\d+/g).map(Number);
+  const fraction = Number(reserve.value) / 100;
+  const amounts = limits.map(amount => euros.format(amount * (1 - fraction)));
+  const range = amounts.length === 2 ? amounts.join(' à ')
+    : (budget.value.startsWith('+') ? 'plus de ' : 'moins de ') + amounts[0];
+  document.querySelector('#allocation').textContent =
+    reserve.value + ' % réservés · Budget pour la première version de votre projet — ' + range;
+  document.querySelector('#summary').textContent = need.selectedOptions[0].text + ' · ' + budget.selectedOptions[0].text;
+  document.querySelector('#advice').textContent = service
+    ? (service.price ? 'À partir de ' + service.price + '. ' : '') + service.cost + ' Première priorité possible · ' + service.scope[0].toLowerCase() + '.'
+    : 'Précisez le parcours le plus important pour vos utilisateurs et les outils à connecter.';
+}
+reserve.addEventListener('input', updateEstimate);
+need.addEventListener('change', updateEstimate);
+budget.addEventListener('change', updateEstimate);
+updateEstimate();
+</script>
 {% endblock %}

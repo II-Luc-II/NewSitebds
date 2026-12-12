@@ -1,144 +1,33 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}News{% endblock %}
-
+{% extends 'site/public.html' %}
+{% block title %}{{ blog.title }} | BDS{% endblock %}
+{% block description %}{{ blog.text|default:blog.title|striptags|truncatechars:155 }}{% endblock %}
 {% block content %}
+	<section class="reading">
 
-	<!-- Hero -->
-	<section id="hero">
-		<svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-		     viewBox="0 24 150 28 " preserveAspectRatio="none">
-			<defs>
-				<path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-			</defs>
-			<g class="wave1">
-				<use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-			</g>
-			<g class="wave2">
-				<use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-			</g>
-			<g class="wave3">
-				<use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-			</g>
-		</svg>
+		<a href="{% url 'news' %}">← Actualités</a>
+		<h1>{{ blog.title }}</h1>
 
+		<p>{{ blog.created_at|date:"d/m/Y" }}</p>
+
+		{% if blog.image %}
+			<img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+		{% endif %}
+
+		{{ blog.text|default:''|safe }}
+
+		{% if blog.image_2 %}
+			<img loading="lazy" src="{{ blog.image_2.url }}" alt="">
+		{% endif %}
+
+		{{ blog.text_details|default:''|safe }}
+
+		{% if blog.image_3 %}
+			<img loading="lazy" src="{{ blog.image_3.url }}" alt="">
+		{% endif %}
+
+		{{ blog.text_details_2|default:''|safe }}
+		<p>
+			<a class="button" href="{% url 'contact' %}">Discuter de mon projet →</a>
+		</p>
 	</section>
-	<!-- End Hero -->
-
-	<!-- ======= Blog Section ======= -->
-	<section class="blog" data-aos="fade-up" data-aos-easing="ease-in-out" data-aos-duration="500">
-		<div class="container">
-
-			<div class="row">
-
-				<div class="col-lg-8 entries">
-
-					<article class="entry entry-single">
-						<!-- Image entêté de l'article -->
-						<div class="d-flex justify-content-center">
-							<img src="{{ blog.image.url }}"
-							     alt="{{ blog.title }}"
-							     class="rounded-4 mb-4 news-article-image"
-							>
-						</div>
-						<!-- Titre de l'article -->
-						<h2 class="entry-title mt-3">
-							{{ blog.title }}
-						</h2>
-						<!-- date affichée -->
-						<div class="entry-meta">
-							<ul>
-								<li class="d-flex align-items-center">
-									<i class="icofont-wall-clock"></i>
-									<time datetime="{{ blog.created_at|date:'Y-m-d' }}">
-										{{ blog.created_at|date:"d/m/Y" }}
-									</time>
-								</li>
-							</ul>
-						</div>
-						<!-- Premier texte -->
-						<div class="entry-content">
-							<div>
-								<p>
-									{{ blog.text|safe }}
-								</p>
-							</div>
-							<!-- Image du Premier texte -->
-							<div class="m-5">
-								<img src="{{ blog.image_2.url }}" alt="{{ blog.title }}"
-								     class="rounded-4 mb-4 news-article-image"
-								>
-							</div>
-							<!-- Deuxième texte -->
-							<div>
-								<p>
-									{{ blog.text_details|safe }}
-								</p>
-							</div>
-							<!-- Image du deuxième texte -->
-							<div class="m-5">
-								<img src="{{ blog.image_3.url }}" alt="{{ blog.title }}"
-								     class="rounded-4 mb-4 news-article-image"
-								>
-							</div>
-							<!-- Troisième texte texte -->
-							<div>
-								<p>
-									{{ blog.text_details_2|safe }}
-								</p>
-							</div>
-						</div>
-
-					</article>
-					<!-- End blog entry -->
-				</div>
-				<!-- End blog entries list -->
-
-				<!-- Colonne Sidebar-->
-				<div class="col-lg-4">
-					<div class="sidebar">
-						<!-- Image Sidebar-->
-						<div class="sidebar-item search-form">
-							<img src="{% static 'images/54-Grande.jpeg' %}" alt="logo-BDS"
-							     class="rounded" height="200" width="100%">
-						</div>
-
-						<!-- Titre Sidebar-->
-						<h3 class="sidebar-title">
-							Toutes les news
-						</h3>
-
-						<hr>
-						<!-- Articles Sidebar-->
-						<div class="sidebar-item recent-posts">
-							{% for blog_all in blog_all %}
-
-								<div class="post-item clearfix">
-									<img src="{{ blog_all.image.url }}" alt="{{ blog_all.title }}"
-									     height="auto"
-									     width="80"
-									     class="rounded"
-									>
-									<h4><a href="{% url 'news' %}#blog-{{ blog.id }}">{{ blog_all.title }}</a></h4>
-									<time datetime="2020-01-01">{{ blog_all.created_at }}</time>
-								</div>
-								<hr>
-							{% endfor %}
-
-						</div>
-						<!-- End sidebar recent posts-->
-
-					</div>
-					<!-- End sidebar -->
-
-				</div>
-				<!-- End blog sidebar -->
-
-			</div><!-- End row -->
-
-		</div><!-- End container -->
-
-	</section><!-- End Blog Section -->
-
 {% endblock %}

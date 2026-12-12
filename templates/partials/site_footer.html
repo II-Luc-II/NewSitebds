@@ -1,0 +1,77 @@
+{% load static %}
+<footer class="bds-foot">
+	<div class="bds-columns">
+		<!-- Colonne gauche -->
+		<div>
+			<!-- logo BDS -->
+			<a class="bds-logo" href="{% url 'index' %}">
+				<img width="40"
+				     height="40"
+				     src="{% static 'images/img-accueil/BLANC-ICON.svg' %}"
+				     alt="logo-Bds"
+				>
+				BDS
+			</a>
+
+			<p>Bélier Développement Solution<br>Aoste · Isère</p>
+			<a href="mailto:contact@bds38.com">contact@bds38.com</a>
+			<a href="tel:+33673212272">06 73 21 22 72</a>
+		</div>
+
+		<!-- Colonne Découvrir -->
+		<div>
+			<strong>Découvrir</strong>
+			<a href="{% url 'index' %}#features">Prestations</a>
+			<a href="{% url 'index' %}#gallery">Réalisations</a>
+			<a href="{% url 'index' %}#faq">Questions fréquentes</a>
+			<a href="{% url 'news' %}">Actualités</a>
+		</div>
+
+		<!-- Colonne Votre projet -->
+		<div>
+			<strong>Votre projet</strong>
+			<a href="{% url 'your-project' %}">Demander un devis</a>
+			<a href="{% url 'contact' %}">Contact</a>
+			<a href="{% url 'account' %}">Espace client</a>
+			{% if user.is_authenticated %}
+				<a href="{% url 'account_change_password' %}">Mot de passe</a>
+				<a href="{% url 'account_logout' %}">Déconnexion</a>
+			{% else %}
+				<a href="{% url 'account_signup' %}">Créer un compte</a>
+			{% endif %}
+		</div>
+
+		<!-- Colonne Newsletter -->
+		<form id="newsletter" method="post" action="{% url 'newsletter:subscribe' %}">
+			{% csrf_token %}
+			<input type="hidden" name="next" value="{{ request.path }}">
+			<strong>La lettre de BDS</strong>
+			<label for="bds-mail">Recevez mes actualités par e-mail.</label>
+			<div>
+				<input id="bds-mail" required type="email" name="email" autocomplete="email" placeholder="Votre e-mail">
+				<button type="submit">S’inscrire< /button>
+			</div>
+		</form>
+	</div>
+
+	<!-- Administration -->
+	{% if user.is_superuser%}
+		<div class="bds-bottom">
+			<a href="{% url 'admin:index' %}">Administration</a>
+
+				<a href="{% url 'customer:administration' %}">Tableau de bord</a>
+				<a href="{% url 'site_list' %}">Sites</a>
+				<a href="{% url 'snack_game' %}">Serpent</a>
+				<a href="{% url 'flechettes:index' %}">Fléchettes</a>
+		</div>
+	{% endif %}
+
+	<!-- Pied de page -->
+	<div class="bds-bottom"><span>© {% now "Y" %} BDS</span>
+		<a href="{% url 'privacy' %}">Confidentialité</a>
+		<a href="https://www.linkedin.com/in/luc-belier-4a582828b/">LinkedIn ↗</a>
+		<a href="https://github.com/II-Luc-II/">GitHub ↗</a>
+		<a href="#">Haut de page ↑</a>
+	</div>
+
+</footer>

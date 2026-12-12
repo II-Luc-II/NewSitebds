@@ -1,0 +1,18 @@
+<div class="grid projects">
+	{% load portfolio %}
+
+	{% for project in projects %}
+		<a class="card" href="{% url 'gallery_single' project.id %}">
+
+			{% if project.image %}
+				<img loading="lazy" src="{{ project.image|preview_url }}" alt="">
+			{% endif %}
+
+			<h3>{{ project.name }} ↗</h3>
+
+			<div class="project-excerpt">
+				{{ project.outcome|default:project.description|card_markup|truncatewords_html:22 }}
+			</div>
+		</a>
+	{% endfor %}
+</div>

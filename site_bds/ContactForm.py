@@ -16,12 +16,13 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = Contact
+        labels = {'name': 'Nom', 'subject': 'Sujet', 'email': 'Adresse e-mail'}
         fields = ('name', 'email', 'subject', 'message')
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
             'subject': forms.TextInput(attrs={'class': 'form-control'}),
-            'message': CKEditor5Widget(config_name='default'),
+            'message': CKEditor5Widget(config_name='contact'),
         }
 
     def clean_honeypot(self):

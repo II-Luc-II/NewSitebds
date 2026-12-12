@@ -1,0 +1,18 @@
+<div class="modal fade" id="{{ modal }}" tabindex="-1" aria-labelledby="{{ modal }}Label" {% if fields.errors %}data-invalid{% endif %}>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <form method="post" enctype="multipart/form-data" action="{% url route %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h2 class="modal-title" id="{{ modal }}Label">{{ title }}</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">{% include 'admin-customer/partials/_fields.html' %}</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

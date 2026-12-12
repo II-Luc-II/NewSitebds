@@ -1,31 +1,37 @@
 {% load static %}
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
 	{% include 'partials/head.html' %}
+
+	<title>{% block title %}BDS | Développeur à Aoste{% endblock %}</title>
+
 	<script src="https://unpkg.com/htmx.org@1.9.12"></script>
-	<title>{% block title %}{% endblock %}</title>
+
+	<script defer src="{% static 'bds/desk.js' %}"></script>
+
+	<link rel="stylesheet" href="{% static 'bds/desk.css' %}">
+
+	{% block extra_head %}{% endblock %}
 </head>
+<body>
+{% include 'partials/header.html' %}
+{% include 'components/messages.html' %}
 
-{% include "partials/header.html" %}
-{% include "components/messages.html" %}
-<span class="no-phone">
+<!-- Le portail utilise son propre bouton pour ouvrir cette fenêtre. -->
+{% if request.resolver_match.namespace != 'customer' %}
 	{% include 'partials/contact-partial.html' %}
-</span>
-<body data-bs-spy="scroll" data-bs-target=".nav-menu" data-bs-offset="50">
+{% endif %}
 
-    {% block content %}
-    {% endblock %}
+{% block content %}{% endblock %}
+{% block footer %}{% endblock %}
+{% include 'partials/footer.html' %}
 
-    {% block footer %}
-    {% endblock %}
-{% include "partials/footer.html" %}
+<!-- Les formulaires chargés par HTMX utilisent le jeton de la page. -->
 <script>
-document.body.addEventListener('htmx:configRequest', (event) => {
-    event.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
-});
+    document.body.addEventListener('htmx:configRequest', (event) => {
+        event.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
+    });
 </script>
 </body>
 </html>

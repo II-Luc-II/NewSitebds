@@ -1,33 +1,31 @@
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib.sites.models import Site
-from django.core.mail import EmailMessage
-from django.http import HttpResponse
-from django.shortcuts import render, redirect, get_object_or_404
-from django.template.loader import render_to_string
-from django.urls import reverse
 import logging
 
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.mail import EmailMessage
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.html import strip_tags
 
-from customer.forms import TicketClientForm, TicketMessageForm
-from customer.models import Customer, MyProject, Documents, Fonctions, Ticket
+from customer.forms import TicketClientForm
+from customer.models import Customer, Documents, Fonctions, MyProject, Ticket
 from newsletter.forms import NewsletterSubscriptionForm
 from newsletter.models import Newsletter
-from site_bds.ArticleForm import ArticleForm
-from site_bds.ContactForm import ContactForm, ContactFormPopUp
-from site_bds.models import Gallery, Testimonials, Team, Ask, Contact, Blogs, ALaUne, Article, Videos
-from site_bds.tasks import send_mail_batch
 
-# Initialise le logger
+from .ContactForm import ContactForm, ContactFormPopUp
+from .models import ALaUne, Ask, Blogs, Gallery, Team, Testimonials, Videos
+from .notifications import notify_submission
+from .services import SERVICES
+
 logger = logging.getLogger(__name__)
 
-
-# -------------------Super User verify-------------------
 
 def is_superuser(user):
     return user.is_superuser
 
+
+# Référencement et pages d’erreur
 
 def robots_txt(request):
     lines = [
@@ -52,16 +50,25 @@ def handle502(request):
     return render(request, '502.html', status=502)
 
 
+# Accueil et prestations
+
+def service(request, slug):
+    if slug not in SERVICES:
+        raise Http404
+    return render(request, 'site/service.html', {'service': SERVICES[slug], 'slug': slug})
+
+
 def index(request):
-    gallery = Gallery.objects.all()
-    testimonials = Testimonials.objects.all()
-    team = Team.objects.all()
-    ask = Ask.objects.all()
+    gallery = Gallery.objects.filter(is_published=True).order_by("-created_at")
+    testimonials = Testimonials.objects.filter(is_published=True)
+    team = Team.objects.filter(is_published=True)
+    ask = Ask.objects.filter(is_published=True)
     a_la_une = ALaUne.objects.all().first()
     video = Videos.objects.filter(on_line=True).first()
 
     context = {
         'gallery': gallery,
+        'services': SERVICES,
         'testimonials': testimonials,
         'team': team,
         'ask': ask,
@@ -71,55 +78,67 @@ def index(request):
     return render(request, 'site/index.html', context)
 
 
+# Espace client
+
 @login_required(login_url='account_login')
 def account(request):
-    user = request.user
-    customer = Customer.objects.filter(user=user).first()
-    tickets = Ticket.objects.filter(customer=customer)
-
+    """Afficher la rubrique demandée et conserver le formulaire en cas d’erreur."""
+    customer = Customer.objects.filter(user=request.user).first()
     if not customer:
-        messages.error(request, '⬅︎ Merci de compléter votre profil.')
-        return render(request, 'site/account.html', {"customer": None})
+        return render(request, 'site/complete_profile.html')
 
-    projects = MyProject.objects.filter(user=customer)
-    documents = Documents.objects.filter(user=customer)
-
-
+    section = request.GET.get('section', 'overview')
+    if section not in ('projects', 'documents', 'tickets', 'new', 'profile'):
+        section = 'overview'
+    # Toutes les listes sont limitées au profil connecté.
+    projects = MyProject.objects.filter(user=customer).order_by('-created_at')
+    documents = Documents.objects.filter(user=customer).order_by('-created_at')
+    tickets = Ticket.objects.filter(customer=customer).select_related('project').order_by('-updated_at')
+    form = None
     if request.method == "POST":
-        form = TicketClientForm(request.POST, request.FILES)
+        section = "new"
+        form = TicketClientForm(request.POST, request.FILES, customer=customer)
         if form.is_valid():
             ticket = form.save(commit=False)
 
-            ticket.customer = request.user.customer
+            ticket.customer = customer
             ticket.status = Ticket.OPEN
 
             ticket.save()
 
             messages.success(request, 'Votre ticket est bien enregistré')
-            return redirect('page-success-client')
-        else:
-            messages.error(request, 'Validation impossible, merci de vérifier le formulaire.')
-    else:
-        form = TicketClientForm()
+            return redirect('customer:tickets_details', ticket.pk)
+        messages.error(request, 'Validation impossible, merci de vérifier le formulaire.')
+    elif section == 'new':
+        form = TicketClientForm(customer=customer, initial={'project': request.GET.get('project')})
 
     context = {
+        'section': section,
         "customer": customer,
-        "projects": projects,
+        "projects": projects[:3] if section == 'overview' else projects,
         "documents": documents,
         "form": form,
-        'tickets': tickets,
+        "tickets": tickets[:3] if section == 'overview' else tickets,
     }
+    if section == 'overview':
+        context.update(project_count=projects.count(), ticket_count=tickets.count())
     return render(request, "site/account.html", context)
 
 
 @login_required(login_url='account_login')
 def details_my_project(request, project_id):
-    project = get_object_or_404(MyProject, id=project_id)
-    # Organiser les documents sous forme de dictionnaire
-    documents = Documents.objects.filter(user=project.user)
+    # Vérifier le propriétaire avant de charger les documents du compte.
+    project = get_object_or_404(
+        MyProject.objects.select_related('user'),
+        pk=project_id,
+        user__user=request.user,
+    )
+    documents = Documents.objects.filter(user=project.user).order_by('-created_at')
     functions = Fonctions.objects.filter(project=project)
 
     context = {
+        'section': 'projects',
+        'customer': project.user,
         'project': project,
         'documents': documents,
         "functions": functions,
@@ -128,105 +147,44 @@ def details_my_project(request, project_id):
     return render(request, 'site/details-my-project.html', context)
 
 
+# Contact public et fenêtre de contact rapide
+
 def contact(request):
-    if request.method == "POST":
-        form = ContactForm(request.POST, request.FILES)
-
+    """Afficher le formulaire complet et ses erreurs de validation."""
+    form = ContactForm(request.POST, request.FILES) if request.method == 'POST' else ContactForm()
+    if request.method == 'POST':
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Merci, le message a bien été envoyé.')
-            return redirect('contact_message')
-        else:
-            # 🔍 Logguer toutes les erreurs du formulaire
-            logger.warning("Échec de validation du formulaire de contact.")
-            for field, errors in form.errors.items():
-                for error in errors:
-                    logger.warning(f"[{field}] {error}")
+            save_contact(form)
+            messages.success(request, 'Merci, votre message est enregistré.')
+            return redirect('page-success-client')
 
-            messages.error(request, 'Merci de vérifier les informations du formulaire.')
-    else:
-        form = ContactForm()
+        logger.warning("Champs de contact invalides : %s", list(form.errors))
+        messages.error(request, 'Merci de vérifier les informations du formulaire.')
 
-    context = {
-        "form": form,
-    }
-    return render(request, 'site/contact.html', context)
+    return render(request, 'site/contact.html', {'form': form})
+
+
+def save_contact(form):
+    """Enregistrer le message avant de notifier le destinataire."""
+    entry = form.save()
+    notify_submission('Nouveau message de contact', entry.name, entry.email,
+                      f'{entry.subject}\n{strip_tags(entry.message)}')
 
 
 def contact_form_view(request):
-    if request.method == "POST":
-        print("POST reçu:", request.POST)
-        form = ContactFormPopUp(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Merci, le message a bien été envoyé.')
-
-            message = Contact.objects.order_by('-created_at').first()
-
-            html = f"""
-                <p>Bonjour.</p>
-                <p>Un nouveau message vient d'être publié par : <br>
-                {message.name}  {message.email} <br>
-                sur le site 'BDS' le {message.created_at}</p>
-                <p>Le message : {message.message}</p>
-            """
-
-            # Email admin
-            EmailMessage(
-                "Nouveau message de contact",
-                html,
-                "BDS <contact@bds38.com>",
-                ["contact@bds38.com"],
-                headers={'Reply-To': message.email}
-            ).send()
-
-            # Email client
-            html_text = render_to_string("email-client.html", {})
-            EmailMessage(
-                "Contact BDS",
-                html_text,
-                "BDS <contact@bds38.com>>",
-                [message.email],
-            ).send()
-
-            return redirect('index')
-
-        else:
-            print("Erreurs formulaire :", form.errors.as_data())
-            messages.error(request, 'Merci de vérifier les informations du formulaire.')
-            request.session['popup_active'] = True
-
-            return render(request, 'site/index.html', {
-                'popup_form': form,
-                'popup_active': True
-            })
+    """En cas d’erreur, reprendre la saisie sur la page Contact."""
+    if request.method != "POST":
+        return redirect('contact')
+    form = ContactFormPopUp(request.POST, request.FILES)
+    if form.is_valid():
+        save_contact(form)
+        messages.success(request, 'Merci, votre message est enregistré.')
+        return redirect('index')
+    messages.error(request, 'Merci de vérifier les informations du formulaire.')
+    return render(request, 'site/contact.html', {'form': form, 'popup': True})
 
 
-def contact_message(request):
-    message = Contact.objects.all().order_by('-created_at').first()
-    html = f"""
-           <p>Bonjour Luc.</p>
-           <p>Un nouveau message vient d'être publié par : <br>
-           {message.name}  {message.email} <br>
-           sur le site 'BDS' le {message.created_at}</p>
-           <p>Le message : {message.message}</p>
-           """
-
-    # Créer un objet EmailMessage
-    msg = EmailMessage(
-        "Nouveau message de contact",
-        html,
-        "contact@bds38.com",
-        ["contact@bds38.com"],
-    )
-
-    # Définir le type de contenu de l'email comme HTML
-    msg.content_subtype = 'html'
-    # Envoyer l'email
-    msg.send()
-
-    return redirect('client-message-contact')
-
+# Newsletter et confirmations
 
 def add_news_letter(request):
     if request.method == "POST":
@@ -244,29 +202,8 @@ def add_news_letter(request):
             return redirect(reverse('index') + '#newsletter')
 
 
-def client_message_contact(request):
-    message = Contact.objects.all().order_by('-created_at').first()
-    html_text = render_to_string("email-client.html", {})
-
-    # Créer un objet EmailMessage
-    msg = EmailMessage(
-        "Contact BDS",
-        html_text,
-        "BDS <contact@bds38.com>",
-        [message.email],
-    )
-
-    # Définir le type de contenu de l'email comme HTML
-    msg.content_subtype = 'html'
-    # Envoyer l'email
-    msg.send()
-
-    return redirect('page-success-client')
-
-
 def page_success_client(request):
-    contact = Contact.objects.all().order_by('-created_at').first()
-    return render(request, 'site/page-success-client.html', {'contact': contact})
+    return render(request, 'site/confirmation.html', {'title': 'Message'})
 
 
 def privacy(request):
@@ -299,8 +236,10 @@ def contact_message_newsletter(request):
     return redirect(url)
 
 
+# Actualités et réalisations publiées
+
 def news(request):
-    blogs = Blogs.objects.all().order_by('-created_at')
+    blogs = Blogs.objects.filter(en_ligne=True).order_by('-created_at')
 
     context = {
         'blogs': blogs,
@@ -309,20 +248,13 @@ def news(request):
 
 
 def blog_single(request, blog_id):
-    blog = get_object_or_404(Blogs, id=blog_id)
-    blog_all = Blogs.objects.all().order_by('-created_at')
-
-    context = {
-        'blog': blog,
-        'blog_all': blog_all,
-    }
-
-    return render(request, 'site/blog-single.html', context)
+    blog = get_object_or_404(Blogs, id=blog_id, en_ligne=True)
+    return render(request, 'site/blog-single.html', {'blog': blog})
 
 
 def gallery_single(request, gallery_id):
-    gallery = Gallery.objects.get(id=gallery_id)
-    gallery_all = Gallery.objects.all()
+    gallery = get_object_or_404(Gallery, pk=gallery_id, is_published=True)
+    gallery_all = Gallery.objects.filter(is_published=True).exclude(pk=gallery_id)[:3]
 
     context = {
         'gallery': gallery,

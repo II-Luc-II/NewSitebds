@@ -1,0 +1,39 @@
+{% extends "account/session.html" %}
+{% block title %}Mes adresses e-mail | BDS{% endblock %}
+{% block panel %}
+<h1 id="session-title">Mes adresses e-mail</h1>
+<p>Votre adresse principale reçoit les notifications de votre compte.</p>
+{% url 'account_email' as email_url %}
+{% for address in emailaddresses %}
+<form class="session-address" method="post" action="{{ email_url }}">
+  {% csrf_token %}
+  <input type="hidden" name="email" value="{{ address.email }}">
+  <strong>{{ address.email }}</strong>
+  <div class="address-status">
+    {% if address.primary %}<span>Principale</span>{% endif %}
+    {% if address.verified %}<span class="verified">Vérifiée</span>
+    {% else %}<span class="pending">À vérifier</span>{% endif %}
+  </div>
+  {% if not address.verified %}
+    <button type="submit" name="action_send">Renvoyer le lien de vérification</button>
+  {% endif %}
+  {% if not address.primary %}
+    <button type="submit" name="action_primary">Définir comme principale</button>
+    <button type="submit" name="action_remove" onclick="return confirm('Retirer cette adresse de votre compte ?')">Retirer cette adresse</button>
+  {% endif %}
+</form>
+{% empty %}
+<p>Aucune adresse e-mail n’est encore associée à votre compte.</p>
+{% endfor %}
+{% if can_add_email %}
+<form class="session-add" method="post" action="{{ email_url }}">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+  <label for="{{ form.email.id_for_label }}">Nouvelle adresse e-mail</label>
+  {{ form.email }}{{ form.email.errors }}
+  <button type="submit" name="action_add">Ajouter une adresse</button>
+</form>
+{% endif %}
+<a class="session-cancel" href="{% url 'account' %}">Retour à l’espace client</a>
+{% endblock %}

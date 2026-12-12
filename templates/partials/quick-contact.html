@@ -1,0 +1,23 @@
+{% load static %}
+<!-- Le lien ouvre la page Contact si le navigateur ne prend pas en charge les dialogues. -->
+<a class="quick-launch" href="{% url 'contact' %}" aria-label="Écrire à Luc" aria-haspopup="dialog" aria-controls="contactModal">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4zM7 9h10M7 13h6"/>
+  </svg>
+  <span>Écrire à Luc</span>
+</a>
+
+<dialog id="contactModal" class="quick-contact" aria-labelledby="quick-title">
+  <div class="quick-heading">
+    <h2 id="quick-title">Écrire à Luc</h2>
+    <button type="button" aria-label="Fermer" autofocus>×</button>
+  </div>
+  <form method="post" action="{% url 'contact_form_view' %}">
+    {% include 'partials/contact-fields.html' %}
+    <button type="submit">Envoyer mon message →</button>
+  </form>
+</dialog>
+
+{{ popup_form.media.js }}
+<script src="{% static 'bds/editor.js' %}"></script>
+<script src="{% static 'bds/quick-contact.js' %}"></script>

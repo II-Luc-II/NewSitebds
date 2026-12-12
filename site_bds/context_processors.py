@@ -1,43 +1,28 @@
-from django.contrib import messages
-from django.shortcuts import redirect
+from .ContactForm import ContactFormPopUp
+from .models import Blogs, InfoLegacy, PolicyLegacy, PopUp
 
-from site_bds.ContactForm import ContactFormPopUp
-from site_bds.models import Contact, PopUp, InfoLegacy, PolicyLegacy, Blogs
+
+# Seules les pages de présentation proposent le contact flottant.
+# Les formulaires autonomes (contact, devis, connexion) gardent leur propre éditeur.
+QUICK_CONTACT_PAGES = {
+    'index', 'service', 'news', 'blog_single', 'gallery_single', 'privacy',
+}
 
 
 def unread_bds(request):
-    popups = PopUp.objects.filter(on_line=True).order_by("?")
-    info_legacy = InfoLegacy.objects.all().first()
-    policy = PolicyLegacy.objects.all().first()
-    blogs = Blogs.objects.all().order_by('-created_at')
-
-
+    """Contenus partagés par les gabarits du site."""
     return {
-        'popups': popups,
-        'info_legacy': info_legacy,
-        'policy': policy,
-        "blogs": blogs,
+        'popups': PopUp.objects.filter(on_line=True).order_by('?'),
+        'info_legacy': InfoLegacy.objects.first(),
+        'policy': PolicyLegacy.objects.first(),
+        'blogs': Blogs.objects.order_by('-created_at'),
     }
 
 
-
 def unread_pop_over(request):
-    contact_messages = Contact.objects.all()
-    # Vérifie que le bon formulaire est soumis
-    if request.method == "POST" and request.POST.get('form_name') == 'popup_contact':
-        form = ContactFormPopUp(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Merci, Le message est bien envoyé')
-            return redirect('contact_message')
-        else:
-            messages.error(request, 'Merci de vérifier les informations du formulaire.')
-    else:
-        form = ContactFormPopUp()
-
-    return {'popup_form': form}
-
-
-
-
-
+    """Utiliser des identifiants distincts des autres formulaires de la page."""
+    match = request.resolver_match
+    return {
+        'show_quick_contact': bool(match and match.view_name in QUICK_CONTACT_PAGES),
+        'popup_form': ContactFormPopUp(auto_id='popup_%s'),
+    }

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Modifier un document | BDS{% endblock %}
+{% block content %}
+<div class="desk-detail">
+  <div class="container desk-editor">
+    <a class="desk-return" href="{% url 'customer:administration' %}?section=documents">← Documents</a>
+    {% include 'admin-customer/partials/_edit-client-doc.html' %}
+  </div>
+</div>
+{% endblock %}

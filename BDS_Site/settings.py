@@ -216,6 +216,7 @@ customColorPalette = [
 
 CKEDITOR_5_CONFIGS = {
     'default': {
+        'language': 'fr',
         'toolbar': [
             'heading', '|',
             'outdent', 'indent', '|',
@@ -304,6 +305,12 @@ CKEDITOR_5_CONFIGS = {
         }
     }
 }
+CKEDITOR_5_CONFIGS['contact'] = {
+    **CKEDITOR_5_CONFIGS['default'],
+    'toolbar': ['bold', 'italic', '|', 'bulletedList', 'numberedList', '|', 'undo', 'redo'],
+    'placeholder': 'Décrivez votre besoin en quelques phrases…',
+}
+
 
 LOGGING = {
     'version': 1,
@@ -375,3 +382,6 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(hour=0, minute=0),
     },
 }
+
+# Exemple de format dans .env : BDS_PRICES={"site-vitrine":"… € HT"}
+BDS_PRICES = env.json('BDS_PRICES', default={})

@@ -144,3 +144,16 @@ class TicketMessageForm(forms.ModelForm):
                 "placeholder": "Écrire une réponse..."
             }),
         }
+
+
+class AdminTicketForm(TicketClientForm):
+    class Meta(TicketClientForm.Meta):
+        fields = ['customer', *TicketClientForm.Meta.fields]
+
+    def clean(self):
+        data = super().clean()
+        project = data.get('project')
+        customer = data.get('customer')
+        if project and customer and project.user_id != customer.pk:
+            self.add_error('project', 'Choisissez un projet de ce client.')
+        return data

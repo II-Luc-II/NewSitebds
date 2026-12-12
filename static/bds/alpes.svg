@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" fill="none">
+  <defs>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#55c9ef" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#2360a4" stop-opacity=".4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="363" cy="59" r="44" fill="#42deec" opacity=".14"/>
+  <circle cx="363" cy="59" r="36" fill="#7feaf7" opacity=".65"/>
+  <path fill="url(#ridge)" d="M0 94 63 59 92 70 146 37 210 89 244 68 267 74 315 24 336 50 346 47 375 80 436 43 480 62V160H0Z"/>
+  <path fill="#ace9ff" opacity=".6" d="m117 55 29-18 29 24-17-8 2 9-15-16-9 12 1-9Zm164 4 34-35 21 26 10-3 15 17-17-11-9 6-20-24 6 19-9-9-15 17 4-13Z"/>
+  <path fill="#165087" d="M0 78 44 62 118 105 170 76 189 82 232 56 258 78 272 74 336 106 411 68 444 75 480 48V160H0Z"/>
+  <path fill="#103765" d="M0 76 73 100 118 94 191 119 246 102 305 114 402 84 445 92 480 80V160H0Z"/>
+  <path fill="#0b244b" d="M0 105 80 113 167 140 241 126 316 130 382 109 432 107 480 92V160H0Z"/>
+  <path fill="#081b37" d="M0 125 55 132 138 151 206 146 245 152 380 133 480 117V160H0Z"/>
+</svg>

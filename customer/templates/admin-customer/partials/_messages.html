@@ -1,16 +1,8 @@
-{% load custom_filter_form %}
-{% load static %}
-{% load crispy_forms_filters %}
-
-{% load crispy_forms_tags %}
-
 <section id="messages_clients" class="content-section">
-	<div class="section-header mb-5">
-		<h2>Messages clients</h2>
-	</div>
-
-	<div class="table-container">
-		<table class="table table-secondary table-striped">
+  <div class="desk-title"><h1>Messages</h1></div>
+  <input class="desk-search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans messages" data-filter-table>
+  <div class="table-container" tabindex="0" role="region" aria-label="Messages">
+    <table class="table">
 			<thead>
 			<tr>
 				<th>Traitement</th>
@@ -37,7 +29,7 @@
 							<div class="form-check form-switch m-0">
 								<input class="form-check-input fs-5"
 								       type="checkbox"
-								       role="switch"
+								       role="switch" aria-label="Marquer comme traité"
 								       name="checked"
 								       onchange="this.form.submit()"
 								       {% if message_client.checked %}checked{% endif %}>
@@ -47,18 +39,17 @@
 					</td>
 					<td class="align-middle">{{ message_client.name }}</td>
 					<td class="align-middle">{{ message_client.email }}</td>
-					<td class="align-middle">{{ message_client.created_at }}</td>
+					<td class="align-middle">{{ message_client.created_at|date:"d/m/Y" }}</td>
 					<td class="align-middle text-center">{{ message_client.subject }}</td>
 					<td class="align-middle text-center">
-						<a
-								hx-get="{% url 'customer:message_clients_details_partial' message_client.id %}"
+						<button type="button" hx-get="{% url 'customer:message_clients_details_partial' message_client.id %}"
 								hx-target="#message-modal-body"
 								data-bs-toggle="modal"
 								data-bs-target="#messageModal"
 								class="btn btn-primary btn-sm"
 						>
 							<i class="bi bi-eye"></i> Voir
-						</a>
+						</button>
 					</td>
 
 				</tr>
@@ -67,14 +58,13 @@
 					<td colspan="6">Aucun message.</td>
 				</tr>
 			{% endfor %}
-			</tbody>
+			<tr class="filter-empty" hidden><td colspan="6">Aucun résultat pour cette recherche.</td></tr></tbody>
 		</table>
-	</div>
-</section>
-
-<div class="modal fade" id="messageModal" tabindex="-1">
+  </div>
+  <div class="modal fade" id="messageModal" tabindex="-1">
 	<div class="modal-dialog modal-lg modal-dialog-centered">
 		<div class="modal-content" id="message-modal-body">
 		</div>
 	</div>
 </div>
+</section>

@@ -1,65 +1,9 @@
-{% extends "base.html" %}
-{% load static %}
-
-{% block title %}Privacy - BDS{% endblock %}
-
-  <!-- ======= Hero Section ======= -->
+{% extends 'site/public.html' %}
+{% block title %}Politique de confidentialité | BDS{% endblock %}
+{% block description %}Politique de confidentialité de Bélier Développement Solution.{% endblock %}
 {% block content %}
-	<section id="hero">
-
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-7 pt-5 pt-lg-0 order-2 order-lg-1 d-flex align-items-center">
-          <div data-aos="zoom-out">
-            <h1 class="mt-5">Bélier Développement Solution</h1>
-            <h2>Développeur freelance | Fullstack</h2>
-            <div class="text-center text-lg-left">
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="300">
-          <img src="{% static 'images/img-accueil/BLEU-ICON.svg' %}" class="img-fluid animated" alt="">
-        </div>
-      </div>
-    </div>
-	<div class="container container-policy">
-		<div class="d-flex align-items-center h-100 gradient-custom-3 py-5">
-			<div class="container-fluid h-100 overflow-auto">
-				<div class="row d-flex justify-content-center align-items-center h-100">
-            </div>
-            <div class="modal-body">
-	            <h1 class="text-start text-center">{{ policy.titre }}</h1>
-
-			<div>{{ policy.description | safe }}</div>
-
-			<footer>
-				<hr>
-				<p>Dernière mise à jour : {{ policy.created_at }}</p>
-				<hr>
-			</footer>
-            </div>
-            </div>
-		</div>
-	</div>
-<div class="container-fluid">
-	 <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-	      viewBox="0 24 150 28 " preserveAspectRatio="none">
-      <defs>
-        <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-      </defs>
-      <g class="wave1">
-        <use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-      </g>
-      <g class="wave2">
-        <use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-      </g>
-      <g class="wave3">
-        <use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-      </g>
-    </svg>
-
-</div>
-
-  </section><!-- End Hero -->
-
-{% endblock content %}
+<section class="reading"><h1>{{ policy.titre|default:"Confidentialité" }}</h1>
+{{ policy.description|safe }}
+{% if policy %}<p>Mise à jour du {{ policy.created_at|date:"d/m/Y" }}</p>{% endif %}
+</section>
+{% endblock %}

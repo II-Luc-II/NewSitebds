@@ -1,0 +1,36 @@
+{% extends "account/session.html" %}
+{% load socialaccount %}
+{% block title %}Connexion à l’espace client | BDS{% endblock %}
+{% block panel %}
+<h1 id="session-title">Connexion</h1>
+<p>Retrouvez vos projets, documents et échanges.</p>
+{% if not SOCIALACCOUNT_ONLY %}
+<form method="post" action="{% url 'account_login' %}">
+  {% csrf_token %}
+  {{ redirect_field }}
+  {{ form.non_field_errors }}
+  {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+  {% for field in form.visible_fields %}
+    {% if field.name == 'remember' %}
+      <label class="session-check">{{ field }} Rester connecté</label>
+    {% else %}
+      <label for="{{ field.id_for_label }}">{% if field.name == 'login' %}Adresse e-mail{% elif field.name == 'password' %}Mot de passe{% else %}{{ field.label }}{% endif %}</label>
+      {% if field.name == 'password' %}
+        {% include 'account/password_input.html' %}
+      {% else %}
+        {{ field }}
+      {% endif %}
+    {% endif %}
+    {{ field.errors }}
+  {% endfor %}
+  <a class="session-reset" href="{% url 'account_reset_password' %}">Mot de passe oublié ?</a>
+  <button type="submit">Se connecter</button>
+</form>
+
+{% endif %}
+{% if SOCIALACCOUNT_ENABLED %}
+  {% include "socialaccount/snippets/provider_list.html" with process="login" %}
+  {% include "socialaccount/snippets/login_extra.html" %}
+{% endif %}
+<p class="session-signup">Pas encore de compte ? <a href="{{ signup_url }}">Créer un compte</a></p>
+{% endblock %}

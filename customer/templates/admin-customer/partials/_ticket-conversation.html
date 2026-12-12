@@ -1,7 +1,8 @@
+{% load portfolio %}
 {% load crispy_forms_filters %}
 {% load crispy_forms_tags %}
 
-<div class="row mt-5">
+<div class="row mt-4">
     <div class="col-12">
 
         <div class="card shadow-sm">
@@ -32,7 +33,7 @@
                         </div>
 
                         <div class="mb-3">
-                            {{ msg.message|safe }}
+                            {{ msg.message|card_markup }}
                         </div>
 
                         {% if msg.attachment %}
@@ -60,9 +61,10 @@
 
                 <form method="post"
                       enctype="multipart/form-data"
+                      action="{% url 'customer:add_ticket_message' ticket.id %}"
                       hx-post="{% url 'customer:add_ticket_message' ticket.id %}"
                       hx-target="#ticket-conversation"
-                      hx-swap="outerHTML">
+                      hx-swap="innerHTML">
                     {% csrf_token %}
 
                     {{ message_form|crispy }}

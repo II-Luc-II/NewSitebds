@@ -1,0 +1,25 @@
+{% extends "site/public.html" %}
+{% load static %}
+{% block description %}Gestion de votre accès à l’espace client BDS.{% endblock %}
+{% block extra %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{% static 'bds/session.css' %}">
+{% endblock %}
+{% block content %}
+<div class="session-page">
+  <section class="session-panel" aria-labelledby="session-title">
+    <small>Espace client</small>
+    {% block panel %}{% endblock %}
+  </section>
+</div>
+<script>
+document.querySelectorAll('.session-password button').forEach(button => {
+  const input = document.getElementById(button.getAttribute('aria-controls'));
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    input.type = input.type === 'password' ? 'text' : 'password';
+    button.textContent = input.type === 'password' ? 'Afficher' : 'Masquer';
+  });
+});
+</script>
+{% endblock %}

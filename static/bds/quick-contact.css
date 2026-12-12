@@ -1,0 +1,36 @@
+.quick-launch {
+  position:fixed; right:clamp(16px,3vw,36px); bottom:calc(20px + env(safe-area-inset-bottom));
+  z-index:20; display:flex; align-items:center; gap:10px; padding:14px 21px;
+  background:#10274d; color:white; border:1px solid #ffffff50; border-radius:32px;
+  text-decoration:none; box-shadow:0 6px 24px #0b152c36;
+}
+.quick-launch svg {color:var(--cyan)}
+.quick-launch:hover {background:#184fc8; text-decoration:none}
+body:has(.quick-contact[open]) {overflow:hidden}
+.quick-contact {
+  width:min(580px,94vw); max-height:90vh; max-height:90dvh; padding:0;
+  color:var(--ink); border:0; border-radius:20px; box-shadow:0 25px 85px #07132650;
+  overscroll-behavior:contain;
+}
+.quick-contact::backdrop {background:#071326a8}
+.quick-heading {
+  display:flex; justify-content:space-between; align-items:center; padding:16px 22px;
+  background:url('code-mark.svg') right 88px center / 90px auto no-repeat,linear-gradient(115deg,#0b152c,#153c6e);
+}
+.quick-heading h2 {margin:0; font-size:1.35rem; color:white}
+.quick-heading button:not(.ck) {padding:0; width:40px; height:40px; justify-content:center; align-items:center; background:#ffffff20; font-size:1.6rem}
+.quick-contact form {padding:20px 24px 24px; margin:0}
+.quick-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.quick-contact .form-group {margin-bottom:14px}
+.quick-contact label {display:block; font-size:.9rem; font-weight:700; margin-bottom:5px}
+.quick-contact .form-control {margin:0; padding:10px; background:#f6f9fd; border-color:#c6d3e6}
+.quick-contact .captcha {display:block; margin-bottom:6px}
+.quick-contact .ck.ck-content.ck-editor__editable {min-height:110px; max-height:210px}
+.quick-contact button[type=submit] {width:100%; justify-content:center}
+@media (max-width:560px) {
+  .quick-launch {padding:13px}
+  .quick-launch span {display:none}
+  .quick-pair {display:block}
+  .quick-heading {background:linear-gradient(115deg,#0b152c,#153c6e)}
+  .quick-contact form {padding:16px}
+}

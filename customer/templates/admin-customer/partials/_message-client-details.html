@@ -1,3 +1,4 @@
+{% load portfolio %}
 {% load custom_filter_form %}
 {% load static %}
 {% load crispy_forms_filters %}
@@ -28,7 +29,7 @@
 
 	<p><strong>Message :</strong></p>
 	<div class="border rounded p-3 bg-light">
-		{{ message_client.message|safe }}
+		{{ message_client.message|card_markup }}
 	</div>
 
 </div>
@@ -48,7 +49,7 @@
 
 	<form method="post"
 	      action="{% url 'customer:delete_message' message_client.id %}"
-	      onclick="return confirm('Confirmer la suppression du message ?')">
+	      onsubmit="return confirm('Confirmer la suppression du message ?')">
 		{% csrf_token %}
 
 		<button type="submit" class="btn btn-danger">

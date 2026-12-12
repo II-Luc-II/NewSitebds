@@ -1,222 +1,44 @@
-{% extends "base.html" %}
-{% load static %}
-{% load custom_filters %}
-{% load crispy_forms_tags %}
-
-{% block title %}Projet client{% endblock %}
-
+{% extends 'base.html' %}
+{% block title %}{{ project.project_name }} | BDS{% endblock %}
 {% block content %}
-	<section id="hero">
-		<svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-		     viewBox="0 24 150 28 " preserveAspectRatio="none">
-			<defs>
-				<path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-			</defs>
-			<g class="wave1">
-				<use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-			</g>
-			<g class="wave2">
-				<use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-			</g>
-			<g class="wave3">
-				<use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-			</g>
-		</svg>
-	</section>
-	<!-- header -->
-	<div class="container min-vh-100 py-5">
-		<!-- End header -->
-		<section id="account" class="account bg-light p-2">
-			<div class="text-center mt-4">
-				<h1 class="title-color">Projet de {{ project.user }} "{{ project.project_name }}" </h1>
-
-				<a href="javascript:history.back()" class="btn btn-primary text-decoration-none">
-					← Retour
-				</a>
-
-			</div>
-			<div class="row d-flex justify-content-center align-items-top mt-3">
-				<div class="col-lg-12 col-sm-12">
-					<div class="container-description-installation mt-5">
-						<h2>{{ project.project_name }}</h2>
-
-
-						<div class="mt-4 align-middle p-3 text-white">
-							<div class="table-responsive shadow-sm rounded">
-								<table class="table table-striped table-hover align-middle">
-									<thead class="table-primary">
-									<tr>
-										<th scope="col">Reférence</th>
-										<th scope="col">Nom du projet</th>
-										<th scope="col">Statut</th>
-										<th scope="col">Domaine</th>
-										<th scope="col">Serveur</th>
-										<th scope="col">Maintenance</th>
-									</tr>
-									</thead>
-									<tbody>
-									<tr>
-										<td class="text-center fw-semibold">{{ project.ref }}</td>
-										<td class="align-middle">{{ project.project_name }}</td>
-										<td class="align-middle">{{ project.status }}</td>
-										<td class="align-middle">{{ project.domaine }}</td>
-										<td class="align-middle">{{ project.server }}</td>
-										<td class="align-middle">{{ project.maintenance_contract }}</td>
-									</tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
-					</div>
-					<div class="row row-descr-projects">
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="bg-card-doc text-white mt-3 p-3">
-								<h2><i class="bi bi-pen"></i> Description</h2>
-								<hr>
-
-								<div class="mt-2">
-									{% if project.description %}
-										<p>{{ project.description|safe }}</p>
-									{% else %}
-										<p class="text-white fst-italic">Aucune description pour ce projet</p>
-									{% endif %}
-
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="bg-card-doc text-white mt-3 p-3">
-								<h2><i class="bi bi-hdd-stack"></i> Fonctions du projet</h2>
-								<hr>
-								{% for f in functions %}
-									<div class="card shadow-sm my-3">
-										<div class="card-body">
-											<table class="table table-bordered align-middle">
-												<tbody>
-												<tr>
-													<th>Authentification</th>
-													<td>{{ f.get_auth_name_display }}</td>
-												</tr>
-												<tr>
-													<th>Front-end</th>
-													<td>{{ f.get_language_front_display }}</td>
-												</tr>
-												<tr>
-													<th>Back-end</th>
-													<td>{{ f.get_language_back_display }}</td>
-												</tr>
-												<tr>
-													<th>Autre</th>
-													<td>{{ f.get_language_autre_display }}</td>
-												</tr>
-												<tr>
-													<th>Planification</th>
-													<td>{{ f.get_planification_display }}</td>
-												</tr>
-												<tr>
-													<th>Style</th>
-													<td>{{ f.get_language_style_display }}</td>
-												</tr>
-												<tr>
-													<th>Frameworks principal</th>
-													<td>{{ f.get_frameworks_display }}</td>
-												</tr>
-												<tr>
-													<th>Nb de pages</th>
-													<td>{{ f.nb_de_pages }}</td>
-												</tr>
-												</tbody>
-											</table>
-										</div>
-									</div>
-								{% empty %}
-									<p class="text-white fst-italic">Aucune fonction enregistrée pour ce projet.</p>
-								{% endfor %}
-							</div>
-						</div>
-						<div class="col-lg-12">
-							<div class="mt-4  mb-5 align-middle p-3">
-								<h2 class="p-2">
-									<i class="bi bi-file-richtext-fill"></i>
-									Les documents liès au projet | {{ project.project_name }}
-								</h2>
-								<div class="table-responsive shadow-sm rounded">
-									<table class="table table-striped table-hover align-middle">
-										<thead class="table-primary">
-										<tr>
-											<th scope="col" class="text-center">#</th>
-											<th scope="col">Document</th>
-											<th scope="col">Fichier</th>
-											<th scope="col">Action</th>
-											<th scope="col">Supprimer</th>
-										</tr>
-										</thead>
-										<tbody>
-										{% for doc_name, doc_label in DOCS_CHOICES.items %}
-											{% with documents_dict|get_dict_value:doc_name as document %}
-												<tr>
-													<td class="text-center fw-semibold">{{ forloop.counter }}</td>
-													<td>{{ doc_label }}</td>
-													<td>
-														{% if document %}
-															<a href="{{ document.document.url }}"
-															   class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2"
-															   target="_blank">
-																<i class="bi bi-file-earmark-pdf-fill fs-5"></i>
-																{{ document.document_description|default:"Document disponible" }}
-															</a>
-														{% else %}
-															<span class="text-muted fst-italic">Aucun fichier</span>
-														{% endif %}
-													</td>
-													<td>
-														{% if document.id %}
-															<a
-																	hx-get="{% url 'customer:edit_documents_clients_partial' document.id %}"
-																	hx-target="#modal-body"
-																	hx-trigger="click"
-																	data-bs-toggle="modal"
-																	data-bs-target="#documentModal"
-																	class="btn btn-warning btn-sm"
-															>
-																<i class="bi bi-arrow-repeat"></i> Changer le document
-															</a>
-														{% endif %}
-													</td>
-													<td>
-														{% if document.id %}
-														<form method="post"
-														      action="{% url 'customer:delete_document' document.id %}">
-															{% csrf_token %}
-
-															<button type="submit" class="btn btn-danger btn-sm"
-																onclick="return confirm('Confirmer la suppression du document  ?')">
-																<i class="bi bi-trash"></i> Supprimer
-															</button>
-														</form>
-														{% endif %}
-													</td>
-
-												</tr>
-											{% endwith %}
-										{% endfor %}
-										</tbody>
-									</table>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<div class="modal fade" id="documentModal" tabindex="-1">
-			<div class="modal-dialog modal-lg">
-				<div class="modal-content" id="modal-body">
-				</div>
-			</div>
-		</div>
-		<div style="min-height: 200px"></div>
-	</div>
-
-	<!-- End détails installations -->
+<div class="desk">
+  <main class="container">
+    <a class="d-inline-block mb-3" href="{% url 'customer:administration' %}?section=project">← Projets</a>
+    <section class="content-section">
+      <div class="desk-title">
+        <h1>{{ project.project_name }}</h1>
+        <a class="btn btn-primary" href="{% url 'customer:project_edit' project.pk %}">Modifier le projet</a>
+      </div>
+      <p>{{ project.ref }} · {{ project.user }} · {{ project.project_type }} <span class="desk-pill">{{ project.status }}</span></p>
+      <dl class="row">
+        <div class="col-md-4"><dt>Domaine</dt><dd>{{ project.domaine|default:"—" }}</dd></div>
+        <div class="col-md-4"><dt>Serveur</dt><dd>{{ project.server|default:"—" }}</dd></div>
+        <div class="col-md-4"><dt>Maintenance</dt><dd>{{ project.maintenance_contract|default:"—" }}</dd></div>
+      </dl>
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <h2 class="mb-3">Description</h2>
+          <div class="desk-description">{{ project.description|default:"Aucune description."|safe }}</div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="mb-3">Fonctions du projet</h2>
+          {% for f in functions %}
+          <dl class="row">
+            <dt class="col-6">Authentification</dt><dd class="col-6">{{ f.get_auth_name_display }}</dd>
+            <dt class="col-6">Front-end</dt><dd class="col-6">{{ f.get_language_front_display }}</dd>
+            <dt class="col-6">Back-end</dt><dd class="col-6">{{ f.get_language_back_display }}</dd>
+            <dt class="col-6">Autre</dt><dd class="col-6">{{ f.get_language_autre_display }}</dd>
+            <dt class="col-6">Planification</dt><dd class="col-6">{{ f.get_planification_display }}</dd>
+            <dt class="col-6">Style</dt><dd class="col-6">{{ f.get_language_style_display }}</dd>
+            <dt class="col-6">Framework</dt><dd class="col-6">{{ f.get_frameworks_display }}</dd>
+            <dt class="col-6">Pages</dt><dd class="col-6">{{ f.nb_de_pages }}</dd>
+          </dl>
+          {% empty %}<p>Aucune fonction enregistrée.</p>{% endfor %}
+        </div>
+      </div>
+      <div class="desk-title"><h2>Documents du client</h2><a href="{% url 'customer:administration' %}?section=documents">Gérer les documents →</a></div>
+      {% include 'admin-customer/partials/_documents_table.html' %}
+    </section>
+  </main>
+</div>
 {% endblock %}

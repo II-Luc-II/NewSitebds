@@ -1,0 +1,10 @@
+{% extends 'site/public.html' %}
+{% block title %}{{ title }} | BDS{% endblock %}
+{% block extra %}
+	<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+	<section><small>{{ title }}</small>
+		<h1>Merci pour votre intérêt.</h1>
+		<p>Je vous répondrai après avoir étudié votre demande.</p>
+		<a class="button" href="{% url 'index' %}">Retour à l’accueil →</a></section>
+{% endblock %}

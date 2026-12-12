@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Développeur web freelance à Aoste, Isère | BDS{% endblock %}</title>
+  <meta name="description"
+        content="{% block description %}Luc Bélier développe vos sites, boutiques et applications métier avec Python et Django à Aoste en Isère. Découvrez ses réalisations et demandez un devis.{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <link rel="icon" href="{% static 'images/img-accueil/favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'bds/public.css' %}">
+  <link rel="stylesheet" href="{% static 'bds/navigation.css' %}">
+
+  {% if show_quick_contact %}
+    {{ popup_form.media.css }}
+    <link rel="stylesheet" href="{% static 'bds/quick-contact.css' %}">
+  {% endif %}
+
+  {% include 'partials/analytics.html' %}
+  <script src="https://cdnapp.websitepolicies.net/widgets/cookies/pkb2kuc4.js" defer></script>
+  {% block extra %}{% endblock %}
+</head>
+<body>
+  <!-- Navigation commune aux pages publiques -->
+  <a class="skip" href="#main">Aller au contenu</a>
+  {% include 'partials/header.html' %}
+
+  <main id="main">
+    {% for message in messages %}
+      <p role="status" class="wrap">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/site_footer.html' %}
+
+  <!-- Le dialogue reste en dehors des formulaires du contenu et du pied de page. -->
+  {% if show_quick_contact %}
+    {% include 'partials/quick-contact.html' %}
+  {% endif %}
+</body>
+</html>

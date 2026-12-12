@@ -1,0 +1,99 @@
+.session-page {
+  display: grid;
+  place-items: center;
+  min-height: 68vh;
+  padding: clamp(32px, 6vw, 80px) 0;
+  background: radial-gradient(ellipse at 30% 0%, #dcefff, transparent 65%), var(--mist);
+}
+.session-panel {
+  width: min(460px, 92vw);
+  padding: clamp(22px, 5vw, 40px);
+  background: white;
+  border: 1px solid #d5e0ee;
+  border-radius: 22px;
+  box-shadow: 0 16px 48px #173a7012;
+}
+.session-panel h1 {font-size: clamp(1.9rem, 5vw, 2.35rem); margin: 8px 0}
+.session-panel p {margin: 0 0 24px; font-size: .95rem}
+.session-panel label, .session-panel a {font-size: .9rem}
+.session-panel input:not([type=hidden]) {margin: 6px 0 16px; font-size: 16px}
+.session-password {position: relative}
+.session-password input {padding-right: 92px}
+.session-password button {
+  position: absolute;
+  right: 4px;
+  top: 10px;
+  padding: 8px;
+  font-size: .85rem;
+  color: var(--blue);
+  background: transparent;
+  transform: none;
+}
+.session-panel .session-check {display: flex; align-items: center; gap: 9px; font-weight: 500}
+.session-panel .session-check input {width: 17px; height: 17px; margin: 0; accent-color: var(--blue)}
+.session-reset {display: inline-block; margin: 10px 0 20px}
+.session-panel button[type=submit], .session-cancel, .session-panel .social-provider-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  gap: 10px;
+  border-radius: 10px;
+}
+.session-cancel, .session-panel .social-provider-button {
+  border: 1px solid #bdcbdd;
+  color: var(--ink);
+  text-decoration: none;
+  margin-top: 12px;
+}
+.session-panel ul:not(.errorlist) {list-style: none; margin: 0; padding: 0}
+.session-panel .errorlist {font-size: .9rem; padding-left: 18px}
+.session-panel .session-signup {text-align: center; margin: 22px 0 0}
+.session-panel :focus-visible {outline: 3px solid #1e76cc; outline-offset: 3px}
+.session-panel {padding-top:0}
+.session-panel > small:first-child {
+  background:url('code-mark.svg') right center/155px auto no-repeat,linear-gradient(120deg,#0b152c,#153c6e);
+  color:#67e8f9;border-radius:21px 21px 0 0;
+  margin:0 calc(-1 * clamp(22px,5vw,40px)) 26px;padding:24px clamp(22px,5vw,40px)
+}
+.session-panel input:not([type=hidden],[type=checkbox]) {border-color:#c9d5e5;background:#f8fafd}
+
+/* Adresses e-mail du compte */
+.session-address {
+  margin-bottom: 14px;
+  padding: 16px;
+  background: #f5f8fe;
+  border: 1px solid #d5e0ee;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.address-status {display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px}
+.address-status span {
+  padding: 3px 10px;
+  border-radius: 16px;
+  font-size: .78rem;
+  font-weight: 700;
+  background: #deeaff;
+  color: #164298;
+}
+.address-status .verified {background: #d7f6ec; color: #086549}
+.address-status .pending {background: #ffedc8; color: #845005}
+.session-address button[type=submit] {
+  margin-top: 10px;
+  min-height: 42px;
+  font-size: .87rem;
+  background: white;
+  color: var(--blue);
+  border: 1px solid #c9d5e5;
+}
+.session-address button[name=action_remove] {color: #a41432}
+.session-add {margin-top: 24px}
+
+.session-change {margin-top: 24px}
+.session-change .session-reset {margin: 0 0 20px}
+.session-change .password-help {font-size: .85rem; color: #45546b; margin: 0 0 20px}
+.session-change .password-help ul {list-style: disc; padding-left: 18px}
+.session-change .errorlist {margin-top: 0}
+.session-change input[aria-invalid=true] {border-color: #a41432}

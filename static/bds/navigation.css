@@ -1,0 +1,67 @@
+.bds-head,.bds-foot {
+  background:#0b1120;
+  color:#fff;
+  font:500 15px/1.55 Manrope,system-ui,sans-serif;
+}
+.bds-head {position:relative;z-index:100;border-bottom:1px solid #ffffff24}
+.bds-bar,.bds-columns,.bds-bottom {width:min(1160px,92%);margin:auto}
+.bds-bar,.bds-links,.bds-bottom,.bds-head a,.bds-foot .bds-logo {
+  display:flex;align-items:center;gap:clamp(16px,2vw,32px)
+}
+.bds-bar {min-height:80px;padding:12px 0;font-size:14px;font-weight:650}
+.bds-head a,.bds-foot a {color:inherit;text-decoration:none}
+.bds-head .bds-logo,.bds-foot .bds-logo {
+  font-size:25px;letter-spacing:-1px;font-weight:800;gap:8px;color:white
+}
+.bds-head .bds-logo {margin-right:auto}
+.bds-head .bds-client {gap:7px;border-left:1px solid #ffffff38;padding-left:20px}
+.bds-head a:hover,.bds-foot a:hover,.bds-menu summary:hover {color:#67e8f9}
+.bds-head .bds-quote,.bds-foot button {
+  background:#22d3ee;color:#071427;padding:12px 16px;border:0;border-radius:10px;
+  font:inherit;font-weight:750;cursor:pointer;white-space:nowrap
+}
+.bds-head .bds-quote:hover,.bds-foot button:hover {background:#83ecfa;color:#071427}
+.bds-head .bds-menu {display:none;padding:0;border:0}
+.bds-menu summary {list-style:none;padding:8px 11px;border:1px solid #ffffff50;border-radius:9px;cursor:pointer}
+.bds-menu summary::-webkit-details-marker {display:none}
+.bds-menu[open] summary {color:#67e8f9}
+.bds-menu div {
+  position:absolute;top:100%;right:4%;width:min(310px,92%);background:#101d33;
+  padding:12px;border-radius:0 0 16px 16px;box-shadow:0 15px 40px #0003
+}
+.bds-menu a {padding:12px}
+.bds-foot {padding:56px 0 22px;border-top:3px solid #22d3ee;color:#c5d4eb;font-size:14px}
+.bds-columns {display:grid;grid-template-columns:1.15fr 1fr 1fr 1.5fr;gap:32px;padding-bottom:38px}
+.bds-columns a {display:block;padding:4px 0}
+.bds-columns strong {display:block;color:white;margin:10px 0 16px;font-size:16px}
+.bds-columns p,.bds-columns label {color:inherit;font:inherit;display:block;margin:10px 0}
+.bds-foot form {margin:0;min-width:0}
+.bds-foot form div {display:flex;gap:6px;border:1px solid #40516b;border-radius:12px;padding:5px;background:#172439}
+.bds-foot #bds-mail {flex:1;min-width:0;width:100%;color:white;font:inherit;font-size:16px;margin:0;padding:8px;border:0;background:transparent}
+.bds-foot #bds-mail::placeholder {color:#c5d4eb}
+.bds-bottom {padding:18px 0;border-top:1px solid #ffffff24;flex-wrap:wrap;font-size:13px}
+.bds-bottom span {margin-right:auto}
+@media(max-width:980px) {
+  .bds-bar {min-height:68px}
+  .bds-links,.bds-head .bds-quote {display:none}
+  .bds-head .bds-menu {display:block}
+  .bds-head .bds-client {padding:0;border:0}
+  .bds-columns {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  .bds-columns {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .bds-columns>div:first-child,.bds-columns form {grid-column:1/-1}
+  .bds-bar {gap:10px;font-size:13px}
+  .bds-head .bds-logo {font-size:21px;gap:4px}
+  .bds-head img {width:30px}
+  .bds-bottom span {width:100%}
+}
+
+.bds-head .bds-account {display:block}
+.bds-account summary::-webkit-details-marker {display:none}
+.bds-account summary::marker {content:""}
+.bds-account .bds-logout {border-top:1px solid #ffffff30;color:#ffbaba}
+@media(min-width:981px) {
+  .bds-account {position:relative}
+  .bds-account div {right:0;top:calc(100% + 8px);width:260px}
+}

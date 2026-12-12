@@ -1,231 +1,65 @@
 {% load static %}
-
-<!-- ======= Header ======= -->
-<header id="header" class="fixed-top d-flex align-items-center header-transparent">
-
-	<div class="container d-flex align-items-center">
-	    <!-- Logo -->
-		<div class="logo-bds">
-			<a href="{% url 'index' %}">
-				<img src="{% static 'images/img-accueil/BLANC-ICON.svg' %}"
-				     alt="Logo-bds"
-				     class="img-fluid">
-			</a>
-		</div>
-		<!-- BDS -->
-		<div class="logo mr-auto">
-			<h1 class="text-light"><a href="{% url 'index' %}"><span>B.D.S</span></a></h1>
-		</div>
-		<!-- Nav menu -->
-		<nav class="nav-menu d-none d-lg-block">
-			<ul>
-				<!-- Menu Qui sommes-nous ? -->
-				<li class="nav-item dropdown anim-link">
-					<a class="nav-link" href="{% url 'index' %}">Qui sommes-nous ?</a>
-					<!-- Items sommes-nous ? -->
-					<ul class="dropdown-menu">
-						<li>
-							<a class="dropdown-item" href="{% url 'index' %}#about">A-propos</a>
-						</li>
-
-						<li>
-							<a class="dropdown-item" href="{% url 'index' %}#features">Les solutions</a>
-						</li>
-
-						<li>
-							<a class="dropdown-item" href="{% url 'index' %}#gallery">Portfolio</a>
-						</li>
-
-						<li>
-							<a class="dropdown-item" href="{% url 'index' %}#team">L'équipe</a>
-						</li>
-					</ul>
-				</li>
-				<!-- Menu Projet -->
-				<li class="nav-item anim-link">
-					<a href="{% url 'your-project' %}" class="nav-link"
-					   data-bs-toggle="tooltip"
-					   data-bs-placement="left"
-					   data-bs-custom-class="custom-tooltip"
-					   data-bs-title="Faire une demande de projet ou un devis">
-						Un projet ?
-					</a>
-				</li>
-				<!-- Menu applications -->
-				<li class="nav-item dropdown anim-link">
-					<a class="nav-link"
-					   href="{% url 'news' %}">
-						Les applications
-					</a>
-					<!-- Items sommes-nous ? -->
-					<ul class="dropdown-menu">
-						<li>
-							<a class="dropdown-item" href="{% url 'news' %}#blog-{{ blogs.id }}"
-							   data-bs-toggle="tooltip"
-							   data-bs-placement="left"
-							   data-bs-custom-class="custom-tooltip"
-							   data-bs-title="Voir les applications proposées et les articles">
-								Tous les articles
-							</a>
-						</li>
-						<li>
-							<hr class="dropdown-divider">
-						</li>
-						{% for blog in blogs %}
-							<li class="cache">
-								<a class="dropdown-item" href="{% url 'news' %}#blog-{{ blog.id }}">
-									{{ blog.title }}
-								</a>
-							</li>
-						{% endfor %}
-					</ul>
-				</li>
-				<!-- Menu Contact -->
-				<li class="nav-item anim-link">
-					<a href="{% url "contact" %}" class="nav-link">Contact</a>
-				</li>
-				<!-- Menu Gestion -->
-				{% if user.is_superuser %}
-					<li class="nav-item dropdown anim-link">
-						<a class="nav-link" href="#">Gestion</a>
-						<!-- Items Gestion -->
-						<ul class="dropdown-menu">
-							<li>
-								<a class="dropdown-item" href="{% url 'site_list' %}">Liste des sites</a>
-							</li>
-							<li>
-								<a class="dropdown-item" href="{% url "customer:administration" %}">Tableau de bord</a>
-							</li>
-							<li>
-								<a class="dropdown-item" href="{% url 'snack_game' %}">Le jeu du serpent</a>
-							</li>
-							<li>
-								<a class="dropdown-item" href="{% url 'flechettes:index' %}">Jeu de flechettes</a>
-							</li>
-							<li>
-								<a class="dropdown-item" href="{% url 'admin:index' %}">Admin</a>
-							</li>
-						</ul>
-					</li>
-				{% endif %}
-				<!-- Menu Réseaux sociaux -->
-				<li class="nav-item dropdown anim-link">
-					 <a class="nav-link" href="#">Réseaux sociaux</a>
-					<!-- Items Réseaux sociaux -->
-					<ul class="dropdown-menu">
-						<li>
-							<a href="https://www.facebook.com/BDS.EI/" class="facebook" target="_blank"
-							   rel="noopener noreferrer">
-								<i class="bx bxl-facebook"></i> - Facebook
-							</a>
-						</li>
-						<li>
-							<a href="https://www.instagram.com/luc.belier/" class="instagram" target="_blank"
-							   rel="noopener noreferrer">
-								<i class="bx bxl-instagram"></i> - Instagram
-							</a>
-						</li>
-						<li>
-							<a href="https://www.linkedin.com/in/luc-belier-4a582828b/" class="linkedin" target="_blank"
-							   rel="noopener noreferrer">
-								<i class="bx bxl-linkedin"></i> - Linkedin
-							</a>
-						</li>
-						<li>
-							<a href="https://github.com/II-Luc-II/" class="github" target="_blank"
-							   rel="noopener noreferrer">
-								<i class="bx bxl-github"></i> - Github
-							</a>
-						</li>
-						<li>
-							<a href="https://discord.com/channels/1235925566432215111/1235925566964764723"
-							   class="discord" target="_blank" rel="noopener noreferrer">
-								<i class="bx bxl-discord"></i> - Discord
-							</a>
-						</li>
-					</ul>
-				</li>
-				<!-- Menu Mon compte -->
-				<li class="nav-item dropdown anim-link">
-					<a class="nav-link" href="#">
-						<i class="bi bi-person-circle"></i> Espace client </a>
-					<!-- item Mon compte -->
-					<ul class="dropdown-menu">
-						<li>
-							<!-- User logout -->
-							<a href="{% url 'account' %}"
-							   class="dropdown-item"
-							   data-bs-toggle="tooltip"
-							   data-bs-placement="left"
-							   data-bs-custom-class="custom-tooltip"
-							   data-bs-title="Accéder à votre compte : {{ user.username }}">
-								Mon compte
-							</a>
-						</li>
-						{% if user.is_authenticated %}
-							<li>
-								<!-- User logout -->
-								<a href="{% url 'account_logout' %}"
-								   class="dropdown-item"
-								   data-bs-toggle="tooltip"
-								   data-bs-placement="left"
-								   data-bs-custom-class="custom-tooltip"
-								   data-bs-title="Déconnexion: {{ user.username }}">
-									Déconnexion
-								</a>
-							</li>
-							<li>
-								<!-- User change profile -->
-								<a href="{% url 'customer:edit_profil_customer' user.id %}"
-								   class="dropdown-item"
-								   data-bs-toggle="tooltip"
-								   data-bs-placement="left"
-								   data-bs-custom-class="custom-tooltip"
-								   data-bs-title="Modifier Les informations de votre compte client">
-									Modifier mon compte
-								</a>
-							</li>
-							<li>
-								<!-- User Change password -->
-								<a href="{% url 'account_change_password' %}"
-								   class="dropdown-item"
-								   data-bs-toggle="tooltip"
-								   data-bs-placement="left"
-								   data-bs-custom-class="custom-tooltip"
-								   data-bs-title="Changer son mot de passe">
-									Changer votre mot de passe
-								</a>
-							</li>
-						{% else %}
-							<li>
-								<!-- User login -->
-								<a href="{% url 'account_login' %}"
-								   class="dropdown-item"
-								   data-bs-toggle="tooltip"
-								   data-bs-placement="left"
-								   data-bs-custom-class="custom-tooltip"
-								   data-bs-title="Connexion">
-									Connexion
-								</a>
-							</li>
-							<li>
-								<!-- User member signup -->
-								<a href="{% url 'account_signup' %}"
-								   class="dropdown-item"
-								   data-bs-toggle="tooltip"
-								   data-bs-placement="left"
-								   data-bs-custom-class="custom-tooltip"
-								   data-bs-title="Inscription">
-									Créer son compte
-								</a>
-							</li>
-						{% endif %}
-					</ul>
-				</li>
-			</ul>
-		</nav>
-		<!-- .nav-menu -->
-	</div>
+<header class="bds-head">
+  <nav class="bds-bar" aria-label="Navigation principale">
+    <a class="bds-logo" href="{% url 'index' %}">
+	    <img width="40" height="40" src="{% static 'images/img-accueil/BLANC-ICON.svg' %}" alt="">BDS</a>
+    <div class="bds-links">
+      <a href="{% url 'index' %}#features">Prestations</a>
+      <a href="{% url 'index' %}#gallery">Réalisations</a>
+      <a href="{% url 'news' %}">Actualités</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+    {% if user.is_authenticated %}
+    <details class="bds-menu bds-account" name="bds-navigation">
+      <summary>Mon compte ▾</summary>
+      <div>
+        <a href="{% url 'account' %}">Espace client</a>
+        {% if user.customer %}
+        <a href="{% url 'customer:edit_profil_customer' user.pk %}">Modifier mon profil</a>
+        {% else %}
+        <a href="{% url 'customer:add_profil_customer' %}">Compléter mon profil</a>
+        {% endif %}
+        <a href="{% url 'account_email' %}">Adresse e-mail</a>
+        <a href="{% url 'account_change_password' %}">Mot de passe</a>
+        {% if user.is_superuser %}
+        <a href="{% url 'customer:administration' %}">Tableau de bord</a>
+        <a href="{% url 'flechettes:index' %}">Fléchettes</a>
+        {% endif %}
+        {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
+        <a class="bds-logout" href="{% url 'account_logout' %}">Déconnexion</a>
+      </div>
+    </details>
+    {% else %}
+    <a class="bds-client" href="{% url 'account' %}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           aria-hidden="true">
+	      <circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 7 0 0 1 16 0v3"/></svg>
+      Espace client
+    </a>
+    {% endif %}
+    <a class="bds-quote" href="{% url 'your-project' %}">Demander un devis ↗</a>
+    <details class="bds-menu" name="bds-navigation">
+      <summary>Menu</summary>
+      <div>
+        <a href="{% url 'index' %}#features">Prestations</a>
+        <a href="{% url 'index' %}#gallery">Réalisations</a>
+        <a href="{% url 'news' %}">Actualités</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'your-project' %}">Demander un devis ↗</a>
+      </div>
+    </details>
+  </nav>
 </header>
-<!-- End Header -->
-
+<script>
+document.querySelectorAll('.bds-head .bds-menu').forEach(menu => {
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+});
+</script>

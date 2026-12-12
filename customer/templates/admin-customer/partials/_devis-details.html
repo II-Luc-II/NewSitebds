@@ -1,8 +1,4 @@
-{% load custom_filter_form %}
-{% load static %}
-{% load crispy_forms_filters %}
-
-{% load crispy_forms_tags %}
+{% load portfolio %}
 
 <div class="modal-header">
 	<h5 class="modal-title">
@@ -22,7 +18,7 @@
 			<p><strong>Nom :</strong> {{ devi.author }}</p>
 			<p><strong>Entreprise :</strong> {{ devi.entreprise }}</p>
 			<p><strong>Email :</strong> {{ devi.email }}</p>
-			<p><strong>Email :</strong> {{ devi.telephone }}</p>
+			<p><strong>Téléphone :</strong> {{ devi.telephone }}</p>
 			<p><strong>Date :</strong> {{ devi.created_at|date:"d/m/Y H:i" }}</p>
 		</div>
 		<div class="col-lg-6 col-md-6 col-sm-12">
@@ -34,11 +30,12 @@
 			<hr>
 			<p><strong>Message :</strong></p>
 			<div class="border rounded p-3 bg-light">
-				{{ devi.description|safe }}
+				{{ devi.description|card_markup|linebreaksbr }}
 			</div>
 		</div>
 	</div>
 
+</div>
 
 	<div class="modal-footer">
 		<a href="mailto:{{ devi.email }}"
@@ -55,7 +52,7 @@
 
 		<form method="post"
 		      action="{% url 'customer:delete_devis' devi.id %}"
-		      onclick="return confirm('Confirmer la suppression du devis  ?')">
+		      onsubmit="return confirm('Confirmer la suppression du devis  ?')">
 			{% csrf_token %}
 
 			<button type="submit" class="btn btn-danger">

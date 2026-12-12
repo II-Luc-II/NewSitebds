@@ -9,15 +9,6 @@
 !(function ($) {
     "use strict";
 
-    // Preloader
-    $(window).on('load', function () {
-        if ($('#preloader').length) {
-            $('#preloader').delay(100).fadeOut('slow', function () {
-                $(this).remove();
-            });
-        }
-    });
-
     // Toggle .header-scrolled class
     $(window).scroll(function () {
         if ($(this).scrollTop() > 100) {

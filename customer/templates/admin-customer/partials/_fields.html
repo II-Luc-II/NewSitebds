@@ -1,0 +1,13 @@
+{% load crispy_forms_filters %}
+{{ fields.non_field_errors }}
+<div class="desk-fields">
+  {% for field in fields %}
+    {% if field.is_hidden %}{{ field }}
+    {% else %}
+    <div {% if field.name == 'description' or field.name == 'address' or field.name == 'document_description' or field.name == 'image' %}class="desk-wide"{% endif %}>
+      {{ field|as_crispy_field }}
+      {% if field.name == 'address' %}<ul id="address-suggestions" class="list-group"></ul>{% endif %}
+    </div>
+    {% endif %}
+  {% endfor %}
+</div>

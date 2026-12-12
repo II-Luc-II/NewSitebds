@@ -1,0 +1,34 @@
+.profile-sheet .profile-panel {min-width:0;padding:clamp(20px,3vw,40px)}
+.profile-sheet h1 {font-size:clamp(2rem,4vw,3.35rem)}
+.profile-panel h2 {font-size: 1.28rem; margin: 24px 0 16px}
+
+.profile-panel label {font-size: .92rem}
+.profile-photo, .profile-actions, .profile-option {display: flex; align-items: center; gap: 20px}
+.profile-photo {padding-bottom: 20px; border-bottom: 1px solid #d5e0ee}
+.profile-photo > div:last-child {min-width: 0; font-size: .85rem}
+.profile-avatar {
+  display: grid; place-items: center; overflow: hidden;
+  flex: none; width: 88px; height: 88px;
+  color: var(--blue); background: var(--mist); border-radius: 50%;
+}
+.profile-avatar img {width: 100%; height: 100%; object-fit: cover}
+.profile-panel input[type=file] {width:100%;margin-bottom: 0; padding: 8px; max-width: 100%}
+.profile-panel input::file-selector-button {
+  background: var(--mist); color: var(--blue); padding: 9px;
+  border: none; border-radius: 6px; cursor: pointer; font-weight: 700;
+}
+.profile-panel input[type=checkbox] {width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: var(--blue)}
+.profile-photo input[type=checkbox] + label {display: inline; font-weight: 500}
+.profile-fields {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 22px}
+.profile-fields input:not([type=hidden]) {margin: 5px 0 0}
+.profile-panel :focus-visible {outline: 3px solid #1e76cc; outline-offset: 3px}
+.profile-option {align-items: start; gap: 10px; margin: 12px 0}
+.profile-option label {font-weight: 500}
+.profile-actions {padding-top: 24px; border-top: 1px solid #d5e0ee; margin-top: 24px}
+.profile-actions button {justify-content: center}
+.profile-panel .errorlist {font-size: .88rem; margin: 6px 0; padding-left: 18px}
+@media (max-width: 600px) {
+  .profile-fields {grid-template-columns: 100%}
+  .profile-photo, .profile-actions {flex-direction: column; gap: 14px}
+  .profile-photo > div:last-child, .profile-actions button {width: 100%}
+}

@@ -1,73 +1,23 @@
-<section id="dashboard" class="content-section active">
-	<div class="section-header">
-		<h2 class="py-4">Tableau de bord</h2>
-	</div>
-
-	<div class="row">
-		<div class="col-lg-3 col-md-3 col-sm-12 stat-card align-col mb-2">
-			<h3>Total clients</h3>
-			<div class="stat-number" id="totalMembers">{{ customers_count }}</div>
-		</div>
-		<div class="col-lg-3 col-md-3 col-sm-12 stat-card align-col mb-2">
-			<h3>Total projets</h3>
-			<div class="stat-number" id="totalProject">{{ projects_count }}</div>
-		</div>
-		<div class="col-lg-3 col-md-3 col-sm-12 stat-card align-col mb-2">
-			{% if messages_clients_checked_count <= 1%}
-				<h3>Message</h3>
-			{% else %}
-				<h3>Messages</h3>
-			{% endif %}
-			<div class="stat-number" id="totalMessages">{{ messages_clients_checked_count}}</div>
-		</div>
-	</div>
-
-	<h3 class="py-4">Derniers projets</h3>
-	<div class="table-container">
-		<div class="table-container">
-			<table class="table table-secondary table-striped">
-				<thead>
-				<tr>
-					<th>User</th>
-					<th>Projet</th>
-					<th>Status</th>
-					<th>Type</th>
-					<th>Domaine</th>
-					<th>Maintenance</th>
-					<th>Serveur</th>
-					<th>Actions</th>
-				</tr>
-				</thead>
-				<tbody>
-				{% for project in projects %}
-					<tr>
-
-						<td class="align-middle">{{ project.user }}</td>
-						<td class="align-middle">
-							<a href="{% url 'customer:details_project' project.id %}">
-								{{ project.project_name }}
-							</a>
-						</td>
-						<td class="align-middle">{{ project.status }}</td>
-						<td class="align-middle text-center">{{ project.project_type }}</td>
-						<td class="align-middle text-center">{{ project.domaine }}</td>
-						<td class="align-middle text-center">{{ project.maintenance_contract }}</td>
-						<td class="align-middle text-center">{{ project.server }}</td>
-						<td class="align-middle text-center">
-							<a class="btn btn-primary btn-sm"
-							   href="{% url 'customer:project_edit' project.id %}">
-								Modifier
-							</a>
-						</td>
-					</tr>
-				{% empty %}
-					<tr>
-						<td colspan="11">Aucun projet.</td>
-					</tr>
-				{% endfor %}
-				</tbody>
-			</table>
-		</div>
-	</div>
+<section class="content-section" id="dashboard">
+  <div class="desk-title"><h1>Tableau de bord</h1><a class="btn btn-primary" href="?section=members">Gérer les clients →</a></div>
+  <div class="desk-metrics">
+    <a href="?section=members"><i class="bi bi-people"></i>Clients<strong>{{ customers_count }}</strong></a>
+    <a href="?section=project"><i class="bi bi-folder2"></i>Projets<strong>{{ projects_count }}</strong></a>
+    <a href="?section=documents"><i class="bi bi-files"></i>Documents<strong>{{ documents_count }}</strong></a>
+    <a href="?section=tickets"><i class="bi bi-headset"></i>Tickets actifs<strong>{{ open_count }}</strong></a>
+  </div>
+  <div class="desk-title"><h2>Derniers projets</h2><a href="?section=project">Tous les projets →</a></div>
+  <div class="table-container">
+    <table class="table">
+      <thead><tr><th>Projet</th><th>Client</th><th>Statut</th><th>Création</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for project in projects %}
+        <tr><td><a href="{% url 'customer:details_project' project.pk %}">{{ project.project_name }}</a></td>
+          <td>{{ project.user }}</td><td><span class="desk-pill">{{ project.get_status_display }}</span></td>
+          <td>{{ project.created_at|date:"d/m/Y" }}</td>
+          <td><a href="{% url 'customer:project_edit' project.pk %}">Modifier</a></td></tr>
+      {% empty %}<tr><td colspan="5">Aucun projet pour le moment. <a href="?section=project">Créer un projet</a></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
 </section>
-

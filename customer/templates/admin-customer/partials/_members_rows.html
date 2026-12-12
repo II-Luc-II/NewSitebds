@@ -18,25 +18,24 @@
 		<td class="align-middle text-center">{{ customer.phone }}</td>
 		<td class="align-middle">{{ customer.address }}</td>
 		<td class="align-middle text-center">
-			<a
-					href="#"
+			<button type="button"
 					hx-get="{% url 'customer:edit_members' customer.id %}"
 					hx-target="#modalHost"
 					hx-swap="innerHTML"
 					data-bs-toggle="tooltip"
 					data-bs-placement="top"
-					title="Voir ou modifier le membre"
+					title="Modifier le client"
 					class="btn btn-primary btn-sm"
 			>
 				<i class="bi bi-arrow-repeat"></i> Modifier
-			</a>
+			</button>
 		</td>
 	</tr>
 {% empty %}
 	<tr>
-		<td colspan="10" class="text-center text-muted py-4">
+		<td colspan="7" class="text-center text-muted py-4">
 			<div class="mb-2">👥</div>
-			<div>Aucun client enregistré</div>
+			<div>{% if q %}Aucun client trouvé{% else %}Aucun client enregistré{% endif %}</div>
 		</td>
 	</tr>
 {% endfor %}

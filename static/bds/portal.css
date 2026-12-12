@@ -1,0 +1,45 @@
+.portal {overflow-wrap:anywhere}
+.portal .desk-layout {max-width:1220px}
+.portal .content-section + .content-section {margin-top:20px}
+.portal h2 {font-size:1.21rem}
+.portal-avatar {width:48px;height:48px;object-fit:cover;border-radius:50%;margin-right:12px}
+.portal-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.portal-stats a {
+  display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;
+  background:white;padding:20px;border:1px solid var(--line);border-radius:16px;
+  color:var(--muted);font-size:.92rem;font-weight:600
+}
+.portal-stats i {
+  grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;
+  background:#e9f1ff;color:#184fc8;border-radius:14px;font-size:1.4rem
+}
+.portal-stats a:nth-child(2) i {background:#e2faf7;color:#087669}
+.portal-stats a:nth-child(3) i {background:#f1edff;color:#6743bb}
+.portal-stats b {font-size:1.6rem;line-height:1.2;color:var(--navy)}
+.portal-row,.portal-file {
+  display:flex;align-items:center;gap:14px;padding:17px 4px;color:var(--navy);
+  border-top:1px solid var(--line);font-weight:600
+}
+.portal-file {justify-content:space-between}
+.portal-row div {flex:1}
+.portal-row::after {content:"→";color:var(--accent);margin-left:auto}
+.portal-row:hover,.portal-stats a:hover {color:var(--accent);background:#f3f8ff}
+.portal-row small,.portal-file small {display:block;margin-top:4px;color:var(--muted);font-weight:400}
+.portal dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin:20px 0}
+.portal dt {color:var(--muted);font-size:.83rem}
+.portal dd {margin:3px 0 0}
+.portal .content-section > :is(h1,h2) {margin-bottom:20px}
+.portal .content-section > :last-child {margin-bottom:0}
+@media(max-width:640px) {
+  .portal-stats {gap:6px}
+  .portal-stats a {grid-template-columns:1fr;text-align:center;padding:12px 2px;font-size:.78rem}
+  .portal-stats i {display:none}
+  .portal-row,.portal-file {flex-wrap:wrap;gap:8px}
+  .portal-row div {flex:0 0 100%}
+  .portal .desk-nav a {padding:9px 5px;font-size:.81rem}
+}
+.portal-contact {
+  display:block;margin:10px auto 0;padding:8px 14px;border:1px solid #ffffff50;
+  border-radius:10px;background:transparent;color:#fff;font-size:.88rem
+}
+.portal-contact:hover {background:#ffffff16}

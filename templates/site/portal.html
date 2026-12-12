@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mon espace client | BDS{% endblock %}
+{% block extra_head %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{% static 'bds/portal.css' %}">
+{% endblock %}
+{% block content %}
+{% url 'account' as account_url %}
+<div class="desk-detail portal">
+  <div class="desk-layout">
+    <aside class="desk-nav">
+      <div class="desk-brand"><span>Espace client</span><strong>{{ customer.entreprise|default:customer.first_name|default:user.username }}</strong></div>
+      <nav aria-label="Espace client">
+        <a href="{{ account_url }}" {% if section == 'overview' %}aria-current="page"{% endif %}><i class="bi bi-grid"></i>Vue d’ensemble</a>
+        <a href="{{ account_url }}?section=projects" {% if section == 'projects' %}aria-current="page"{% endif %}><i class="bi bi-code-square"></i>Mes projets</a>
+        <a href="{{ account_url }}?section=documents" {% if section == 'documents' %}aria-current="page"{% endif %}><i class="bi bi-folder2"></i>Documents</a>
+        <a href="{{ account_url }}?section=tickets" {% if section == 'tickets' %}aria-current="page"{% endif %}><i class="bi bi-chat-left-text"></i>Mes tickets</a>
+        <a href="{{ account_url }}?section=new" {% if section == 'new' %}aria-current="page"{% endif %}><i class="bi bi-plus-circle"></i>Nouveau ticket</a>
+        <a href="{{ account_url }}?section=profile" {% if section == 'profile' %}aria-current="page"{% endif %}><i class="bi bi-person"></i>Mon profil</a>
+      </nav>
+      <button type="button" class="portal-contact" data-bs-toggle="modal" data-bs-target="#contactModal">Écrire à Luc ↗</button>
+    </aside>
+    <main class="desk-work">{% block workspace %}{% endblock %}</main>
+  </div>
+</div>
+{% endblock %}

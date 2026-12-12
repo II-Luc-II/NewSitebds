@@ -1,163 +1,8 @@
 {% load static %}
-{% load widget_tweaks %}
-
-<!-- ======= Footer ======= -->
-<footer id="footer">
-	<div class="footer-top">
-		<div class="container">
-			<div class="row">
-
-				<div class="col-lg-4 col-md-6">
-					<div class="footer-info">
-						<h3>
-							<img src="{% static 'images/img-accueil/BLANC-ICON.svg' %}"
-							     alt="Logo-bds"
-							     height="50"
-							>
-							BDS
-						</h3>
-						<strong>Téléphone:</strong> 06 73 21 22 72<br>
-						<strong>Email:</strong> contact@bds38.com<br>
-
-						<div class="social-links mt-3">
-							<a href="https://www.facebook.com/BDS.EI/" class="facebook"><i class="bx bxl-facebook"></i></a>
-							<a href="https://www.instagram.com/luc.belier/" class="instagram"><i
-									class="bx bxl-instagram"></i></a>
-							<a href="https://www.linkedin.com/in/luc-belier-4a582828b/" class="linkedin"><i
-									class="bx bxl-linkedin"></i></a>
-							<a href="https://github.com/II-Luc-II/" class="linkedin"><i class="bx bxl-github"></i></a>
-							<a href="https://discord.com/channels/1235925566432215111/1235925566964764723"
-							   class="linkedin"><i class="bx bxl-discord"></i></a>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-lg-4 col-md-6 footer-links text-center">
-					<h4>Plan du site</h4>
-					<ul class="list-unstyled d-flex flex-column align-items-center">
-						<li><i class="bx bx-chevron-right"></i> <a href="{% url 'index' %}">Accueil</a></li>
-						<li><i class="bx bx-chevron-right"></i> <a href="/#about">A-propos</a></li>
-						<li><i class="bx bx-chevron-right"></i> <a href="/#features">Les solutions</a></li>
-						<li><i class="bx bx-chevron-right"></i> <a href="{% url 'contact' %}">Contact</a></li>
-						<li><i class="bx bx-chevron-right"></i>
-							<a href="#" data-bs-toggle="modal" data-bs-target="#policy-Modal">Privacy
-								policy</a>
-						</li>
-					</ul>
-				</div>
-
-
-				<div class="col-lg-4 col-md-6" id="newsletter">
-					<h5>
-						Newsletter
-					</h5>
-
-					<p class="BDS-footer-brand-newsletter">
-						Recevez les actualités et nouveautés de notre service.
-					</p>
-
-					<form
-							method="post"
-							action="{% url 'newsletter:subscribe' %}"
-					>
-
-						{% csrf_token %}
-
-						<div class="input-group">
-
-							<input
-									type="email"
-									name="email"
-									class="form-control"
-									placeholder="Votre adresse e-mail"
-									autocomplete="email"
-									required
-							>
-
-							<button
-									type="submit"
-									class="btn btn-news-letter"
-							>
-								S'inscrire
-							</button>
-
-						</div>
-
-						<input
-								type="hidden"
-								name="next"
-								value="{{ request.path }}"
-						>
-
-						<p class="genealogy-footer-brand-newsletter mt-2 mb-0">
-							En vous inscrivant, vous acceptez de recevoir
-							notre newsletter. Vous pourrez vous désinscrire
-							à tout moment.
-						</p>
-
-					</form>
-
-				</div>
-
-			</div>
-		</div>
-	</div>
-
-	<div class="container">
-		<div class="copyright">
-			&copy; Copyright <strong><span>bds38.com</span></strong>
-		</div>
-	</div>
-
-</footer>
-<!-- End Footer -->
-
-<!-- Modal -->
-<div class="modal fade" id="policy-Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-     aria-hidden="true">
-	<div class="modal-dialog modal-xl" role="document">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="exampleModalLabel">Politique de confidentialité du Site BDS</h5>
-
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<h1 class="text-start text-center">{{ policy.titre }}</h1>
-				<hr>
-
-				<div>{{ policy.description | safe }}</div>
-
-				<footer>
-					<hr>
-					<p>Dernière mise à jour : {{ policy.created_at }}</p>
-					<hr>
-				</footer>
-				<div class="modal-footer">
-					<button type="button" class="btn-general btn-block" data-bs-dismiss="modal">Fermer</button>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
+{% include 'partials/site_footer.html' %}
 <div>
-	<a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
-	<div id="preloader"></div>
-
-	<script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@41.2.1/build/ckeditor.min.js"></script>
-	<script>
-        const textareaElements = document.querySelectorAll('textarea');
-
-        textareaElements.forEach(editor => {
-            editor.removeAttribute('required');
-            ClassicEditor
-                .create(editor)
-                .catch(error => {
-                    console.error(error);
-                });
-        });
-	</script>
+	{{ popup_form.media }}
+	<script src="{% static 'bds/editor.js' %}"></script>
 
 	<!-- pop-over contact -->
 	<script>
@@ -167,7 +12,6 @@
 
 	<!-- Vendor JS Files -->
 	<script src="{% static 'assets/vendor/jquery/jquery.min.js' %}"></script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="{% static 'assets/vendor/jquery.easing/jquery.easing.min.js' %}"></script>
 	<script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
 	<script src="{% static 'assets/vendor/venobox/venobox.min.js' %}"></script>
@@ -180,7 +24,7 @@
             const emailInput = document.querySelector('#id_email');  // identifiant Django du champ email
             const captchaContainer = document.getElementById('captcha-container');
 
-            if (emailInput) {
+            if (emailInput && captchaContainer) {
                 emailInput.addEventListener('input', function () {
                     if (emailInput.value.trim().length > 3) {
                         captchaContainer.classList.remove('d-none');

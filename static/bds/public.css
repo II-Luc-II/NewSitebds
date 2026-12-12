@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+:root{--ink:#0b1120;--blue:#184fc8;--cyan:#22d3ee;--mist:#f1f6fc}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:.25em;font-weight:700}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto}
+.dark{background:var(--ink);color:white}
+.dark a{color:inherit}
+.wrap,section{width:min(1160px,90%);margin:auto}
+.button{display:flex;align-items:center}
+.button,.card,.preview a{text-decoration:none}
+.skip{position:absolute;top:-100px;background:white;padding:10px}
+.skip:focus{top:0}
+section{padding:clamp(48px,7vw,100px) 0}
+.hero{background:radial-gradient(ellipse at 86% 45%,#16417a,transparent 55%),var(--ink)}
+.tint{background:var(--mist)}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.14;margin:.45em 0}
+h1{font-size:clamp(2.5rem,5vw,4.7rem)}
+h2{font-size:clamp(2rem,3.4vw,3rem);max-width:27ch;margin-bottom:.85em}
+h3{font-size:1.35rem}
+em{color:var(--cyan);font-style:normal}
+small{display:block;color:var(--blue);text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.76rem}
+.dark small{color:var(--cyan)}
+p{color:#45546b;max-width:65ch;margin:.8em 0 1.5em}
+.dark p,footer p{color:#c3d2e8}
+.hero p{font-size:1.12rem}
+.button,button:not(.ck){display:inline-flex;background:var(--blue);color:white;border:0;padding:14px 21px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer}
+.dark .button{background:var(--cyan);color:var(--ink)}
+.link{display:inline-block;margin:15px}
+.split,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,76px);align-items:center}
+.top{align-items:start}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:24px;align-items:stretch}
+.offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,figure{display:block;background:white;color:var(--ink);border:1px solid #d5e0ee;padding:clamp(19px,2.4vw,36px);border-radius:20px;margin:0;box-shadow:0 12px 40px #173a700b;min-width:0}
+.card small,figcaption{color:var(--blue);font-weight:800}
+.card p{color:#45546b}
+.card p:last-child{margin-bottom:0}
+a.card:hover{border-color:var(--blue);text-decoration:none}
+a.card:hover h3{color:var(--blue)}
+blockquote{margin:0 0 1em}
+.preview{position:relative}
+.screen{display:block;border:7px solid #435572;border-top:23px solid #435572;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #0005;margin-bottom:18px}
+.screen img,.projects img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;object-position:top;border-radius:6px}
+.phone{position:absolute;right:-4%;bottom:0;width:27%;border:5px solid var(--ink);border-radius:16px;max-height:93%;object-fit:cover;object-position:top}
+progress{width:100%;accent-color:var(--blue)}
+details{padding:18px 0;border-bottom:1px solid #d5e0ee}
+summary{cursor:pointer;font-weight:800}
+input:not([type=hidden]),textarea,select{width:100%;padding:12px;border:1px solid #9aacc3;border-radius:8px;font:inherit;background:white;color:var(--ink);margin:5px 0 15px}
+label{display:block;font-weight:700}
+.legal{font-size:.84rem;margin-top:1rem}
+.errorlist{color:#a41432}
+[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+a.card,.button,button:not(.ck){transition:transform .2s}
+a.card:hover,.button:hover,button:not(.ck):hover{transform:translateY(-3px)}
+}
+@media(max-width:850px){
+.split{grid-template-columns:100%}
+}
+@media(max-width:600px){.offers{grid-template-columns:100%}.link{margin:16px 8px}}
+.reading{max-width:780px}
+.reading p{max-width:none}
+.projects h2{font-size:1.55rem}
+
+.ck-editor-container {min-width:0;margin:6px 0 18px}
+.ck-editor-container .ck-editor__editable {min-height:180px;max-height:420px;color:var(--ink)}
+.ck-editor-container .ck-content p {color:inherit;margin:.5em 0;max-width:none}
+.ck-editor-container .word-count {display:flex;gap:12px;font-size:.8rem;color:#45546b}
+.project-excerpt {color:#45546b;font-weight:400}
+.project-excerpt p {margin:.5em 0}
+.project-excerpt ul,.project-excerpt ol {padding-left:1.3em}
