@@ -1,17 +1,56 @@
 {% extends 'site/public.html' %}
 {% block title %}{{ gallery.name }} · Réalisation | BDS{% endblock %}
+
 {% block description %}{{ gallery.description|striptags|truncatechars:155 }}{% endblock %}
+
 {% block content %}
-<section><a href="{% url 'index' %}#gallery">← Toutes les réalisations</a>
-<h1>{{ gallery.name }}</h1>
-<div class="split"><div>{% if gallery.image %}<img src="{{ gallery.image.url }}" alt="Aperçu de {{ gallery.name }}">{% endif %}
-{% if gallery.mobile %}<img loading="lazy" width="260" src="{{ gallery.mobile.url }}" alt="Vue mobile de {{ gallery.name }}">{% endif %}</div>
-<div>{{ gallery.description|safe }}
-{% if gallery.challenge %}<h3>Le besoin</h3>{{ gallery.challenge|linebreaks }}{% endif %}
-{% if gallery.solution %}<h3>La solution</h3>{{ gallery.solution|linebreaks }}{% endif %}
-{% if gallery.outcome %}<h3>Les résultats</h3>{{ gallery.outcome|linebreaks }}{% endif %}
-{% if gallery.stack %}<h3>Technologies</h3><p>{{ gallery.stack }}</p>{% endif %}
-{% if gallery.demo %}<a href="{{ gallery.demo }}">Voir la démonstration ↗</a>{% endif %}
-<p><a class="button" href="{% url 'your-project' %}">Parler d’un projet similaire →</a></p></div></div>
-{% if gallery_all %}<h2>Autres réalisations</h2>{% include 'site/projects.html' with projects=gallery_all %}{% endif %}</section>
+	<section><a href="{% url 'index' %}#gallery">← Toutes les réalisations</a>
+
+		<h1>{{ gallery.name }}</h1>
+		<div class="split">
+			<div>
+				{% if gallery.image %}
+				<img src="{{ gallery.image.url }}" alt="Aperçu de {{ gallery.name }}">
+			{% endif %}
+				{% if gallery.mobile %}
+					<img loading="lazy"
+					     width="260"
+					     src="{{ gallery.mobile.url }}"
+                         alt="Vue mobile de {{ gallery.name }}"
+					>
+				{% endif %}
+			</div>
+			<div>
+				{{ gallery.description|safe }}
+				{% if gallery.challenge %}
+					<h3>Le besoin</h3>
+					{{ gallery.challenge|safe|linebreaks }}
+				{% endif %}
+				{% if gallery.solution %}
+					<h3>La solution</h3>
+					{{ gallery.solution|safe|linebreaks }}
+				{% endif %}
+				{% if gallery.outcome %}
+					<h3>Les résultats</h3>
+					{{ gallery.outcome|safe|linebreaks }}
+				{% endif %}
+				{% if gallery.stack %}
+					<h3>Technologies</h3>
+					<p>{{ gallery.stack }}</p>
+				{% endif %}
+				{% if gallery.demo %}
+					<a href="{{ gallery.demo }}">
+						Voir la démonstration ↗
+					</a>
+				{% endif %}
+				<p>
+					<a class="button" href="{% url 'your-project' %}">Parler d’un projet similaire →</a>
+				</p>
+			</div>
+		</div>
+		{% if gallery_all %}
+			<h2>Autres réalisations</h2>
+			{% include 'site/projects.html' with projects=gallery_all %}
+		{% endif %}
+	</section>
 {% endblock %}

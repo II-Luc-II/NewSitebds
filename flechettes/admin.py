@@ -4,9 +4,9 @@ from django.utils.html import format_html
 from django.db import models
 from flechettes.models import Game
 
-admin.site.site_header = 'Flechettes'
-admin.site.site_title = "Administration de Flechettes"
-admin.site.index_title = "Flechettes"
+admin.site.site_header = 'BDS Site'
+admin.site.site_title = "Administration de BDS"
+admin.site.index_title = "Bélier Développement Solutions"
 
 
 
