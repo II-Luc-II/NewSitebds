@@ -18,23 +18,236 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Customer',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('last_name', models.CharField(max_length=50, verbose_name='Nom')),
-                ('first_name', models.CharField(max_length=50, verbose_name='Prénom')),
-                ('phone', models.CharField(max_length=20, validators=[django.core.validators.RegexValidator(message='Entrez un numéro de téléphone valide (ex: +33612345678 ou 0612345678).', regex='^(?:\\+33|0)[1-9](?:\\d{8})$')], verbose_name='Numéro de téléphone')),
-                ('email', models.EmailField(max_length=254)),
-                ('address', models.CharField(max_length=50, verbose_name='Adresse')),
-                ('complement_address', models.CharField(blank=True, max_length=50, null=True, verbose_name="Complément d'adresse")),
-                ('city', models.CharField(max_length=50, verbose_name='Ville')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('zip_code', models.CharField(max_length=5, validators=[django.core.validators.RegexValidator('^\\d{5}$', 'Entrez un code postal valide (5 chiffres).')], verbose_name='Code Postal')),
-                ('image', models.ImageField(blank=True, null=True, upload_to='photos-customer')),
-                ('register_web', models.BooleanField(default=False, verbose_name='Inscription web')),
-                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL, verbose_name='Utilisateur')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'last_name',
+                    models.CharField(
+                        max_length=50,
+                        verbose_name='Nom'
+                    )
+                ),
+                (
+                    'first_name',
+                    models.CharField(
+                        max_length=50,
+                        verbose_name='Prénom'
+                    )
+                ),
+                (
+                    'phone',
+                    models.CharField(
+                        max_length=20,
+                        validators=[
+                            django.core.validators.RegexValidator(
+                                regex=r'^(?:\+33|0)[1-9](?:\d{8})$',
+                                message=(
+                                    'Entrez un numéro de téléphone valide '
+                                    '(ex: +33612345678 ou 0612345678).'
+                                )
+                            )
+                        ],
+                        verbose_name='Numéro de téléphone'
+                    )
+                ),
+                (
+                    'email',
+                    models.EmailField(max_length=254)
+                ),
+                (
+                    'address',
+                    models.CharField(
+                        max_length=50,
+                        verbose_name='Adresse'
+                    )
+                ),
+                (
+                    'complement_address',
+                    models.CharField(
+                        blank=True,
+                        max_length=50,
+                        null=True,
+                        verbose_name="Complément d'adresse"
+                    )
+                ),
+                (
+                    'city',
+                    models.CharField(
+                        max_length=50,
+                        verbose_name='Ville'
+                    )
+                ),
+                (
+                    'zip_code',
+                    models.CharField(
+                        max_length=5,
+                        validators=[
+                            django.core.validators.RegexValidator(
+                                r'^\d{5}$',
+                                'Entrez un code postal valide (5 chiffres).'
+                            )
+                        ],
+                        verbose_name='Code Postal'
+                    )
+                ),
+                (
+                    'entreprise',
+                    models.CharField(
+                        blank=True,
+                        max_length=50,
+                        null=True,
+                        verbose_name='Entreprise'
+                    )
+                ),
+                (
+                    'mail',
+                    models.EmailField(
+                        max_length=254,
+                        verbose_name='Mail'
+                    )
+                ),
+                (
+                    'created_at',
+                    models.DateTimeField(auto_now_add=True)
+                ),
+                (
+                    'image',
+                    models.ImageField(
+                        blank=True,
+                        null=True,
+                        upload_to='photos-customer'
+                    )
+                ),
+                (
+                    'register_web',
+                    models.BooleanField(
+                        default=False,
+                        verbose_name='Inscription web'
+                    )
+                ),
+                (
+                    'user',
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='Utilisateur'
+                    )
+                ),
             ],
             options={
                 'verbose_name': 'Utilisateur',
                 'verbose_name_plural': 'Utilisateurs',
+            },
+        ),
+
+        migrations.CreateModel(
+            name='MyProject',
+            fields=[
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID'
+                    )
+                ),
+                (
+                    'ref',
+                    models.CharField(
+                        max_length=100,
+                        verbose_name='Reférence'
+                    )
+                ),
+                (
+                    'project_type',
+                    models.CharField(
+                        choices=[
+                            ('Site web', 'Site web'),
+                            ('App web', 'App web'),
+                            ('App mobile', 'App mobile'),
+                            ('E-commerce', 'E-commerce'),
+                            ('App bureau', 'App bureau'),
+                            ('Gestion db', 'Gestion db'),
+                            ('Autre', 'Autre'),
+                        ],
+                        max_length=60,
+                        verbose_name='Type du projet'
+                    )
+                ),
+                (
+                    'status',
+                    models.CharField(
+                        choices=[
+                            ('Attente action BDS', 'Attente action BDS'),
+                            ('Attente action client', 'Attente action client'),
+                            ('Finalisé', 'Finalisé'),
+                        ],
+                        max_length=60,
+                        verbose_name='Statut'
+                    )
+                ),
+                (
+                    'project_name',
+                    models.CharField(
+                        max_length=100,
+                        verbose_name='Nom du projet'
+                    )
+                ),
+                (
+                    'domaine',
+                    models.CharField(
+                        blank=True,
+                        max_length=100,
+                        null=True,
+                        verbose_name='Domaine'
+                    )
+                ),
+                (
+                    'maintenance_contract',
+                    models.CharField(
+                        blank=True,
+                        max_length=100,
+                        null=True,
+                        verbose_name='Contrat'
+                    )
+                ),
+                (
+                    'server',
+                    models.CharField(
+                        blank=True,
+                        max_length=100,
+                        null=True,
+                        verbose_name='Serveur'
+                    )
+                ),
+                (
+                    'created_at',
+                    models.DateTimeField(
+                        auto_now_add=True,
+                        verbose_name='Date de creation'
+                    )
+                ),
+                (
+                    'user',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='facilities',
+                        to='customer.customer',
+                        verbose_name='Utilisateur'
+                    )
+                ),
+            ],
+            options={
+                'verbose_name': 'Mon projet',
+                'verbose_name_plural': 'Mes projets',
             },
         ),
     ]

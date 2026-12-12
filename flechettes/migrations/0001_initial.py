@@ -7,22 +7,95 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
             name='Game',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=60, verbose_name='Nom')),
-                ('players_nbr', models.IntegerField(default=1, verbose_name='Nbr de joueurs')),
-                ('level', models.CharField(max_length=60, verbose_name='Difficulté')),
-                ('objectif', models.CharField(max_length=300, verbose_name='Objectif')),
-                ('game_time', models.TimeField(verbose_name='Temps de partie')),
-                ('description', models.TextField(verbose_name='Description')),
-                ('in_line', models.BooleanField(default=False, verbose_name='En ligne')),
-                ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Créé le')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
+                (
+                    'name',
+                    models.CharField(
+                        max_length=60,
+                        verbose_name='Nom',
+                    ),
+                ),
+                (
+                    'players_nbr_min',
+                    models.IntegerField(
+                        default=1,
+                        verbose_name='Nbr de joueurs minimum',
+                    ),
+                ),
+                (
+                    'players_nbr_max',
+                    models.IntegerField(
+                        default=1,
+                        verbose_name='Nbr de joueurs maximum',
+                    ),
+                ),
+                (
+                    'level',
+                    models.CharField(
+                        blank=True,
+                        null=True,
+                        max_length=60,
+                        verbose_name='Difficulté',
+                    ),
+                ),
+                (
+                    'objectif',
+                    models.CharField(
+                        blank=True,
+                        null=True,
+                        max_length=300,
+                        verbose_name='Objectif',
+                    ),
+                ),
+                (
+                    'game_time',
+                    models.IntegerField(
+                        default=10,
+                        verbose_name='Temps de partie',
+                    ),
+                ),
+                (
+                    'description',
+                    models.TextField(
+                        verbose_name='Description',
+                    ),
+                ),
+                (
+                    'url',
+                    models.URLField(
+                        blank=True,
+                        null=True,
+                        verbose_name='URL du jeu',
+                    ),
+                ),
+                (
+                    'in_line',
+                    models.BooleanField(
+                        default=False,
+                        verbose_name='En ligne',
+                    ),
+                ),
+                (
+                    'created_at',
+                    models.DateTimeField(
+                        auto_now_add=True,
+                        verbose_name='Créé le',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Les jeux de flechettes',

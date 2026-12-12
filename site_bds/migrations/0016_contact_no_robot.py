@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('site_bds', '0015_alaune_alter_blogs_options'),
+        ('site_bds', '0015_alaune'),
     ]
 
     operations = [
