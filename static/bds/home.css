@@ -693,3 +693,49 @@
         width: 100%
     }
 }
+
+.welcome-popup {
+    width: min(32rem, 92vw);
+    max-height: 88vh;
+    overflow: auto;
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    padding: clamp(18px, 4vw, 32px);
+    text-align: center;
+}
+
+.welcome-popup::backdrop {
+    background: rgb(5 12 28 / 75%);
+}
+
+.welcome-popup form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.welcome-popup h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    text-align: left;
+}
+
+.welcome-popup button:not(.ck) {
+    background: #ffffff18;
+    padding: 0;
+    flex: 0 0 44px;
+    height: 44px;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.welcome-popup > img {
+    max-height: 35vh;
+    border-radius: 12px;
+}
+
+.welcome-popup > .button {
+    margin-top: 1rem;
+}
