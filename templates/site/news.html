@@ -1,31 +1,53 @@
 {% extends 'site/public.html' %}
+{% load static %}
 
 {% block title %}Actualités et conseils web | BDS{% endblock %}
-
-{% block description %}
-	Suivez les projets et les conseils de Luc Bélier sur la création de sites et le développement d’applications en
-	Isère.
+{% block description %}Suivez les projets et les conseils de Luc Bélier sur la création de sites et le développement d’applications en Isère.{% endblock %}
+{% block extra %}
+  <link rel="stylesheet" href="{% static 'bds/home.css' %}">
+  <link rel="stylesheet" href="{% static 'bds/news.css' %}">
 {% endblock %}
 
 {% block content %}
-	<section class="news">
-		<small>Le journal de BDS</small>
-		<h1>Actualités et conseils</h1>
-		<div class="grid projects">
-			{% for blog in blogs %}
-				<a class="card" id="blog-{{ blog.pk }}" href="{% url 'blog_single' blog.pk %}">
-					{% if blog.image %}
-						<img loading="lazy" src="{{ blog.image.url }}" alt="{{ blog.title }}">
-					{% endif %}
-					<time datetime="{{ blog.created_at|date:'Y-m-d' }}">
-						{{ blog.created_at|date:"d/m/Y" }}
-					</time>
-					<h2>{{ blog.title }}</h2>
-					<p>{{ blog.text|default:''|striptags|truncatewords:30 }}</p>
-				</a>
-			{% empty %}
-				<a href="{% url 'index' %}#gallery">Découvrir mes réalisations →</a>
-			{% endfor %}
-		</div>
-	</section>
+<div class="home journal">
+  <div class="home-hero dark">
+    <section class="split">
+      <div>
+        <small>Le journal de BDS</small>
+        <h1>Actualités et <span>conseils web.</span></h1>
+        {% if blogs %}
+          <p>Je partage ici les coulisses de mes projets et mes conseils pour créer et faire évoluer votre site web.</p>
+          {% if blogs|length > 1 %}
+            <a class="secondary" href="#articles">Les autres articles <span aria-hidden="true">↓</span></a>
+          {% endif %}
+        {% else %}
+          <p>Le premier article sera bientôt en ligne. En attendant, découvrez les sites et les applications que j’ai réalisés.</p>
+          <a class="button" href="{% url 'index' %}#gallery">Mes réalisations <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+      {% with blog=blogs.0 %}
+        {% if blog %}
+          <a class="journal-feature" id="blog-{{ blog.pk }}" href="{{ blog.get_absolute_url }}">
+            {% include 'site/news_preview.html' with featured=True %}
+          </a>
+        {% else %}
+          <img class="home-code" src="{% static 'bds/code.svg' %}" alt="">
+        {% endif %}
+      {% endwith %}
+    </section>
+  </div>
+  {% if blogs|length > 1 %}
+    <div class="tint">
+      <section id="articles" aria-label="Autres articles">
+        <div class="grid journal-grid">
+          {% for blog in blogs|slice:"1:" %}
+            <a class="card" id="blog-{{ blog.pk }}" href="{{ blog.get_absolute_url }}">
+              {% include 'site/news_preview.html' %}
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  {% endif %}
+</div>
 {% endblock %}

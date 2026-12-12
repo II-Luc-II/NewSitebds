@@ -1,19 +1,34 @@
+{% extends 'site/public.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page non trouvée - 404</title>
-     <link rel="stylesheet" href="{% static 'assets/css/404.css' %}">
-</head>
-
-<body>
-    <div class="content">
-	    <img src="{% static 'assets/img/logo-bleu-bds.svg' %}" alt="logo-bds" height="150">
-        <h1>404</h1>
-        <p>Oups ! La page que tu cherches n'existe pas.</p>
-        <a href="/">Retour à l'accueil</a>
-    </div>
-</body>
-</html>
+{% block title %}Page introuvable · Erreur 404 | BDS{% endblock %}
+{% block description %}Retrouvez les réalisations et les prestations de BDS depuis la page d’accueil.{% endblock %}
+{% block extra %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{% static 'bds/home.css' %}">
+{% endblock %}
+{% block content %}
+<div class="home">
+  <div class="home-hero dark">
+    <section class="split">
+      <div>
+        <small>Erreur 404</small>
+        <h1>Page <span>introuvable.</span></h1>
+        <p>Cette page a peut-être changé d’adresse ou n’existe plus.</p>
+        <div class="home-actions">
+          <a class="button" href="{% url 'index' %}"><span aria-hidden="true">←</span> Retour à l’accueil</a>
+          <a class="secondary" href="{% url 'index' %}#gallery">Mes réalisations <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="showcase" aria-hidden="true">
+        <div class="browser-bar">
+          <i></i><i></i><i></i><span>bds / 404</span><b>&lt;/&gt;</b>
+        </div>
+        <svg class="home-code" viewBox="0 0 480 280" focusable="false">
+          <text x="240" y="175" text-anchor="middle" fill="#74f5ff" font-size="180" font-weight="800" letter-spacing="-8">404</text>
+          <image href="{% static 'bds/alpes.svg' %}" y="120" width="480" height="160"/>
+        </svg>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
