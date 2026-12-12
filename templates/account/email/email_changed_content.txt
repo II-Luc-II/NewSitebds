@@ -1,0 +1,1 @@
+Votre adresse e-mail est passée de {{ from_email }} à {{ to_email }}.

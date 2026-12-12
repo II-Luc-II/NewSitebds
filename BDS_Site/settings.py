@@ -351,6 +351,7 @@ AUTHENTICATION_BACKENDS = [
 ACCOUNT_LOGIN_METHODS = {"email"}
 
 # L'adresse e-mail est obligatoire
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "[BDS] "
 ACCOUNT_EMAIL_REQUIRED = True
 
 # Pas de nom d'utilisateur demandé

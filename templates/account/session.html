@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="{% static 'bds/session.css' %}">
 {% endblock %}
-{% block content %}
+{% block page %}
 <div class="session-page">
   <section class="session-panel" aria-labelledby="session-title">
     <small>Espace client</small>
-    {% block panel %}{% endblock %}
+    {% block content %}{% block panel %}{% endblock %}{% endblock %}
   </section>
 </div>
 <script>
@@ -22,4 +22,5 @@ document.querySelectorAll('.session-password button').forEach(button => {
   });
 });
 </script>
+{% block extra_body %}{% endblock %}
 {% endblock %}

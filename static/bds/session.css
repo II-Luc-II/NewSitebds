@@ -93,7 +93,14 @@
 
 .session-change {margin-top: 24px}
 .session-change .session-reset {margin: 0 0 20px}
-.session-change .password-help {font-size: .85rem; color: #45546b; margin: 0 0 20px}
-.session-change .password-help ul {list-style: disc; padding-left: 18px}
+.session-panel .password-help {font-size: .85rem; color: #45546b; margin: 0 0 20px}
+.session-panel .password-help ul {list-style: disc; padding-left: 18px}
 .session-change .errorlist {margin-top: 0}
-.session-change input[aria-invalid=true] {border-color: #a41432}
+.session-panel input[aria-invalid=true] {border-color: #a41432}
+
+.session-panel h2 {font-size: 1.2rem; margin: 20px 0 12px}
+.session-panel hr {border: 0; border-top: 1px solid #d5e0ee; margin: 24px 0}
+.session-panel .errorlist {color: #a41432}
+.session-panel input[type=radio] {width: auto; margin: 8px; accent-color: var(--blue)}
+.session-form button[type=submit] {margin-top: 12px}
+.session-password button[hidden] {display: none}

@@ -1,0 +1,21 @@
+{% autoescape off %}BDS · Espace client
+{% include subject_template %}
+
+Bonjour{% if user.first_name %} {{ user.first_name }}{% endif %},
+
+{% include content_template %}
+{% if code %}
+{{ code }}
+
+Ne communiquez ce code à personne.
+{% elif action_url %}
+{{ action_label }}
+{{ action_url }}
+{% endif %}
+{% if notification %}Si vous ne reconnaissez pas cette modification, contactez immédiatement l’équipe BDS.
+{% if timestamp %}Date : {{ timestamp }}
+{% endif %}{% if ip %}Adresse IP : {{ ip }}
+{% endif %}{% if user_agent %}Navigateur : {{ user_agent }}
+{% endif %}{% else %}Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.
+{% endif %}
+L’équipe BDS{% endautoescape %}

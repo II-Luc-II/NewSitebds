@@ -1,0 +1,1 @@
+Nous avons reçu une demande d’accès pour {{ email }}. Aucun compte BDS n’utilise cette adresse. Vous pouvez créer votre espace client avec le lien ci-dessous.

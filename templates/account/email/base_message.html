@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BDS · Espace client</title>
+</head>
+<body style="margin:0;background:#f1f6fc;color:#0b1120;font:16px/1.6 Arial,sans-serif">
+  <div style="padding:28px 12px">
+    <div style="max-width:560px;margin:auto;background:#fff;border:1px solid #d5e0ee;border-radius:18px">
+      <div style="background:#0b1120;color:#fff;padding:18px 24px;border-radius:18px 18px 0 0">
+        <strong style="font-size:22px">BDS<span style="color:#22d3ee">.</span></strong> &nbsp; Espace client
+      </div>
+      <div style="padding:24px;overflow-wrap:anywhere">
+        <h1 style="font-size:24px;line-height:1.3;margin:0 0 20px">{% include subject_template %}</h1>
+        Bonjour{% if user.first_name %} {{ user.first_name }}{% endif %},
+        <p>{% include content_template %}</p>
+        {% if code %}
+          <p style="background:#f1f6fc;padding:14px;text-align:center;font:bold 24px monospace;letter-spacing:3px">{{ code }}</p>
+          <p>Ne communiquez ce code à personne.</p>
+        {% elif action_url %}
+          <p style="margin:24px 0"><a href="{{ action_url }}" style="display:inline-block;background:#184fc8;color:#fff;padding:12px 20px;border-radius:9px;font-weight:bold;text-decoration:none">{{ action_label }}</a></p>
+          <p style="font-size:14px">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur.<br>
+            <a style="color:#184fc8;word-break:break-all" href="{{ action_url }}">{{ action_url }}</a>
+          </p>
+        {% endif %}
+        {% if notification %}
+          <p>Si vous ne reconnaissez pas cette modification, contactez immédiatement l’équipe BDS.</p>
+          <div style="font-size:14px;color:#475569">
+            {% if timestamp %}Date : {{ timestamp }}<br>{% endif %}
+            {% if ip %}Adresse IP : {{ ip }}<br>{% endif %}
+            {% if user_agent %}Navigateur : {{ user_agent }}{% endif %}
+          </div>
+        {% else %}
+          <p style="font-size:14px;color:#475569">Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.</p>
+        {% endif %}
+        <strong>L’équipe BDS</strong>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

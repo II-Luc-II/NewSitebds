@@ -1,0 +1,1 @@
+{% include "account/email/base_message.txt" with subject_template="account/email/email_deleted_subject.txt" content_template="account/email/email_deleted_content.txt" notification=True %}

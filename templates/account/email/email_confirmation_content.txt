@@ -1,0 +1,1 @@
+{% if code %}Saisissez ce code dans la fenêtre ouverte sur le site BDS pour associer cette adresse à votre espace client.{% else %}Confirmez votre adresse e-mail pour associer cette adresse à votre espace client.{% endif %}

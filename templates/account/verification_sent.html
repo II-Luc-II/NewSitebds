@@ -1,0 +1,8 @@
+{% extends "account/session.html" %}
+{% block title %}Vérification de votre adresse e-mail | BDS{% endblock %}
+{% block panel %}
+<h1 id="session-title">Vérifiez votre adresse e-mail</h1>
+<p>Nous vous avons envoyé un e-mail. Cliquez sur le lien qu’il contient pour finaliser votre inscription.</p>
+<p>Si vous ne le recevez pas dans les prochaines minutes, vérifiez vos courriers indésirables, puis contactez-nous si nécessaire.</p>
+<a class="session-cancel" href="{% url 'account_login' %}">Retour à la connexion</a>
+{% endblock %}

@@ -30,7 +30,7 @@
     {% for message in messages %}
       <p role="status" class="wrap">{{ message }}</p>
     {% endfor %}
-    {% block content %}{% endblock %}
+    {% block page %}{% block content %}{% endblock %}{% endblock %}
   </main>
 
   {% include 'partials/site_footer.html' %}

@@ -1,0 +1,1 @@
+Votre compte {{ provider }} a été dissocié de votre espace client.

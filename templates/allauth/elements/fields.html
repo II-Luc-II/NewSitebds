@@ -1,0 +1,18 @@
+{{ attrs.form.non_field_errors }}
+{% for hidden in attrs.form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+{% for field in attrs.form.visible_fields %}
+  {% if field.field.widget.input_type == "checkbox" %}
+    <label class="session-check">{{ field }} {{ field.label }}</label>
+  {% else %}
+    {{ field.label_tag }}
+    {% if field.field.widget.input_type == "password" %}
+      {% include "account/password_input.html" %}
+    {% else %}
+      {{ field }}
+    {% endif %}
+  {% endif %}
+  {{ field.errors }}
+  {% if field.help_text %}
+    <div class="password-help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,1 @@
+Une demande d’inscription a été faite avec {{ email }}. Cette adresse est déjà associée à un compte BDS. Si vous avez oublié votre mot de passe, vous pouvez le réinitialiser.

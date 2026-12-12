@@ -1,0 +1,1 @@
+{% include "account/email/base_message.txt" with subject_template="socialaccount/email/account_disconnected_subject.txt" content_template="socialaccount/email/account_disconnected_content.txt" notification=True %}

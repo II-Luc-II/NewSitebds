@@ -1,0 +1,1 @@
+L’adresse {{ deleted_email }} a été retirée de votre espace client.
