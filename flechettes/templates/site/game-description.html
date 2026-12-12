@@ -4,7 +4,7 @@
 {% block title %}Fléchettes {{ game.name }} {% endblock %}
 
 {% block content %}
-	<div class="container min-vh-100 d-flex flex-column justify-content-center">
+	<div class="container flechettes-page game-rules min-vh-100 d-flex flex-column justify-content-center">
 
         <div class="row justify-content-center align-items-center w-100">
 			<div class="col-12 py-4">
@@ -13,13 +13,14 @@
 				De {{ game.players_nbr_min }} à {{ game.players_nbr_max }} joueurs</h2>
 				<h2 class="text-white">Difficulté {{ game.level }}</h2>
 
-				<p>{{ game.description | safe }}</p>
+				<div class="game-description">{{ game.description | safe }}</div>
 
 				 <div>
 					 <a href="{{ game.url }}" class="btn btn-info"> Jouer au {{ game.name }}</a>
 	            </div>
 
 			</div>
+		</div>
 	</div>
 
 {% endblock %}

@@ -1,0 +1,51 @@
+@media (max-width: 767.98px) {
+    /* Les lignes à 100 % occupent déjà toute la largeur disponible. */
+    .flechettes-page > .row,
+    .flechettes-page #game-layout {
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .flechettes-page > .row > [class*="col-"] {
+        padding-inline: 0;
+    }
+
+    .flechettes-page img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .game-rules {
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .game-description {
+        overflow-x: auto;
+    }
+
+    .game-description figure,
+    .game-description table {
+        max-width: 100%;
+        margin-inline: auto !important;
+        float: none !important;
+    }
+
+    .game-description table {
+        text-align: center;
+        overflow-wrap: normal;
+    }
+
+    .game-description :is(ul, ol) {
+        text-align: start;
+    }
+
+    #score-board {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #last-hit {
+        height: auto;
+    }
+}
