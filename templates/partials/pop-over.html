@@ -1,3 +1,4 @@
+<!-- Fenêtre contextuelle -->
 {% with popup=popups.0 %}
   {% if popup %}
     <dialog id="welcomeModal" class="welcome-popup dark" aria-labelledby="welcomeTitle">
@@ -13,6 +14,8 @@
       {% endif %}
       <a href="{% url 'contact' %}" class="button">Nous contacter</a>
     </dialog>
+
+    <!-- Interactions de la page -->
     <script>
       document.getElementById('welcomeModal').showModal();
     </script>

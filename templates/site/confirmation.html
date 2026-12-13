@@ -1,9 +1,14 @@
 {% extends 'site/public.html' %}
+
+<!-- Confirmation de la demande -->
 {% block title %}{{ title }} | BDS{% endblock %}
 {% block extra %}
 	<meta name="robots" content="noindex">{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
-	<section><small>{{ title }}</small>
+	<section>
+		<small>{{ title }}</small>
 		<h1>Merci pour votre intérêt.</h1>
 		<p>Je vous répondrai après avoir étudié votre demande.</p>
 		<a class="button" href="{% url 'index' %}">Retour à l’accueil →</a></section>

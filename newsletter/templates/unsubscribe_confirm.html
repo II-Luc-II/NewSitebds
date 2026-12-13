@@ -1,9 +1,13 @@
 {% extends 'account/session.html' %}
+
+<!-- Désinscription de la newsletter -->
 {% block title %}Désinscription de la newsletter | BDS{% endblock %}
 {% block panel %}
 <h1 id="session-title">Newsletter</h1>
 {% if subscriber.is_active %}
 <p>Souhaitez-vous arrêter de recevoir les actualités de BDS à l’adresse <strong>{{ subscriber.email }}</strong> ?</p>
+
+<!-- Confirmation de la désinscription -->
 <form method="post">
   {% csrf_token %}
   <button type="submit">Confirmer la désinscription</button>

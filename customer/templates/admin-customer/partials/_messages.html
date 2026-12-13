@@ -1,3 +1,4 @@
+<!-- Messages reçus -->
 <section id="messages_clients" class="content-section">
   <div class="desk-title"><h1>Messages</h1></div>
   <input class="desk-search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans messages" data-filter-table>
@@ -17,6 +18,8 @@
 			{% for message_client in messages_clients_checked %}
 				<tr>
 					<td class="align-middle text-center">
+
+						<!-- Suivi du traitement du message -->
 						<form method="post"
 						      action="{% url 'customer:checked_message' message_client.id %}"
 						      class="d-flex justify-content-between align-items-center gap-2">

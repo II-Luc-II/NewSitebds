@@ -1,8 +1,12 @@
 {% extends "account/session.html" %}
+
+<!-- Déconnexion -->
 {% block title %}Déconnexion | BDS{% endblock %}
 {% block panel %}
 <h1 id="session-title">Déconnexion</h1>
 <p>Souhaitez-vous vous déconnecter de votre espace client sur cet appareil ?</p>
+
+<!-- Confirmation de la déconnexion -->
 <form method="post" action="{% url 'account_logout' %}">
   {% csrf_token %}
   {{ redirect_field }}

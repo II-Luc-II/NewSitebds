@@ -1,10 +1,14 @@
 {% extends "account/session.html" %}
 {% load socialaccount %}
+
+<!-- Connexion à l’espace client -->
 {% block title %}Connexion à l’espace client | BDS{% endblock %}
 {% block panel %}
 <h1 id="session-title">Connexion</h1>
 <p>Retrouvez vos projets, documents et échanges.</p>
 {% if not SOCIALACCOUNT_ONLY %}
+
+<!-- Saisie des identifiants -->
 <form method="post" action="{% url 'account_login' %}">
   {% csrf_token %}
   {{ redirect_field }}

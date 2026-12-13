@@ -1,3 +1,4 @@
+<!-- Liste des devis -->
 <section id="devis_clients" class="content-section">
   <div class="desk-title"><h1>Demandes de devis</h1></div>
   <input class="desk-search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans demandes de devis" data-filter-table>
@@ -18,6 +19,8 @@
 			{% for devi in devis %}
 				<tr>
 					<td class="align-middle text-center">
+
+						<!-- Suivi du traitement du devis -->
 						<form method="post"
 						      action="{% url 'customer:checked_devis' devi.id %}"
 						      class="d-flex justify-content-between align-items-center gap-2">

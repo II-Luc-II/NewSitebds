@@ -1,4 +1,6 @@
 {% load static %}
+
+<!-- Jeu du serpent -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,12 +16,16 @@
 	<title>snack-game</title>
 
 </head>
+
+<!-- Contenu de la page -->
 <body>
 <div class="d-flex justify-content-center align-items-center py-3">
 	<a href="{% url 'index' %}" class="btn btn-success">
 		Retour
 	</a>
 </div>
+
+<!-- Logique du jeu -->
 <script>
 	window.onload = function () {
     let canvasWidth = 900;

@@ -1,3 +1,4 @@
+<!-- Tableau des documents -->
 <div class="table-container" tabindex="0" role="region" aria-label="Documents clients">
   <table class="table">
     <thead><tr><th>Client</th><th>Document</th><th>Fichier</th><th>Ajout</th><th>Actions</th></tr></thead>
@@ -11,6 +12,8 @@
         <td>
           <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-primary btn-sm" href="{% url 'customer:edit_documents_clients_partial' document.pk %}">Modifier</a>
+
+            <!-- Suppression du document -->
             <form method="post" action="{% url 'customer:delete_document' document.pk %}" onsubmit="return confirm('Supprimer ce document ?')">
               {% csrf_token %}
               {% if project %}<input type="hidden" name="project" value="{{ project.pk }}">{% endif %}

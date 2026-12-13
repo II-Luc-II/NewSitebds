@@ -1,17 +1,25 @@
 {% load static portfolio %}
+
+<!-- Aperçu des actualités -->
 {% if blog.image %}
-  <img src="{{ blog.image|preview_url }}" alt="" {% if featured %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+	<img src="{{ blog.image|preview_url }}" alt="" {% if featured %}fetchpriority="high"
+	     {% else %}loading="lazy"{% endif %}>
 {% elif featured %}
-  <img src="{% static 'bds/code.svg' %}" alt="">
+	<img src="{% static 'bds/code.svg' %}" alt="">
 {% endif %}
+
 <div class="journal-copy">
-  <div class="journal-date">
-    {% if featured %}<small>Dernier article</small>{% endif %}
-    <time datetime="{{ blog.created_at|date:'Y-m-d' }}">{{ blog.created_at|date:"j F Y" }}</time>
-  </div>
-  <h2>{{ blog.title|default:"Article sans titre" }}</h2>
-  {% if not featured and blog.text %}
-    <p>{{ blog.text|card_markup:"inline"|striptags|truncatewords:24 }}</p>
-  {% endif %}
-  <span class="journal-read">Lire l’article <span aria-hidden="true">→</span></span>
+	<div class="journal-date">
+		{% if featured %}
+			<small>Dernier article</small>
+		{% endif %}
+		<time datetime="{{ blog.created_at|date:'Y-m-d' }}">
+			{{ blog.created_at|date:"j F Y" }}
+		</time>
+	</div>
+	<h2>{{ blog.title|default:"Article sans titre" }}</h2>
+	{% if not featured and blog.text %}
+		<p>{{ blog.text|card_markup:"inline"|striptags|truncatewords:24 }}</p>
+	{% endif %}
+	<span class="journal-read">Lire l’article <span aria-hidden="true">→</span></span>
 </div>

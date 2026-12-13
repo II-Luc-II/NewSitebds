@@ -1,5 +1,7 @@
 {% extends 'site/portal.html' %}
 {% load portfolio %}
+
+<!-- Détail de mon projet -->
 {% block title %}{{ project.project_name }} | Espace client BDS{% endblock %}
 {% block workspace %}
   <a class="desk-return" href="{{ account_url }}?section=projects">← Mes projets</a>
@@ -10,28 +12,56 @@
     </div>
     <p>{{ project.ref }} · {{ project.get_project_type_display }} <span class="desk-pill">{{ project.get_status_display }}</span></p>
     <dl>
-      <div><dt>Domaine</dt><dd>{{ project.domaine|default:"—" }}</dd></div>
-      <div><dt>Serveur</dt><dd>{{ project.server|default:"—" }}</dd></div>
-      <div><dt>Maintenance</dt><dd>{{ project.maintenance_contract|default:"—" }}</dd></div>
+      <div>
+	      <dt>Domaine</dt><dd>{{ project.domaine|default:"—" }}</dd>
+      </div>
+      <div>
+	      <dt>Serveur</dt><dd>{{ project.server|default:"—" }}</dd>
+      </div>
+      <div>
+	      <dt>Maintenance</dt><dd>{{ project.maintenance_contract|default:"—" }}</dd>
+      </div>
     </dl>
-    {% if project.description %}<div class="desk-description">{{ project.description|card_markup }}</div>{% endif %}
+    {% if project.description %}
+	    <div class="desk-description">{{ project.description|card_markup }}</div>
+    {% endif %}
   </div>
+
   {% if functions %}
     <div class="content-section">
       <h2>Caractéristiques techniques</h2>
       {% for f in functions %}
         <dl>
-          <div><dt>Authentification</dt><dd>{{ f.get_auth_name_display|default:"—" }}</dd></div>
-          <div><dt>Interface</dt><dd>{{ f.get_language_front_display|default:"—" }}</dd></div>
-          <div><dt>Serveur</dt><dd>{{ f.get_language_back_display|default:"—" }}</dd></div>
-          <div><dt>Autres langages</dt><dd>{{ f.get_language_autre_display|default:"—" }}</dd></div>
-          <div><dt>Planification</dt><dd>{{ f.get_planification_display|default:"—" }}</dd></div>
-          <div><dt>Styles</dt><dd>{{ f.get_language_style_display|default:"—" }}</dd></div>
-          <div><dt>Frameworks</dt><dd>{{ f.get_frameworks_display|default:"—" }}</dd></div>
-          <div><dt>Nombre de pages</dt><dd>{{ f.nb_de_pages|default_if_none:"—" }}</dd></div>
+          <div>
+	          <dt>Authentification</dt><dd>{{ f.get_auth_name_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Interface</dt><dd>{{ f.get_language_front_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Serveur</dt><dd>{{ f.get_language_back_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Autres langages</dt><dd>{{ f.get_language_autre_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Planification</dt><dd>{{ f.get_planification_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Styles</dt><dd>{{ f.get_language_style_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Frameworks</dt><dd>{{ f.get_frameworks_display|default:"—" }}</dd>
+          </div>
+          <div>
+	          <dt>Nombre de pages</dt><dd>{{ f.nb_de_pages|default_if_none:"—" }}</dd>
+          </div>
         </dl>
       {% endfor %}
     </div>
   {% endif %}
-  <div class="content-section"><h2>Documents du compte</h2>{% include 'site/portal_documents.html' %}</div>
+  <div class="content-section">
+	  <h2>Documents du compte</h2>
+	  {% include 'site/portal_documents.html' %}
+  </div>
 {% endblock %}

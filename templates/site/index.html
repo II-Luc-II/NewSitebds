@@ -1,176 +1,277 @@
 {% extends 'site/public.html' %}
 {% load static portfolio %}
+
+<!-- Accueil du site -->
 {% block extra %}
-<link rel="stylesheet" href="{% static 'bds/home.css' %}">
-<script defer src="{% static 'bds/home.js' %}"></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bélier Développement Solution","url":"{{ request.scheme }}://{{ request.get_host|escapejs }}{% url 'index' %}","telephone":"+33673212272","email":"contact@bds38.com","address":{"@type":"PostalAddress","addressLocality":"Aoste","addressRegion":"Isère","postalCode":"38490","addressCountry":"FR"}}
-</script>
+	<link rel="stylesheet" href="{% static 'bds/home.css' %}">
+	<script defer src="{% static 'bds/home.js' %}"></script>
+
+	<!-- Données structurées pour les moteurs de recherche -->
+	<script type="application/ld+json">
+		{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bélier Développement Solution","url":"{{ request.scheme }}://{{ request.get_host|escapejs }}{% url 'index' %}","telephone":"+33673212272","email":"contact@bds38.com","address":{"@type":"PostalAddress","addressLocality":"Aoste","addressRegion":"Isère","postalCode":"38490","addressCountry":"FR"}}
+	</script>
 {% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
-{% include 'partials/pop-over.html' %}
-<div class="home">
-  <!-- Présentation et carrousel des réalisations -->
-  <div class="home-hero dark">
-    <section class="split">
-      <div>
-        <small>Luc Bélier · Développeur freelance</small>
-        <h1>
-	        Sites web et<br> applications<br> <span>sur mesure.</span>
-        </h1>
-        <p>Depuis Aoste, en Isère, je conçois des sites pour trouver de nouveaux clients et des applications pour simplifier le quotidien de votre équipe.</p>
-        <div class="home-actions">
-          <a class="button" href="{% url 'your-project' %}">Demander un devis <span aria-hidden="true">↗</span></a>
-          <a class="secondary" href="#gallery">Mes réalisations <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      {% if gallery.0.image %}
-        <div class="showcase" role="region" aria-label="Projets à découvrir">
-          <div class="browser-bar" aria-hidden="true">
-            <i></i><i></i><i></i><span>portfolio / bds</span><b>&lt;/&gt;</b>
-          </div>
-          <div aria-live="polite">
-            {% for project in gallery|slice:":4" %}
-              {% if project.image %}
-              <a class="showcase-slide" href="{% url 'gallery_single' project.pk %}" {% if not forloop.first %}hidden{% endif %}>
-                <div class="showcase-image">
-                  <img {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="{{ project.image|preview_url }}" alt="">
-                  {% if project.mobile %}<img class="showcase-phone" src="{{ project.mobile|preview_url }}" loading="lazy" alt="Version mobile">{% endif %}
-                </div>
-                <span class="showcase-name">{{ project.name }} <span aria-hidden="true">↗</span></span>
-              </a>
-              {% endif %}
-            {% endfor %}
-          </div>
-          <div class="showcase-controls" hidden>
-            <span class="showcase-index" aria-hidden="true"></span>
-            <button type="button" aria-label="Projet précédent" data-step="-1">←</button>
-            <button type="button" aria-label="Projet suivant" data-step="1">→</button>
-          </div>
-        </div>
-      {% else %}
-        <img class="home-code" src="{% static 'bds/code.svg' %}" alt="">
-      {% endif %}
-    </section>
-  </div>
+	{% include 'partials/pop-over.html' %}
+	<div class="home">
+		<!-- Présentation et carrousel des réalisations -->
+		<div class="home-hero dark">
 
-  <!-- Prestations et tarifs -->
-  <section id="features">
-    <small>Prestations</small>
-    <h2>Que souhaitez-vous créer ?</h2>
-    <div class="home-services">
-      {% for slug, service in services.items %}
-      <a class="home-service" href="{% url 'service' slug %}">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            {% if slug == 'site-vitrine' %}
-              <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2M8 9v11"/>
-            {% elif slug == 'e-commerce' %}
-              <path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>
-            {% elif slug == 'application-metier' %}
-              <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="12" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 20h7"/>
-            {% else %}
-              <path d="M3 11a9 9 0 0 1 15-6l2 2m0-5v5h-5m6 6a9 9 0 0 1-15 6l-2-2m0 5v-5h5m4-10-4 6h6l-4 5"/>
-            {% endif %}
-          </svg>
-          <span aria-hidden="true">↗</span>
-        </div>
-        <h3>{{ service.name }}</h3>
-        <p>{{ service.intro }}</p>
-        {% if service.price %}<strong>À partir de {{ service.price }}</strong>{% endif %}
-      </a>
-      {% endfor %}
-    </div>
-  </section>
+			<section class="split">
+				<!-- Présentation -->
+				<div>
+					<small>Luc Bélier · Développeur freelance</small>
+					<h1>
+						Sites web et<br> applications<br> <span>sur mesure.</span>
+					</h1>
+					<p>
+						Depuis Aoste, en Isère, je conçois des sites pour trouver de nouveaux clients et des
+						applications pour simplifier le quotidien de votre équipe.
+					</p>
+					<!-- Boutons -->
+					<div class="home-actions">
+						<a class="button" href="{% url 'your-project' %}">
+							Demander un devis <span aria-hidden="true">↗</span>
+						</a>
+						<a class="secondary" href="#gallery">
+							Mes réalisations <span aria-hidden="true">↓</span>
+						</a>
+					</div>
+				</div>
+				<!-- Carrousel des réalisations -->
+				{% if gallery.0.image %}
+					<div class="showcase" role="region" aria-label="Projets à découvrir">
+						<div class="browser-bar" aria-hidden="true">
+							<i></i><i></i><i></i><span>portfolio / bds</span><b>&lt;/&gt;</b>
+						</div>
+						<div aria-live="polite">
+							{% for project in gallery|slice:":4" %}
+								{% if project.image %}
+									<a class="showcase-slide" href="{% url 'gallery_single' project.pk %}"
+									   {% if not forloop.first %}hidden{% endif %}>
+										<!-- Image réalisation -->
+										<div class="showcase-image">
+											<img {% if forloop.first %}fetchpriority="high"
+											     {% else %}loading="lazy"{% endif %}
+											     src="{{ project.image|preview_url }}"
+											     alt="projets"
+											>
+											{% if project.mobile %}
+												<!-- Image Mobile -->
+												<img class="showcase-phone"
+												     src="{{ project.mobile|preview_url }}"
+												     loading="lazy"
+												     alt="Version mobile">
+											{% endif %}
+										</div>
+									    <!-- Nom du projet -->
+										<span class="showcase-name">
+											{{ project.name }} <span aria-hidden="true">↗</span>
+										</span>
+									</a>
+								{% endif %}
+							{% endfor %}
+						</div>
+						<!-- Comptage des projets -->
+						<div class="showcase-controls" hidden>
+							<span class="showcase-index" aria-hidden="true"></span>
+							<button type="button" aria-label="Projet précédent" data-step="-1">←</button>
+							<button type="button" aria-label="Projet suivant" data-step="1">→</button>
+						</div>
+					</div>
+				{% else %}
+					<img class="home-code" src="{% static 'bds/code.svg' %}" alt="code-image">
+				{% endif %}
+			</section>
+		</div>
 
-  <div class="home-portfolio">
-    <!-- Réalisations publiées et avis clients -->
-    <section id="gallery">
-      <small>Portfolio</small>
-      <h2>Mes réalisations</h2>
-      {% if gallery %}
-        {% include 'site/projects.html' with projects=gallery %}
-      {% else %}
-        <a href="#suivi">Explorer la démonstration de l’espace client ↓</a>
-      {% endif %}
-      {% if testimonials %}
-        <div class="home-reviews">
-          <small>Témoignages</small>
-          <h2>Les clients en parlent</h2>
-          <div class="grid">
-            {% for review in testimonials %}
-            <figure>
-              <blockquote>{{ review.description|card_markup }}</blockquote>
-              <figcaption>
-                {% if review.image %}<img src="{{ review.image.url }}" loading="lazy" alt="" width="44" height="44">{% endif %}
-                <span>{{ review.name }}{% if review.job %}<span>{{ review.job }}</span>{% endif %}</span>
-              </figcaption>
-            </figure>
-            {% endfor %}
-          </div>
-        </div>
-      {% endif %}
-    </section>
-  </div>
+		<!-- Prestations et tarifs -->
+		<section id="features">
+			<small>Prestations</small>
+			<h2>Que souhaitez-vous créer ?</h2>
+			<div class="home-services">
+				{% for slug, service in services.items %}
+					<a class="home-service" href="{% url 'service' slug %}">
+						<div class="service-icon">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+							     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								{% if slug == 'site-vitrine' %}
+									<rect x="2" y="4" width="20" height="16" rx="3"/>
+									<path d="M2 9h20M6 6.5h.2M9 6.5h.2M8 9v11"/>
+								{% elif slug == 'e-commerce' %}
+									<path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/>
+								{% elif slug == 'application-metier' %}
+									<rect x="3" y="3" width="7" height="7" rx="2"/>
+									<rect x="14" y="3" width="7" height="12" rx="2"/>
+									<rect x="3" y="14" width="7" height="7" rx="2"/>
+									<path d="M14 20h7"/>
+								{% else %}
+									<path d="M3 11a9 9 0 0 1 15-6l2 2m0-5v5h-5m6 6a9 9 0 0 1-15 6l-2-2m0 5v-5h5m4-10-4 6h6l-4 5"/>
+								{% endif %}
+							</svg>
+							<span aria-hidden="true">↗</span>
+						</div>
+						<h3>{{ service.name }}</h3>
+						<p>{{ service.intro }}</p>
+						{% if service.price %}
+							<strong>À partir de {{ service.price }}</strong>
+						{% endif %}
+					</a>
+				{% endfor %}
+			</div>
+		</section>
 
-  <!-- Méthode de travail -->
-  <section id="about">
-    <small id="team">Ma méthode</small>
-    <h2>De la première idée à la mise en ligne</h2>
-    <ol class="home-steps">
-      <li><h3>Cadrage</h3><p>Nous définissons ensemble vos priorités et les besoins des utilisateurs. Je vous propose un devis détaillé.</p></li>
-      <li><h3>Développement</h3><p>Vous testez les écrans et les fonctions clés au fil du projet. Vos retours orientent les ajustements.</p></li>
-      <li><h3>Livraison</h3><p>Nous vérifions les parcours sur ordinateur et mobile. Je vous montre comment administrer votre outil.</p></li>
-    </ol>
-    {% for member in team %}<details><summary>{{ member.name }} · {{ member.function }}</summary>{{ member.description|card_markup }}</details>{% endfor %}
-  </section>
+		<div class="home-portfolio">
+			<!-- Réalisations publiées et avis clients -->
+			<section id="gallery">
+				<small>Portfolio</small>
+				<h2>Mes réalisations</h2>
 
-  <div class="home-tracking dark">
-    <!-- Suivi après livraison -->
-    <section id="suivi" class="split">
-      <div>
-        <small>Espace client</small>
-        <h2>Gardez le fil de votre projet.</h2>
-        <p>Suivez l’avancement des travaux, retrouvez vos documents et ouvrez un ticket pour me signaler un problème.</p>
-        <a class="button" href="{% url 'account' %}">Accéder à mon espace →</a>
-      </div>
-      {% include 'site/demo.html' %}
-    </section>
-  </div>
+				<!-- Injection des projets -->
+				{% if gallery %}
+					{% include 'site/projects.html' with projects=gallery %}
+				{% else %}
+					<a href="#suivi">Explorer la démonstration de l’espace client ↓</a>
+				{% endif %}
 
-  <!-- Questions fréquentes -->
-  <section class="split top home-questions">
-    <div>
-      <small>Budget et délais</small>
-      <h2>Combien prévoir ?</h2>
-      <p>Le prix dépend des écrans à créer, des outils à connecter et des données à reprendre. Indiquez votre budget et les fonctions qui comptent le plus pour vous.</p>
-      <a class="button" href="{% url 'your-project' %}">Préparer mon devis →</a>
-    </div>
-    <div id="faq">
-      <small>FAQ</small>
-      <h2>Questions fréquentes</h2>
-      {% for item in ask %}
-        <details><summary>{{ item.ask|card_markup:"inline" }}</summary>{{ item.response|card_markup }}</details>
-      {% empty %}
-        <details><summary>Que préparer avant le premier échange ?</summary>Décrivez le problème à résoudre, les personnes concernées et la date visée. Un exemple de votre processus actuel est utile.</details>
-        <details><summary>Puis-je faire évoluer un outil existant ?</summary>Oui. Indiquez les technologies utilisées et ce que vous souhaitez conserver pour que je puisse étudier la reprise.</details>
-      {% endfor %}
-    </div>
-  </section>
+				<!-- Les témoignages -->
+				{% if testimonials %}
+					<div class="home-reviews">
+						<small>Témoignages</small>
+						<h2>Les clients en parlent</h2>
+						<div class="grid">
+							{% for review in testimonials %}
+								<figure>
+									<blockquote>{{ review.description|card_markup }}</blockquote>
+									<figcaption>
+										{% if review.image %}
+											<img src="{{ review.image.url }}" loading="lazy" alt="logo" width="44"
+											     height="44">
+										{% endif %}
+										<span>
+											{{ review.name }}
+											{% if review.job %}
+												<span>{{ review.job }}</span>
+											{% endif %}
+										</span>
+									</figcaption>
+								</figure>
+							{% endfor %}
+						</div>
+					</div>
+				{% endif %}
+			</section>
+		</div>
 
-  <!-- Actualité et vidéo facultatives -->
-  {% if a_la_une.en_ligne or video %}
-  <section class="home-news">
-    <small>À la une</small>
-    {% if a_la_une.en_ligne %}<h2>{{ a_la_une.title }}</h2>{{ a_la_une.text|safe }}<h3>{{ a_la_une.title_2 }}</h3>{{ a_la_une.text_2|safe }}{% endif %}
-    {% if video %}<a href="https://www.youtube.com/watch?v={{ video.video_id|urlencode }}">Voir la vidéo · {{ video.name }} ↗</a>{% endif %}
-  </section>
-  {% endif %}
+		<!-- Méthode de travail -->
+		<section id="about">
+			<small id="team">Ma méthode</small>
+			<h2>De la première idée à la mise en ligne</h2>
+			<ol class="home-steps">
+				<li>
+					<h3>Cadrage</h3>
+					<p>
+						Nous définissons ensemble vos priorités et les besoins des utilisateurs. Je vous propose
+						un devis détaillé.
+					</p>
+				</li>
+				<li>
+					<h3>Développement</h3>
+					<p>
+						Vous testez les écrans et les fonctions clés au fil du projet. Vos retours orientent les
+						ajustements.
+					</p>
+				</li>
+				<li>
+					<h3>Livraison</h3>
+					<p>
+						Nous vérifions les parcours sur ordinateur et mobile. Je vous montre comment administrer votre
+						outil.
+					</p>
+				</li>
+			</ol>
+			{% for member in team %}
+				<details>
+					<summary>{{ member.name }} · {{ member.function }}</summary>
+					{{ member.description|card_markup }}
+				</details>
+			{% endfor %}
+		</section>
 
-  <!-- Prise de contact -->
-  <section class="home-contact dark">
-    <div><small>Contact</small><h2>Une idée à concrétiser ?</h2></div>
-    <a class="button" href="{% url 'contact' %}">Écrire à Luc <span aria-hidden="true">↗</span></a>
-  </section>
-</div>
+		<div class="home-tracking dark">
+			<!-- Suivi après livraison -->
+			<section id="suivi" class="split">
+				<div>
+					<small>Espace client</small>
+					<h2>Gardez le fil de votre projet.</h2>
+					<p>Suivez l’avancement des travaux, retrouvez vos documents et ouvrez un ticket pour me signaler un
+						problème.
+					</p>
+					<a class="button" href="{% url 'account' %}">Accéder à mon espace →</a>
+				</div>
+				{% include 'site/demo.html' %}
+			</section>
+		</div>
+
+		<!-- Questions fréquentes -->
+		<section class="split top home-questions">
+			<div>
+				<small>Budget et délais</small>
+				<h2>Combien prévoir ?</h2>
+				<p>
+					Le prix dépend des écrans à créer, des outils à connecter et des données à reprendre. Indiquez votre
+					budget et les fonctions qui comptent le plus pour vous.
+				</p>
+				<a class="button" href="{% url 'your-project' %}">Préparer mon devis →</a>
+			</div>
+			<div id="faq">
+				<small>FAQ</small>
+				<h2>Questions fréquentes</h2>
+				{% for item in ask %}
+					<details>
+						<summary>{{ item.ask|card_markup:"inline" }}</summary>
+						{{ item.response|card_markup }}</details>
+				{% empty %}
+					<details>
+						<summary>Que préparer avant le premier échange ?</summary>
+						Décrivez le problème à résoudre, les personnes concernées et la date visée. Un exemple de votre
+						processus actuel est utile.
+					</details>
+					<details>
+						<summary>Puis-je faire évoluer un outil existant ?</summary>
+						Oui. Indiquez les technologies utilisées et ce que vous souhaitez conserver pour que je puisse
+						étudier la reprise.
+					</details>
+				{% endfor %}
+			</div>
+		</section>
+
+		<!-- Actualité et vidéo facultatives -->
+		{% if a_la_une.en_ligne or video %}
+			<section class="home-news">
+				<small>À la une</small>
+				{% if a_la_une.en_ligne %}
+					<h2>{{ a_la_une.title }}</h2>
+					{{ a_la_une.text|safe }}
+					<h3>{{ a_la_une.title_2 }}</h3>
+					{{ a_la_une.text_2|safe }}
+				{% endif %}
+				{% if video %}
+					<a href="https://www.youtube.com/watch?v={{ video.video_id|urlencode }}">
+						Voir la vidéo
+					· {{ video.name }} ↗
+					</a>
+				{% endif %}
+			</section>
+		{% endif %}
+
+		<!-- Prise de contact -->
+		<section class="home-contact dark">
+			<div><small>Contact</small>
+				<h2>Une idée à concrétiser ?</h2></div>
+			<a class="button" href="{% url 'contact' %}">Écrire à Luc <span aria-hidden="true">↗</span></a>
+		</section>
+	</div>
 {% endblock %}

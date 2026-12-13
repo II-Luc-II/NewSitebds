@@ -1,21 +1,36 @@
+<!-- Formulaire de demande de devis -->
 <form class="contact-form quote-form" method="post" enctype="multipart/form-data">
-  {% csrf_token %}
-  <h2>Votre demande</h2>
-  {{ form.non_field_errors }}
-  {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
-  {% for field in form.visible_fields %}
-  <div class="quote-{{ field.name }}">
-    {% if field.name == 'captcha' %}
-    <label for="{{ field.auto_id }}_1">Recopiez le code de vérification</label>
-    <div class="contact-code">{{ field }}</div>
-    {% else %}
-    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} (facultatif){% endif %}</label>
-    {{ field }}
-    {% endif %}
-    {{ field.errors }}
-  </div>
-  {% endfor %}
-  <button class="contact-send" type="submit">{{ submit }} →</button>
-  {% if info_legacy.description %}<div class="legal">{{ info_legacy.description|safe }}</div>{% endif %}
+	{% csrf_token %}
+	<h2>Votre demande</h2>
+
+	{{ form.non_field_errors }}
+
+	{% for hidden in form.hidden_fields %}
+		{{ hidden }}{{ hidden.errors }}
+	{% endfor %}
+
+	{% for field in form.visible_fields %}
+		<div class="quote-{{ field.name }}">
+
+			{% if field.name == 'captcha' %}
+				<label for="{{ field.auto_id }}_1">
+					Recopiez le code de vérification
+				</label>
+				<div class="contact-code">{{ field }}</div>
+			{% else %}
+				<label for="{{ field.id_for_label }}">
+					{{ field.label }}{% if not field.field.required %} (facultatif){% endif %}</label>
+				{{ field }}
+			{% endif %}
+			{{ field.errors }}
+
+		</div>
+	{% endfor %}
+
+	<button class="contact-send" type="submit">{{ submit }} →</button>
+
+	{% if info_legacy.description %}
+		<div class="legal">{{ info_legacy.description|safe }}</div>
+	{% endif %}
 </form>
 {{ form.media }}

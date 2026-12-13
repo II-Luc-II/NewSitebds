@@ -1,4 +1,6 @@
 {% load static %}
+
+<!-- Structure des pages de fléchettes -->
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -8,6 +10,7 @@
 {% block header %}{% endblock %}
 </head>
 
+<!-- Contenu de la page -->
 <body>
 
 {% include "partials/navbar.html" %}
@@ -22,11 +25,14 @@
 	{% endif %}
 </div>
 
+<!-- Contenu principal -->
 {% block content %}
 {% endblock %}
 
 
 <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Interactions de la page -->
 <script>
   AOS.init();
 </script>

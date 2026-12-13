@@ -1,4 +1,6 @@
 {% load static %}
+
+<!-- Pied de page et scripts communs -->
 {% include 'partials/site_footer.html' %}
 <div>
 	{{ popup_form.media }}
@@ -19,6 +21,8 @@
 	<script src="{% static 'assets/vendor/counterup/counterup.min.js' %}"></script>
 	<script src="{% static 'assets/vendor/owl.carousel/owl.carousel.min.js' %}"></script>
 	<script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+
+	<!-- Interactions de la page -->
 	<script>
         document.addEventListener("DOMContentLoaded", function () {
             const emailInput = document.querySelector('#id_email');  // identifiant Django du champ email
@@ -36,6 +40,7 @@
         });
 	</script>
 
+	<!-- Interactions de la page -->
 	<script>
         // Tooltip
         document.addEventListener("DOMContentLoaded", function () {

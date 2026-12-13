@@ -1,6 +1,10 @@
 {% extends 'site/public.html' %}
+
+<!-- Présentation du service -->
 {% block title %}{{ service.name }} à Aoste en Isère | BDS{% endblock %}
 {% block description %}{{ service.intro }} Luc Bélier, développeur freelance à Aoste.{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 	<div class="dark">
 
@@ -31,7 +35,10 @@
 			</ul>
 
 			<h3>Budget</h3>
-			<p>{{ service.cost }}</p>{% if service.price %}<strong>À partir de {{ service.price }}</strong>{% endif %}
+			<p>{{ service.cost }}</p>
+			{% if service.price %}
+				<strong>À partir de {{ service.price }}</strong>
+			{% endif %}
 		</div>
 	</section>
 {% endblock %}

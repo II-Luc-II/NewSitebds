@@ -1,4 +1,5 @@
 {% load portfolio %}
+<!-- Détail du devis -->
 
 <div class="modal-header">
 	<h5 class="modal-title">
@@ -50,6 +51,7 @@
 			Fermer
 		</button>
 
+		<!-- Suppression du devis -->
 		<form method="post"
 		      action="{% url 'customer:delete_devis' devi.id %}"
 		      onsubmit="return confirm('Confirmer la suppression du devis  ?')">

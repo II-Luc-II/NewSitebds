@@ -1,6 +1,7 @@
 {% load portfolio %}
 {% load crispy_forms_filters %}
 {% load crispy_forms_tags %}
+<!-- Conversation du ticket -->
 
 <div class="row mt-4">
     <div class="col-12">
@@ -59,6 +60,7 @@
 
                 <h4>Répondre au ticket</h4>
 
+                <!-- Envoi d’une réponse au ticket -->
                 <form method="post"
                       enctype="multipart/form-data"
                       action="{% url 'customer:add_ticket_message' ticket.id %}"

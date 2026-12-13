@@ -1,6 +1,10 @@
 {% extends 'site/public.html' %}
+
+<!-- Lecture d’un article -->
 {% block title %}{{ blog.title }} | BDS{% endblock %}
 {% block description %}{{ blog.text|default:blog.title|striptags|truncatechars:155 }}{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 	<section class="reading">
 

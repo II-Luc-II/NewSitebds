@@ -1,8 +1,11 @@
 {% extends 'site/public.html' %}
+
+<!-- Présentation d’une réalisation -->
 {% block title %}{{ gallery.name }} · Réalisation | BDS{% endblock %}
 
 {% block description %}{{ gallery.description|striptags|truncatechars:155 }}{% endblock %}
 
+<!-- Contenu principal -->
 {% block content %}
 	<section><a href="{% url 'index' %}#gallery">← Toutes les réalisations</a>
 

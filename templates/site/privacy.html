@@ -1,9 +1,16 @@
 {% extends 'site/public.html' %}
+
+<!-- Politique de confidentialité -->
 {% block title %}Politique de confidentialité | BDS{% endblock %}
 {% block description %}Politique de confidentialité de Bélier Développement Solution.{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
-<section class="reading"><h1>{{ policy.titre|default:"Confidentialité" }}</h1>
-{{ policy.description|safe }}
-{% if policy %}<p>Mise à jour du {{ policy.created_at|date:"d/m/Y" }}</p>{% endif %}
-</section>
+	<section class="reading">
+		<h1>{{ policy.titre|default:"Confidentialité" }}</h1>
+		{{ policy.description|safe }}
+		{% if policy %}
+			<p>Mise à jour du {{ policy.created_at|date:"d/m/Y" }}</p>
+		{% endif %}
+	</section>
 {% endblock %}

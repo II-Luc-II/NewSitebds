@@ -1,3 +1,4 @@
+<!-- Gestion du client dans une fenêtre modale -->
 <div class="modal show desk-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="edit-member-title">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
@@ -17,6 +18,8 @@
           <button type="submit" class="btn btn-primary">Enregistrer</button>
         </div>
       </form>
+
+      <!-- Suppression du client -->
       <form class="p-3" method="post" action="{% url 'customer:delete_member' customer.id %}" onsubmit="return confirm('Supprimer ce client ?')">
         {% csrf_token %}<button type="submit" class="btn btn-outline-danger">Supprimer ce client</button>
       </form>

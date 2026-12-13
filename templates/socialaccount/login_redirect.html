@@ -1,8 +1,12 @@
 {% extends "allauth/layouts/base.html" %}
+
+<!-- Redirection après connexion -->
 {% block head_title %}Connexion avec {{ provider }}{% endblock %}
 {% block extra_head %}
 <meta http-equiv="refresh" content="0;URL='{{ redirect_to }}'">
 {% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 <h1 id="session-title">Connexion avec {{ provider }}</h1>
 <p>Si la redirection ne démarre pas, utilisez le lien ci-dessous.</p>

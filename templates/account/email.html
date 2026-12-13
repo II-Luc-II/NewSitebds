@@ -1,10 +1,14 @@
 {% extends "account/session.html" %}
+
+<!-- Gestion des adresses e-mail -->
 {% block title %}Mes adresses e-mail | BDS{% endblock %}
 {% block panel %}
 <h1 id="session-title">Mes adresses e-mail</h1>
 <p>Votre adresse principale reçoit les notifications de votre compte.</p>
 {% url 'account_email' as email_url %}
 {% for address in emailaddresses %}
+
+<!-- Actions sur une adresse existante -->
 <form class="session-address" method="post" action="{{ email_url }}">
   {% csrf_token %}
   <input type="hidden" name="email" value="{{ address.email }}">
@@ -26,6 +30,8 @@
 <p>Aucune adresse e-mail n’est encore associée à votre compte.</p>
 {% endfor %}
 {% if can_add_email %}
+
+<!-- Ajout d’une adresse e-mail -->
 <form class="session-add" method="post" action="{{ email_url }}">
   {% csrf_token %}
   {{ form.non_field_errors }}

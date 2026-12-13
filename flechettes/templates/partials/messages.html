@@ -1,3 +1,4 @@
+<!-- Notifications de la partie -->
 <div class="toast-container position-fixed top-0 end-0 p-3">
     {% for message in messages %}
         <div class="toast align-items-center text-black bg-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% endif %} border-0 show" role="alert">
@@ -11,6 +12,7 @@
     {% endfor %}
 </div>
 
+<!-- Interactions de la page -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     let toastElList = [].slice.call(document.querySelectorAll('.toast'))

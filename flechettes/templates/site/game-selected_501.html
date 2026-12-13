@@ -1,8 +1,10 @@
 {% extends "base-flechettes.html" %}
 {% load static %}
+<!-- Partie de fléchettes en 501 -->
 
 {% block title %}Fléchettes {{ game.name }} {% endblock %}
 
+<!-- Contenu principal -->
 {% block content %}
 	<div class="container flechettes-page min-vh-100 d-flex flex-column justify-content-center">
 
@@ -104,6 +106,7 @@
 		</div>
 	</div>
 
+	<!-- Logique du jeu -->
 	<script>
         const canvas = document.getElementById('dartboard');
 

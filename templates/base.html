@@ -1,4 +1,6 @@
 {% load static %}
+
+<!-- Structure commune de l’espace client -->
 <!doctype html>
 <html lang="fr">
 <head>
@@ -14,6 +16,8 @@
 
 	{% block extra_head %}{% endblock %}
 </head>
+
+<!-- Contenu de la page -->
 <body>
 {% include 'partials/header.html' %}
 {% include 'components/messages.html' %}

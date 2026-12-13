@@ -1,5 +1,7 @@
 {% extends "site/public.html" %}
 {% load static widget_tweaks %}
+
+<!-- Profil du client -->
 {% block title %}Mon profil | BDS{% endblock %}
 {% block description %}Mes coordonnées et mes préférences dans l’espace client BDS.{% endblock %}
 {% block extra %}
@@ -8,6 +10,8 @@
 <link rel="stylesheet" href="{% static 'bds/profile.css' %}">
 <script defer src="{% static 'bds/profile.js' %}"></script>
 {% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 <div class="contact-page">
   <section class="contact-sheet profile-sheet">
@@ -17,6 +21,8 @@
     <p>Gardez vos coordonnées à jour et choisissez les actualités que vous souhaitez recevoir.</p>
     <a class="contact-quote" href="{% url 'account' %}">← Espace client</a>
     </div>
+
+    <!-- Coordonnées et photo du profil -->
     <form class="profile-panel" method="post" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.non_field_errors }}

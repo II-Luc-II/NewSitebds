@@ -1,8 +1,11 @@
+<!-- Liste des clients -->
 <section id="members" class="content-section">
   <div class="desk-title"><h1>Clients</h1><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#adherentModal">+ Nouveau client</button></div>
   <input class="desk-search" type="search" name="q" value="{{ q }}" placeholder="Nom, e-mail, téléphone…" aria-label="Rechercher un client"
         hx-get="{% url 'customer:members_table' %}" hx-target="#membersTable" hx-trigger="input changed delay:300ms" hx-sync="#membersTable:replace">
   <div class="table-container" tabindex="0" role="region" aria-label="Clients">
+
+    <!-- Coordonnées des clients -->
     <table class="table">
 			<thead>
 			<tr>

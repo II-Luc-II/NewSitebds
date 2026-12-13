@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% load portfolio %}
+
+<!-- Détail du ticket -->
 {% block title %}Ticket {{ ticket.pk }} | BDS{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 <div class="desk-detail">
   <main class="container">
@@ -24,6 +28,8 @@
               <dt>Mise à jour</dt><dd>{{ ticket.updated_at|date:"d/m/Y à H:i" }}</dd>
             </dl>
             {% if ticket.status != ticket.CLOSED %}
+
+            <!-- Clôture du ticket -->
             <form method="post" action="{% url 'customer:close_ticket' ticket.pk %}" onsubmit="return confirm('Clôturer ce ticket ?')">
               {% csrf_token %}<button class="btn btn-outline-danger" type="submit">Clôturer le ticket</button>
             </form>
@@ -44,6 +50,8 @@
         <div id="ticket-conversation">{% include "admin-customer/partials/_ticket-conversation.html" %}</div>
       </div>
     </div>
+
+    <!-- Suppression du ticket -->
     <form class="mt-4" method="post" action="{% url 'customer:delete_ticket' ticket.pk %}" onsubmit="return confirm('Supprimer ce ticket ?')">
       {% csrf_token %}<button type="submit" class="btn btn-outline-danger">Supprimer le ticket</button>
     </form>

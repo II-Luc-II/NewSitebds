@@ -1,13 +1,17 @@
 {% extends 'site/public.html' %}
 {% load static %}
+<!-- Actualités -->
 
 {% block title %}Actualités et conseils web | BDS{% endblock %}
 {% block description %}Suivez les projets et les conseils de Luc Bélier sur la création de sites et le développement d’applications en Isère.{% endblock %}
+
+<!-- Ressources propres à la page -->
 {% block extra %}
   <link rel="stylesheet" href="{% static 'bds/home.css' %}">
   <link rel="stylesheet" href="{% static 'bds/news.css' %}">
 {% endblock %}
 
+<!-- Contenu principal -->
 {% block content %}
 <div class="home journal">
   <div class="home-hero dark">
@@ -15,27 +19,40 @@
       <div>
         <small>Le journal de BDS</small>
         <h1>Actualités et <span>conseils web.</span></h1>
+
         {% if blogs %}
-          <p>Je partage ici les coulisses de mes projets et mes conseils pour créer et faire évoluer votre site web.</p>
+          <p>
+	          Je partage ici les coulisses de mes projets et mes conseils pour créer et faire évoluer votre site web.
+          </p>
+
           {% if blogs|length > 1 %}
             <a class="secondary" href="#articles">Les autres articles <span aria-hidden="true">↓</span></a>
           {% endif %}
+
         {% else %}
-          <p>Le premier article sera bientôt en ligne. En attendant, découvrez les sites et les applications que j’ai réalisés.</p>
-          <a class="button" href="{% url 'index' %}#gallery">Mes réalisations <span aria-hidden="true">↗</span></a>
+          <p>
+	          Le premier article sera bientôt en ligne. En attendant, découvrez les sites et les applications que
+	          j’ai réalisés.
+          </p>
+          <a class="button" href="{% url 'index' %}#gallery">
+	          Mes réalisations <span aria-hidden="true">↗</span>
+          </a>
         {% endif %}
       </div>
+
       {% with blog=blogs.0 %}
         {% if blog %}
           <a class="journal-feature" id="blog-{{ blog.pk }}" href="{{ blog.get_absolute_url }}">
             {% include 'site/news_preview.html' with featured=True %}
           </a>
         {% else %}
-          <img class="home-code" src="{% static 'bds/code.svg' %}" alt="">
+          <img class="home-code" src="{% static 'bds/code.svg' %}" alt="code-image">
         {% endif %}
       {% endwith %}
+
     </section>
   </div>
+
   {% if blogs|length > 1 %}
     <div class="tint">
       <section id="articles" aria-label="Autres articles">
@@ -49,5 +66,6 @@
       </section>
     </div>
   {% endif %}
+
 </div>
 {% endblock %}

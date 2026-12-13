@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
+
+<!-- Modification du projet -->
 {% block title %}Modifier le projet | BDS{% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 <div class="desk-detail">
   <div class="container desk-editor">
     <a class="desk-return" href="{% url 'customer:administration' %}?section=project">← Projets</a>
     <section class="content-section">
       <h1>Modifier {{ project.project_name }}</h1>
+
+      <!-- Informations et fichiers du projet -->
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {% include 'admin-customer/partials/_fields.html' with fields=form %}

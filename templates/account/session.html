@@ -1,10 +1,14 @@
 {% extends "site/public.html" %}
 {% load static %}
+
+<!-- Gestion de la session -->
 {% block description %}Gestion de votre accès à l’espace client BDS.{% endblock %}
 {% block extra %}
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="{% static 'bds/session.css' %}">
 {% endblock %}
+
+<!-- Contenu principal -->
 {% block page %}
 <div class="session-page">
   <section class="session-panel" aria-labelledby="session-title">
@@ -12,6 +16,8 @@
     {% block content %}{% block panel %}{% endblock %}{% endblock %}
   </section>
 </div>
+
+<!-- Interactions de la page -->
 <script>
 document.querySelectorAll('.session-password button').forEach(button => {
   const input = document.getElementById(button.getAttribute('aria-controls'));

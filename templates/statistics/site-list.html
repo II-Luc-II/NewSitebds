@@ -1,10 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
+<!-- Statistiques des sites -->
 
 {% block title %}
 	Statistics
 {% endblock %}
 
+<!-- Contenu principal -->
 {% block content %}
 	<section id="hero">
 	</section>
@@ -15,6 +17,7 @@
 				<p>Mes sites et applications</p>
 			</div>
 
+			<!-- Navigation -->
 			<nav>
 				<ul class="nav nav-pills" role="tablist">
 					<li class="nav-item" role="presentation">
@@ -42,6 +45,8 @@
 				<div class="tab-pane active" id="tab1" role="tabpanel">
 					<div class="row">
 						<div>
+
+							<!-- État et dernière mise à jour des sites -->
 							<table class="table table-hover">
 								<thead>
 								<tr>
@@ -68,6 +73,8 @@
 				<div class="tab-pane" id="tab2" role="tabpanel">
 					<div class="row">
 						<div>
+
+							<!-- Hôtes et état des sites -->
 							<table class="table table-hover">
 								<thead>
 								<tr>

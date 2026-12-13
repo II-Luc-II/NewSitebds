@@ -1,3 +1,4 @@
+<!-- Suivi des projets -->
 <section id="project" class="content-section">
   <div class="desk-title"><h1>Projets</h1><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#projectModal">+ Nouveau projet</button></div>
   <input class="desk-search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans projets" data-filter-table>
@@ -38,6 +39,8 @@
 						</td>
 						<td>
 							{% if project.id %}
+
+								<!-- Suppression du projet -->
 								<form method="post"
 								      action="{% url 'customer:delete_project' project.id %}">
 									{% csrf_token %}

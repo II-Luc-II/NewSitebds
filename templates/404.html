@@ -1,11 +1,15 @@
 {% extends 'site/public.html' %}
 {% load static %}
+
+<!-- Erreur 404 · Page introuvable -->
 {% block title %}Page introuvable · Erreur 404 | BDS{% endblock %}
 {% block description %}Retrouvez les réalisations et les prestations de BDS depuis la page d’accueil.{% endblock %}
 {% block extra %}
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="{% static 'bds/home.css' %}">
 {% endblock %}
+
+<!-- Contenu principal -->
 {% block content %}
 <div class="home">
   <div class="home-hero dark">
